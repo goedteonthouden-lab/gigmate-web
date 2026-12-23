@@ -1,1050 +1,681 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Gigmate Web • Live Dashboard</title>
-  <!-- Officiële Firebase SDK's voor Echte Database Authenticatie & Realtime Sync -->
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gigmate Web - The LedShed</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background-color: #070B12; color: #E2E8F0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; padding-bottom: 60px; }
-    header { background-color: #0C1322; border-bottom: 1px solid #1F2937; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .neon-cyan { color: #00F2FE; }
-    .neon-magenta { color: #FF007F; }
-    
-    .status-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .status-badge { background: #111827; border: 1px solid #1F2937; border-radius: 20px; padding: 5px 12px; font-size: 11px; display: flex; align-items: center; gap: 6px; font-weight: 600; }
-    .btn-settings { background: #1E293B; border: 1px solid #374151; color: #E2E8F0; border-radius: 20px; padding: 5px 12px; font-size: 11px; font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 5px; }
-    .btn-settings:hover { border-color: #00F2FE; color: #00F2FE; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; display: inline-block; }
-    .dot.green { background: #10B981; box-shadow: 0 0 8px #10B981; }
-    .dot.red { background: #EF4444; box-shadow: 0 0 8px #EF4444; }
-    
-    nav { background: #090F1C; border-bottom: 1px solid #1F2937; display: flex; overflow-x: auto; padding: 0 12px; gap: 8px; }
-    .tab-btn { background: none; border: none; border-bottom: 3px solid transparent; color: #94A3B8; font-weight: 700; font-size: 13px; padding: 12px 14px; cursor: pointer; white-space: nowrap; }
-    .tab-btn.active { color: #00F2FE; border-bottom-color: #00F2FE; }
-    
-    main { padding: 14px; max-width: 1150px; margin: 0 auto; }
-    .card { background: #111827; border: 1px solid #1F2937; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-    .card.scan-active { border-color: #00F2FE; box-shadow: 0 0 15px rgba(0, 242, 254, 0.15); }
-    
-    .search-input { width: 100%; background: #070B12; border: 1px solid #374151; color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 13px; outline: none; margin-bottom: 12px; }
-    .search-input:focus { border-color: #00F2FE; }
-    
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th { text-align: left; padding: 10px 8px; color: #94A3B8; border-bottom: 1px solid #1F2937; font-size: 11px; text-transform: uppercase; background: rgba(17, 24, 39, 0.6); }
-    td { padding: 10px 8px; border-bottom: 1px solid #1F2937; vertical-align: middle; }
-    tr.clickable-row { cursor: pointer; }
-    tr.clickable-row:hover { background: rgba(30, 41, 59, 0.6); }
-    
-    .badge-crate { background: rgba(255, 0, 127, 0.15); color: #FF80BF; border: 1px solid rgba(255, 0, 127, 0.3); border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: bold; white-space: nowrap; display: inline-block; }
-    .badge-cat { background: rgba(0, 242, 254, 0.1); color: #67E8F9; border: 1px solid rgba(0, 242, 254, 0.25); border-radius: 6px; padding: 2px 6px; font-size: 10px; white-space: nowrap; }
-    .img-thumb { width: 44px; height: 44px; object-fit: contain; background: #000; border-radius: 6px; border: 1px solid #374151; display: block; }
-    .no-img { width: 44px; height: 44px; background: #1E293B; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 10px; color: #64748B; }
-    
-    .grid-locs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-    .loc-card { background: #111827; border: 1px solid #1F2937; border-radius: 10px; padding: 14px; }
-    .loc-title { font-weight: bold; font-size: 14px; color: #fff; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-    .btn-zpl { background: #1E293B; border: 1px solid #00F2FE; color: #00F2FE; font-size: 11px; font-weight: bold; padding: 4px 10px; border-radius: 6px; cursor: pointer; }
-    .btn-zpl:hover { background: #00F2FE; color: #000; }
-    .loc-item { padding: 7px 4px; border-bottom: 1px solid #1E293B; display: flex; justify-content: space-between; font-size: 12px; cursor: pointer; border-radius: 4px; }
-    .loc-item:hover { background: #1E293B; }
+    :root {
+      --bg-dark: #070B12;
+      --card-bg: #111827;
+      --header-bg: #0C1322;
+      --border: #1F2937;
+      --cyan: #00F2FE;
+      --magenta: #FF007F;
+      --green: #10B981;
+      --red: #EF4444;
+      --text: #F9FAFB;
+      --muted: #9CA3AF;
+    }
 
-    /* Project Scan Balk & Knoppen */
-    .proj-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
-    .btn-mode { border: none; padding: 8px 14px; border-radius: 8px; font-weight: 800; font-size: 11px; cursor: pointer; transition: 0.15s; }
-    .btn-loadin { background: #1E293B; color: #00F2FE; border: 1px solid rgba(0, 242, 254, 0.4); }
-    .btn-loadin.active { background: #00F2FE; color: #000; box-shadow: 0 0 12px rgba(0, 242, 254, 0.4); }
-    .btn-loadout { background: #1E293B; color: #FF80BF; border: 1px solid rgba(255, 0, 127, 0.4); }
-    .btn-loadout.active { background: #FF007F; color: #fff; box-shadow: 0 0 12px rgba(255, 0, 127, 0.4); }
-    .btn-stop { background: #070B12; color: #94A3B8; border: 1px solid #374151; padding: 8px 12px; border-radius: 8px; font-size: 11px; cursor: pointer; }
-    .btn-delete { background: rgba(127, 29, 29, 0.3); color: #F87171; border: 1px solid rgba(239, 68, 68, 0.3); padding: 8px 10px; border-radius: 8px; font-size: 11px; cursor: pointer; }
-    .btn-delete:hover { background: #DC2626; color: #fff; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+    }
 
-    .scan-bar { background: #070B12; border: 1px solid #00F2FE; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
-    .scan-input-group { display: flex; gap: 8px; flex: 1; max-width: 360px; }
-    .scan-input { flex: 1; background: #111827; border: 1px solid #374151; color: #fff; padding: 8px 12px; border-radius: 6px; font-family: monospace; font-size: 13px; outline: none; }
-    .scan-input:focus { border-color: #00F2FE; }
-    
-    .alert-missing { background: rgba(127, 29, 29, 0.4); border: 1px solid #B91C1C; color: #FCA5A5; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; margin-bottom: 12px; }
-    .alert-complete { background: rgba(6, 78, 59, 0.4); border: 1px solid #047857; color: #6EE7B7; padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: bold; margin-bottom: 12px; }
+    header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-    /* Toast Notificatie */
-    #toast { position: fixed; bottom: 20px; right: 20px; left: 20px; max-width: 440px; margin: 0 auto; padding: 12px 16px; border-radius: 10px; font-weight: bold; font-size: 13px; z-index: 200; display: none; box-shadow: 0 10px 25px rgba(0,0,0,0.7); text-align: center; }
-    .toast-ok { background: #065F46; border: 2px solid #10B981; color: #fff; }
-    .toast-warn { background: #78350F; border: 2px solid #F59E0B; color: #fff; }
-    .toast-err { background: #7F1D1D; border: 2px solid #EF4444; color: #fff; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 2px;
+      color: var(--cyan);
+      font-weight: 900;
+    }
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(255, 0, 127, 0.2);
+      color: var(--magenta);
+      border: 1px solid rgba(255, 0, 127, 0.4);
+    }
 
-    /* Modals */
-    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 99; align-items: center; justify-content: center; padding: 16px; }
-    .modal-box { background: #111827; border: 1px solid #374151; border-radius: 14px; width: 100%; max-width: 480px; padding: 18px; max-height: 90vh; overflow-y: auto; }
-    .btn-close { width: 100%; background: #1F2937; color: #fff; border: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 13px; margin-top: 10px; cursor: pointer; }
-    .btn-action { background: #00F2FE; color: #000; border: none; padding: 8px 12px; border-radius: 6px; font-weight: bold; font-size: 12px; cursor: pointer; }
-    .btn-action:hover { opacity: 0.9; }
-    .form-input { width: 100%; background: #070B12; border: 1px solid #374151; color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-top: 4px; margin-bottom: 12px; outline: none; }
-    .form-input:focus { border-color: #00F2FE; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    nav {
+      background: #090F1C;
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      gap: 8px;
+    }
+    nav button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 14px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+    nav button.active {
+      color: var(--cyan);
+      border-bottom-color: var(--cyan);
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px 60px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-cyan { background: var(--cyan); color: #000; }
+    .btn-magenta { background: var(--magenta); color: #fff; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid #374151; }
+    .btn-red { background: var(--red); color: #fff; }
+
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .search-bar input, .search-bar select {
+      background: var(--card-bg);
+      border: 1px solid #374151;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .search-bar input { flex: 1; min-width: 220px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .gear-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .gear-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      background: #000;
+      border: 1px solid #374151;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .gear-info { flex: 1; min-width: 0; }
+    .gear-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .gear-meta { font-size: 12px; color: var(--muted); font-family: monospace; }
+    .loc-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(255, 0, 127, 0.15);
+      color: #FF80BF;
+    }
+    .qty-badge {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--cyan);
+    }
+
+    .gig-card {
+      margin-bottom: 16px;
+    }
+    .gig-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .gig-title { font-size: 19px; font-weight: 900; margin: 0 0 4px; }
+    .gig-sub { font-size: 13px; color: var(--muted); }
+
+    .gig-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .gig-table th {
+      text-align: left;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .gig-table td {
+      padding: 8px 6px;
+      border-bottom: 1px solid #1a2234;
+      vertical-align: middle;
+    }
+
+    .login-box {
+      max-width: 400px;
+      margin: 60px auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .login-box h2 { margin-top: 0; color: var(--cyan); }
+    .login-box input {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid #374151;
+      background: var(--bg-dark);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .error-msg { color: var(--red); font-size: 13px; margin-bottom: 10px; }
     .hidden { display: none !important; }
-    textarea.zpl-code { width: 100%; height: 130px; background: #070B12; border: 1px solid #374151; color: #00F2FE; font-family: monospace; font-size: 11px; padding: 8px; border-radius: 6px; resize: vertical; outline: none; }
   </style>
 </head>
 <body>
 
-  <!-- Zwevende Toast Melding -->
-  <div id="toast"></div>
-
   <header>
-    <div>
-      <span class="neon-cyan" style="font-weight: 900; font-size: 19px; letter-spacing: 1px;">GIGMATE</span>
-      <span class="neon-magenta" style="font-size: 10px; font-weight: bold; margin-left: 6px; padding: 2px 6px; background: rgba(255,0,127,0.15); border-radius: 4px;">PRO CLOUD</span>
+    <div class="brand">
+      <h1>GIGMATE</h1>
+      <span class="badge">THE LEDSHED</span>
     </div>
-    <div class="status-group">
-      <div class="status-badge">
-        <span id="conn-dot" class="dot"></span>
-        <span id="conn-text">Verbinden...</span>
-      </div>
-      <div class="status-badge" title="USB / Bluetooth Handscanner gereed">
-        <span class="dot green"></span>
-        <span>Scanner Actief</span>
-      </div>
-      <button type="button" class="btn-settings" onclick="openAuthModal()">
-        ⚙️ <span id="auth-btn-label">Cloud Login</span>
-      </button>
+    <div class="header-actions">
+      <span id="statusPill" class="status-pill">Niet ingelogd</span>
+      <button id="logoutBtn" class="btn btn-outline hidden" onclick="logout()">Uitloggen</button>
     </div>
   </header>
 
-  <!-- Navigatietabs -->
-  <nav>
-    <button type="button" id="btn-inventory" class="tab-btn active" onclick="switchTab('inventory')">📦 Voorraad (<span id="c-gear">0</span>)</button>
-    <button type="button" id="btn-locations" class="tab-btn" onclick="switchTab('locations')">🗄️ Kratten & Locaties</button>
-    <button type="button" id="btn-projects" class="tab-btn" onclick="switchTab('projects')">📅 Gigs & Load-In (<span id="c-proj">0</span>)</button>
+  <nav id="mainNav" class="hidden">
+    <button id="tab-gigs" class="active" onclick="switchTab('gigs')">Gigs &amp; Pakbonnen (<span id="count-gigs">0</span>)</button>
+    <button id="tab-gear" onclick="switchTab('gear')">Voorraad (<span id="count-gear">0</span>)</button>
+    <button id="tab-crates" onclick="switchTab('crates')">Kratten / Locaties</button>
   </nav>
 
-  <main>
-    <!-- TAB 1: VOORRAAD -->
-    <div id="tab-inventory-content">
-      <input type="text" id="search-box" class="search-input" placeholder="🔍 Zoek artikel op naam, barcode, categorie of kratnummer (bijv. Krat 7 of 7)..." oninput="renderGear()">
-      <div class="card" style="padding: 0; overflow-x: auto;">
-        <table>
-          <thead>
-            <tr>
-              <th>Foto</th>
-              <th>Barcode</th>
-              <th>Naam</th>
-              <th>Categorie</th>
-              <th>Vaste Locatie</th>
-              <th style="text-align:center;">Aantal</th>
-            </tr>
-          </thead>
-          <tbody id="gear-body">
-            <tr><td colspan="6" style="text-align:center; padding: 24px; color: #64748B;">Laden uit cloud...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+  <!-- Inlogscherm -->
+  <div id="loginSection" class="login-box">
+    <h2>Inloggen Gigmate Cloud</h2>
+    <p style="font-size:13px; color:#9CA3AF;">Log in met je Firebase beheerdersaccount om de voorraad en gigs te laden.</p>
+    <div id="loginError" class="error-msg hidden"></div>
+    <input type="email" id="emailInput" placeholder="E-mailadres" />
+    <input type="password" id="passwordInput" placeholder="Wachtwoord" />
+    <button class="btn btn-cyan" style="width:100%; justify-content:center;" onclick="login()">Inloggen</button>
+  </div>
 
-    <!-- TAB 2: KRATTEN & LOCATIES -->
-    <div id="tab-locations-content" class="hidden">
-      <div id="loc-grid" class="grid-locs">
-        <div style="color:#64748B; padding:12px;">Locaties laden...</div>
-      </div>
-    </div>
+  <!-- Hoofdinhoud -->
+  <main id="appSection" class="hidden">
+    <!-- Tab: Gigs -->
+    <section id="view-gigs">
+      <div id="gigsContainer"></div>
+    </section>
 
-    <!-- TAB 3: PROJECTEN & LOAD-IN/OUT -->
-    <div id="tab-projects-content" class="hidden">
-      <div id="proj-container">
-        <div style="color:#64748B; padding:12px;">Projecten laden...</div>
+    <!-- Tab: Voorraad -->
+    <section id="view-gear" class="hidden">
+      <div class="search-bar">
+        <input type="text" id="gearSearch" placeholder="Zoek op naam, barcode of krat..." oninput="renderGear()" />
+        <select id="catFilter" onchange="renderGear()">
+          <option value="Alle">Alle categorieën</option>
+        </select>
       </div>
-    </div>
+      <div id="gearContainer" class="grid"></div>
+    </section>
+
+    <!-- Tab: Kratten -->
+    <section id="view-crates" class="hidden">
+      <div id="cratesContainer" class="grid"></div>
+    </section>
   </main>
 
-  <!-- MODAL 1: ARTIKEL DETAILS -->
-  <div id="modal" class="modal-overlay" onclick="closeModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <div id="modal-img-wrap" style="text-align:center; margin-bottom:12px; background:#000; padding:6px; border-radius:8px; border:1px solid #1F2937;">
-        <img id="modal-img" src="" style="max-height:240px; max-width:100%; object-fit:contain;">
-      </div>
-      <h2 id="modal-title" style="font-size:19px; font-weight:bold; color:#fff; margin-bottom:10px;"></h2>
-      <div style="font-size:13px; line-height:1.9; color:#CBD5E1;">
-        <div>Barcode / QR: <b id="modal-code" class="neon-cyan" style="font-family:monospace;"></b></div>
-        <div>Categorie: <span id="modal-cat" class="badge-cat"></span></div>
-        <div>Vaste Kratlocatie: <span id="modal-loc" class="badge-crate"></span></div>
-        <div>Totale Voorraad: <b id="modal-qty"></b></div>
-        <div style="margin-top:8px; padding-top:8px; border-top:1px solid #1F2937; font-size:12px; color:#94A3B8; font-style:italic;" id="modal-desc"></div>
-      </div>
-      <button type="button" id="btn-item-zpl" class="btn-action" style="width:100%; margin-top:14px; padding:10px;">🏷️ Print Artikel ZPL Label</button>
-      <button type="button" class="btn-close" onclick="closeModal()">Sluiten</button>
-    </div>
-  </div>
-
-  <!-- MODAL 2: ZPL LABEL GENERATOR (Voor Krat én Artikel) -->
-  <div id="zpl-modal" class="modal-overlay" onclick="closeZplModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h2 id="zpl-modal-title" style="font-size:17px; font-weight:bold; color:#00F2FE;">Zebra Label (102x150mm)</h2>
-        <span style="font-size:11px; background:#1F2937; padding:2px 6px; border-radius:4px; color:#aaa;">203 DPI</span>
-      </div>
-      
-      <p style="font-size:12px; color:#94A3B8; margin-bottom:8px;">
-        Thermische ZPL II code voor Zebra 102 x 150 mm labels:
-      </p>
-
-      <textarea id="zpl-output" class="zpl-code" readonly></textarea>
-
-      <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-        <button type="button" class="btn-action" style="background:#10B981; color:#000;" onclick="directPrintZpl()">🖨️ Direct Printen</button>
-        <button type="button" class="btn-action" onclick="copyZplCode()">📋 Kopieer ZPL</button>
-        <button type="button" class="btn-action" style="background:#FF007F; color:#fff;" onclick="downloadZplFile()">💾 Download .ZPL</button>
-        <button type="button" class="btn-action" style="background:#1E293B; color:#00F2FE; border:1px solid #00F2FE;" onclick="previewZplLabel()">👁️ Voorbeeld</button>
-      </div>
-
-      <div id="zpl-preview-wrap" style="display:none; margin-top:12px; text-align:center; background:#000; padding:8px; border-radius:8px;">
-        <img id="zpl-preview-img" src="" style="max-width:100%; max-height:260px; object-fit:contain; border:1px solid #333;">
-      </div>
-
-      <button type="button" class="btn-close" onclick="closeZplModal()">Sluiten</button>
-    </div>
-  </div>
-
-  <!-- MODAL 3: DATABASE INLOG & BEVEILIGINGSINSTELLINGEN -->
-  <div id="auth-modal" class="modal-overlay" onclick="closeAuthModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <h2 style="font-size:18px; font-weight:bold; color:#00F2FE; margin-bottom:6px;">🔐 Cloud Database Inloggegevens</h2>
-      <p style="font-size:12px; color:#94A3B8; margin-bottom:14px;">
-        Vul hier hetzelfde e-mailadres en wachtwoord in als in het instellingenscherm van je Gigmate Android-app om toegang te krijgen tot de beveiligde Firebase-database.
-      </p>
-
-      <div id="auth-status-box" style="padding:10px; border-radius:8px; background:#070B12; border:1px solid #1F2937; margin-bottom:14px; font-size:12px;">
-        Status: <b id="auth-current-user" style="color:#F59E0B;">Niet ingelogd (Open modus)</b>
-      </div>
-
-      <label style="font-size:12px; color:#CBD5E1; font-weight:bold;">E-mailadres (Firebase Auth)</label>
-      <input type="email" id="auth-email" class="form-input" placeholder="bijv. arjan@gigmate.nl">
-
-      <label style="font-size:12px; color:#CBD5E1; font-weight:bold;">Wachtwoord</label>
-      <input type="password" id="auth-pass" class="form-input" placeholder="••••••••" onkeydown="if(event.key==='Enter') loginFirebaseWeb()">
-
-      <div id="auth-error-msg" style="color:#EF4444; font-size:12px; margin-bottom:10px; display:none; font-weight:bold;"></div>
-
-      <div style="display:flex; gap:8px;">
-        <button type="button" class="btn-action" style="flex:1; padding:10px;" onclick="loginFirebaseWeb()">Inloggen & Opslaan</button>
-        <button type="button" class="btn-action" style="background:#7F1D1D; color:#fff; padding:10px;" onclick="logoutFirebaseWeb()">Uitloggen</button>
-      </div>
-
-      <button type="button" class="btn-close" onclick="closeAuthModal()">Sluiten</button>
-    </div>
-  </div>
+  <!-- Firebase SDK (Compat v10 voor directe werking in 1 HTML-bestand) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
-    var DB_BASE = "https://gigmate-5bcd7-default-rtdb.europe-west1.firebasedatabase.app";
-    var firebaseConfig = {
-      apiKey: "AIzaSyBXTBXgrnpU2C1fXDyhwPQiZkKySIbN0WM",
+    // =========================================================
+    // VUL HIER EENMALIG JE FIREBASE WEB API KEY IN
+    // =========================================================
+    const firebaseConfig = {
+      apiKey: "JOUW_FIREBASE_API_KEY",
       authDomain: "gigmate-5bcd7.firebaseapp.com",
-      projectId: "gigmate-5bcd7",
-      databaseURL: DB_BASE
+      databaseURL: "https://gigmate-5bcd7-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "gigmate-5bcd7"
     };
 
-    if (!firebase.apps.length) {
-      firebase.initializeApp(firebaseConfig);
-    }
-    var auth = firebase.auth();
-    var db = firebase.app().database(DB_BASE);
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.database();
 
-    var allGear = [];
-    var allProjects = [];
-    var currentZplName = "";
-    var activeProjectScan = { projectId: null, mode: null };
-    var lastDataHash = "";
+    let allGear = [];
+    let allProjects = [];
+    let allCategories = [];
 
-    // --- 1. AUDIO FEEDBACK GENERATOR ---
-    var audioCtx = null;
-    function playBeep(type) {
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-
-        var osc = audioCtx.createOscillator();
-        var gain = audioCtx.createGain();
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-
-        var now = audioCtx.currentTime;
-        if (type === "ok") {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(1200, now);
-          gain.gain.setValueAtTime(0.15, now);
-          osc.start(now);
-          osc.stop(now + 0.1);
-        } else if (type === "new") {
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(900, now);
-          osc.frequency.setValueAtTime(1450, now + 0.08);
-          gain.gain.setValueAtTime(0.15, now);
-          osc.start(now);
-          osc.stop(now + 0.2);
-        } else if (type === "err") {
-          osc.type = "sawtooth";
-          osc.frequency.setValueAtTime(220, now);
-          gain.gain.setValueAtTime(0.2, now);
-          osc.start(now);
-          osc.stop(now + 0.3);
-        }
-      } catch (e) {}
-    }
-
-    // --- 2. TOAST MELDINGEN ---
-    var toastTimer = null;
-    function showToast(msg, level) {
-      var t = document.getElementById("toast");
-      t.textContent = msg;
-      t.className = level === "err" ? "toast-err" : (level === "warn" ? "toast-warn" : "toast-ok");
-      t.style.display = "block";
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(function() {
-        t.style.display = "none";
-      }, 3400);
-    }
-
-    // --- 3. TABWISSELAAR ---
-    function switchTab(name) {
-      document.getElementById('tab-inventory-content').classList.add('hidden');
-      document.getElementById('tab-locations-content').classList.add('hidden');
-      document.getElementById('tab-projects-content').classList.add('hidden');
-
-      document.getElementById('btn-inventory').classList.remove('active');
-      document.getElementById('btn-locations').classList.remove('active');
-      document.getElementById('btn-projects').classList.remove('active');
-
-      document.getElementById('tab-' + name + '-content').classList.remove('hidden');
-      document.getElementById('btn-' + name).classList.add('active');
-    }
-
-    // --- 4. BEVEILIGDE AUTHENTICATIE & CLOUD SYNC ---
-    auth.onAuthStateChanged(function(user) {
-      var statusEl = document.getElementById("auth-current-user");
-      var btnLabel = document.getElementById("auth-btn-label");
-      if (user && user.email) {
-        statusEl.textContent = "Ingelogd als " + user.email;
-        statusEl.style.color = "#10B981";
-        btnLabel.textContent = user.email.split("@")[0];
+    auth.onAuthStateChanged(user => {
+      if (user) {
+        document.getElementById('loginSection').classList.add('hidden');
+        document.getElementById('mainNav').classList.remove('hidden');
+        document.getElementById('appSection').classList.remove('hidden');
+        document.getElementById('logoutBtn').classList.remove('hidden');
+        document.getElementById('statusPill').textContent = '🟢 ' + user.email;
+        attachListeners();
       } else {
-        statusEl.textContent = "Niet ingelogd";
-        statusEl.style.color = "#F59E0B";
-        btnLabel.textContent = "Cloud Login";
+        document.getElementById('loginSection').classList.remove('hidden');
+        document.getElementById('mainNav').classList.add('hidden');
+        document.getElementById('appSection').classList.add('hidden');
+        document.getElementById('logoutBtn').classList.add('hidden');
+        document.getElementById('statusPill').textContent = 'Niet ingelogd';
       }
-      startRealtimeDatabaseListeners();
     });
 
-    function openAuthModal() {
-      var savedEmail = localStorage.getItem("gigmate_db_email") || "";
-      document.getElementById("auth-email").value = savedEmail;
-      document.getElementById("auth-error-msg").style.display = "none";
-      document.getElementById("auth-modal").style.display = "flex";
-    }
+    function login() {
+      const email = document.getElementById('emailInput').value.trim();
+      const pass = document.getElementById('passwordInput').value;
+      const errBox = document.getElementById('loginError');
+      errBox.classList.add('hidden');
 
-    function closeAuthModal() {
-      document.getElementById("auth-modal").style.display = "none";
-    }
-
-    async function loginFirebaseWeb() {
-      var email = document.getElementById("auth-email").value.trim();
-      var pass = document.getElementById("auth-pass").value;
-      var errEl = document.getElementById("auth-error-msg");
-
-      if (!email || !pass) {
-        errEl.textContent = "Vul zowel een e-mailadres als wachtwoord in.";
-        errEl.style.display = "block";
-        return;
-      }
-
-      try {
-        await auth.signInWithEmailAndPassword(email, pass);
-        localStorage.setItem("gigmate_db_email", email);
-        errEl.style.display = "none";
-        closeAuthModal();
-        showToast("🔐 Succesvol ingelogd op de Cloud Database!", "ok");
-      } catch (e) {
-        errEl.textContent = "Inloggen mislukt: " + e.message;
-        errEl.style.display = "block";
-      }
-    }
-
-    async function logoutFirebaseWeb() {
-      await auth.signOut();
-      showToast("Uitgelogd van Cloud Database", "warn");
-      closeAuthModal();
-    }
-
-    function startRealtimeDatabaseListeners() {
-      db.ref(".info/connected").off();
-      db.ref(".info/connected").on("value", function(snap) {
-        if (snap.val() === true) {
-          document.getElementById('conn-dot').className = "dot green";
-          document.getElementById('conn-text').textContent = "Online";
-          document.getElementById('conn-text').style.color = "#10B981";
-        }
+      auth.signInWithEmailAndPassword(email, pass).catch(err => {
+        errBox.textContent = err.message;
+        errBox.classList.remove('hidden');
       });
+    }
 
-      db.ref("gear_items").off();
-      db.ref("gear_items").on("value", function(snapshot) {
-        var g = snapshot.val();
-        allGear = [];
-        if (g) {
-          allGear = Array.isArray(g) ? g.filter(Boolean) : Object.values(g);
-        }
-        document.getElementById('c-gear').textContent = allGear.length;
+    function logout() {
+      auth.signOut();
+    }
+
+    function switchTab(tab) {
+      ['gigs', 'gear', 'crates'].forEach(t => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+      });
+    }
+
+    function attachListeners() {
+      db.ref('gear_items').on('value', snap => {
+        const val = snap.val() || {};
+        allGear = Object.values(val).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+        document.getElementById('count-gear').textContent = allGear.length;
         renderGear();
-        renderLocations();
-      }, function(err) {
-        handlePermissionError(err);
+        renderCrates();
+        renderGigs(); // foto's/details updaten
       });
 
-      db.ref("projects").off();
-      db.ref("projects").on("value", function(snapshot) {
-        var p = snapshot.val();
-        allProjects = [];
-        if (p) {
-          if (Array.isArray(p)) {
-            for (var i = 0; i < p.length; i++) {
-              if (p[i]) {
-                if (!p[i].id) p[i].id = i;
-                allProjects.push(p[i]);
-              }
-            }
-          } else {
-            var keys = Object.keys(p);
-            for (var k = 0; k < keys.length; k++) {
-              var key = keys[k];
-              var projObj = p[key];
-              if (projObj && typeof projObj === "object") {
-                projObj._firebaseKey = key;
-                if (!projObj.id) projObj.id = key;
-                allProjects.push(projObj);
-              }
-            }
-          }
-        }
-        allProjects.sort(function(a, b) { return (b.id || 0) - (a.id || 0); });
-        document.getElementById('c-proj').textContent = allProjects.length;
+      db.ref('categories').on('value', snap => {
+        const val = snap.val() || {};
+        allCategories = Object.values(val).sort();
+        const select = document.getElementById('catFilter');
+        const current = select.value;
+        select.innerHTML = '<option value="Alle">Alle categorieën</option>' +
+          allCategories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        select.value = current || 'Alle';
+      });
 
-        var activeEl = document.activeElement;
-        if (!activeEl || activeEl.id !== "manual-scan-input" || activeEl.value === "") {
-          renderProjects();
-        }
-      }, function(err) {
-        handlePermissionError(err);
+      db.ref('projects').on('value', snap => {
+        const val = snap.val() || {};
+        allProjects = Object.values(val).sort((a, b) => (b.id || 0) - (a.id || 0));
+        document.getElementById('count-gigs').textContent = allProjects.length;
+        renderGigs();
       });
     }
 
-    function handlePermissionError(err) {
-      console.warn("Firebase toegang geweigerd:", err);
-      document.getElementById('conn-dot').className = "dot red";
-      document.getElementById('conn-text').textContent = "Login Vereist";
-      document.getElementById('conn-text').style.color = "#EF4444";
-      openAuthModal();
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    // --- 5. RENDER VOORRAAD (MET SLIMME KRAT-ZOEKEN) ---
-    function isCrateMatch(locInDb, searchStr) {
-      var cleanLoc = (locInDb || "").trim().toLowerCase();
-      var cleanSearch = (searchStr || "").trim().toLowerCase();
-      if (!cleanLoc || !cleanSearch) return false;
-
-      var locNormalized = cleanLoc.replace(/[^a-z0-9]/g, "");
-      var searchNormalized = cleanSearch.replace(/[^a-z0-9]/g, "");
-
-      return cleanLoc.indexOf(cleanSearch) > -1 || 
-             (searchNormalized.length > 0 && locNormalized.indexOf(searchNormalized) > -1) ||
-             (cleanLoc === "krat " + cleanSearch);
+    function findGearPhoto(qr) {
+      const found = allGear.find(g => (g.qrCode || '').trim().toLowerCase() === (qr || '').trim().toLowerCase());
+      return found ? found.photoUri : null;
     }
 
     function renderGear() {
-      var rawQuery = (document.getElementById('search-box').value || "").trim();
-      var q = rawQuery.toLowerCase();
-      var tbody = document.getElementById('gear-body');
-      
-      var filtered = allGear.filter(function(i) {
-        if (!q) return true;
-        return (i.name || "").toLowerCase().indexOf(q) > -1 ||
-               (i.qrCode || "").toLowerCase().indexOf(q) > -1 ||
-               (i.category || "").toLowerCase().indexOf(q) > -1 ||
-               isCrateMatch(i.defaultLocation, q);
+      const q = (document.getElementById('gearSearch').value || '').trim().toLowerCase();
+      const cat = document.getElementById('catFilter').value;
+
+      const filtered = allGear.filter(item => {
+        const matchCat = cat === 'Alle' || (item.category || '').toLowerCase() === cat.toLowerCase();
+        const matchQ = !q ||
+          (item.name || '').toLowerCase().includes(q) ||
+          (item.qrCode || '').toLowerCase().includes(q) ||
+          (item.defaultLocation || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
       });
 
-      if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:24px; color:#64748B;">Geen artikelen gevonden voor "' + rawQuery + '"</td></tr>';
+      const container = document.getElementById('gearContainer');
+      if (!filtered.length) {
+        container.innerHTML = '<p style="color:#9CA3AF;">Geen artikelen gevonden.</p>';
         return;
       }
 
-      var html = "";
-      var allSameCrate = filtered.length > 0 && filtered.every(function(it) {
-        return (it.defaultLocation || "").trim().toLowerCase() === (filtered[0].defaultLocation || "").trim().toLowerCase();
-      });
-
-      if (rawQuery.length > 0 && allSameCrate) {
-        var crateTitle = filtered[0].defaultLocation || "Onbekend";
-        var totalPieces = filtered.reduce(function(sum, it) { return sum + (parseInt(it.quantity) || 1); }, 0);
-        html += '<tr style="background: rgba(0, 242, 254, 0.12);">' +
-                  '<td colspan="6" style="padding: 10px 12px; color: #00F2FE; font-weight: bold; font-size: 13px;">' +
-                    '📦 Inhoud van ' + crateTitle + ': ' + filtered.length + ' artikeltype(s) (' + totalPieces + ' stuks totaal) ' +
-                    '<button type="button" onclick="document.getElementById(\'search-box\').value=\'\'; renderGear();" style="float:right; background:#1E293B; color:#fff; border:1px solid #374151; padding:2px 8px; border-radius:4px; font-size:11px; cursor:pointer;">✖ Wis filter</button>' +
-                  '</td>' +
-                '</tr>';
-      }
-
-      for (var i = 0; i < filtered.length; i++) {
-        var item = filtered[i];
-        var imgTag = item.photoUri 
-          ? '<img src="' + item.photoUri + '" class="img-thumb">' 
-          : '<div class="no-img">Geen</div>';
-
-        html += '<tr class="clickable-row" onclick="openModal(\'' + encodeURIComponent(item.qrCode || '') + '\')">' +
-                  '<td>' + imgTag + '</td>' +
-                  '<td class="neon-cyan" style="font-family:monospace; font-weight:bold;">' + (item.qrCode || '-') + '</td>' +
-                  '<td style="font-weight:bold; color:#fff;">' + (item.name || '-') + '</td>' +
-                  '<td><span class="badge-cat">' + (item.category || '-') + '</span></td>' +
-                  '<td><span class="badge-crate">📦 ' + (item.defaultLocation || '-') + '</span></td>' +
-                  '<td style="text-align:center; font-weight:bold;">' + (item.quantity || 1) + '</td>' +
-                '</tr>';
-      }
-      tbody.innerHTML = html;
+      container.innerHTML = filtered.map(item => `
+        <div class="card">
+          <div class="gear-row">
+            ${item.photoUri ? `<img src="${item.photoUri}" class="gear-thumb" />` : `<div class="gear-thumb" style="display:flex;align-items:center;justify-content:center;color:#4B5563;">-</div>`}
+            <div class="gear-info">
+              <div class="gear-title">${escapeHtml(item.name)}</div>
+              <div class="gear-meta">[${escapeHtml(item.qrCode)}] &bull; ${escapeHtml(item.category || 'Overig')}</div>
+              <span class="loc-tag">📦 ${escapeHtml(item.defaultLocation || 'Niet ingedeeld')}</span>
+            </div>
+            <div class="qty-badge">${item.quantity || 1}x</div>
+          </div>
+        </div>
+      `).join('');
     }
 
-    // --- 6. RENDER KRATTEN & LOCATIES ---
-    function renderLocations() {
-      var grid = document.getElementById('loc-grid');
-      var byLoc = {};
-      
-      for (var i = 0; i < allGear.length; i++) {
-        var loc = (allGear[i].defaultLocation || "Overig").trim();
-        if (!byLoc[loc]) byLoc[loc] = [];
-        byLoc[loc].push(allGear[i]);
-      }
+    function renderCrates() {
+      const grouped = {};
+      allGear.forEach(item => {
+        const loc = (item.defaultLocation || 'Niet ingedeeld').trim();
+        if (!grouped[loc]) grouped[loc] = [];
+        grouped[loc].push(item);
+      });
 
-      var keys = Object.keys(byLoc).sort();
-      if (keys.length === 0) {
-        grid.innerHTML = '<div style="color:#64748B; padding:12px;">Geen locaties gevonden.</div>';
+      const container = document.getElementById('cratesContainer');
+      const keys = Object.keys(grouped).sort();
+      if (!keys.length) {
+        container.innerHTML = '<p style="color:#9CA3AF;">Nog geen kratten of locaties gevonden.</p>';
         return;
       }
 
-      var html = "";
-      for (var j = 0; j < keys.length; j++) {
-        var locName = keys[j];
-        var items = byLoc[locName];
-        
-        html += '<div class="loc-card">' +
-                  '<div class="loc-title">' +
-                    '<span>📦 ' + locName + '</span>' +
-                    '<button type="button" class="btn-zpl" onclick="openZplModal(\'' + encodeURIComponent(locName) + '\')">🏷️ Krat ZPL</button>' +
-                  '</div>';
-        
-        for (var k = 0; k < items.length; k++) {
-          var it = items[k];
-          html += '<div class="loc-item" onclick="openModal(\'' + encodeURIComponent(it.qrCode || '') + '\')">' +
-                    '<span style="color:#fff;">' + it.name + ' <small style="color:#64748B; font-family:monospace;">[' + (it.qrCode || '') + ']</small></span>' +
-                    '<span class="neon-cyan" style="font-weight:bold;">' + (it.quantity || 1) + 'x</span>' +
-                  '</div>';
-        }
-        html += '</div>';
-      }
-      grid.innerHTML = html;
+      container.innerHTML = keys.map(loc => {
+        const items = grouped[loc];
+        const total = items.reduce((sum, i) => sum + (Number(i.quantity) || 0), 0);
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid #1F2937;padding-bottom:8px;">
+              <strong style="font-size:16px;">📦 ${escapeHtml(loc)}</strong>
+              <span style="color:var(--cyan);font-weight:700;font-size:13px;">${total} stuks</span>
+            </div>
+            ${items.map(i => `
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding:4px 0;">
+                <span>${escapeHtml(i.name)} <span style="color:#6B7280;font-family:monospace;">[${escapeHtml(i.qrCode)}]</span></span>
+                <strong style="color:var(--cyan);">${i.quantity}x</strong>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
     }
 
-    // --- 7. RENDER PROJECTEN & VERWIJDERKNOP ---
-    function renderProjects() {
-      var cont = document.getElementById('proj-container');
-      if (allProjects.length === 0) {
-        cont.innerHTML = '<div class="card" style="text-align:center; color:#64748B;">Nog geen evenementen in de cloud.</div>';
+    function renderGigs() {
+      const container = document.getElementById('gigsContainer');
+      if (!allProjects.length) {
+        container.innerHTML = '<p style="color:#9CA3AF;">Nog geen evenementen / gigs gevonden.</p>';
         return;
       }
 
-      var html = "";
-      for (var i = 0; i < allProjects.length; i++) {
-        var p = allProjects[i];
-        var pKey = p._firebaseKey || p.id;
-        var pItems = p.items ? (Array.isArray(p.items) ? p.items.filter(Boolean) : Object.values(p.items)) : [];
-        var missing = pItems.filter(function(it) {
-          return (parseInt(it.loadedInCount) || 0) > (parseInt(it.loadedOutCount) || 0);
-        });
+      container.innerHTML = allProjects.map(proj => {
+        const items = Array.isArray(proj.items) ? proj.items : Object.values(proj.items || {});
+        const totalPieces = items.reduce((s, i) => s + (Number(i.requiredCount) || 0), 0);
 
-        var isScanActive = (activeProjectScan.projectId == pKey);
-        var curMode = isScanActive ? activeProjectScan.mode : null;
+        return `
+          <div class="card gig-card">
+            <div class="gig-header">
+              <div>
+                <h2 class="gig-title">${escapeHtml(proj.name)}</h2>
+                <div class="gig-sub">📍 ${escapeHtml(proj.location || '-')} &nbsp;|&nbsp; 📅 ${escapeHtml(proj.date || '-')} &nbsp;|&nbsp; ${items.length} artikelen (${totalPieces} stuks)</div>
+              </div>
+              <div>
+                <button class="btn btn-cyan" onclick="printPackingSlip(${proj.id})">🖨️ Print Pakbon (A4)</button>
+              </div>
+            </div>
 
-        html += '<div class="card ' + (isScanActive ? 'scan-active' : '') + '">' +
-                  '<div class="proj-header">' +
-                    '<div>' +
-                      '<h2 style="font-size:18px; font-weight:900; color:#fff;">' + (p.name || 'Naamloos evenement') + '</h2>' +
-                      '<div style="font-size:12px; color:#94A3B8; margin-top:3px;">📍 ' + (p.location || '-') + ' • 📅 ' + (p.date || '-') + '</div>' +
-                    '</div>' +
-                    '<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">' +
-                      '<button type="button" class="btn-mode btn-loadin ' + (curMode === 'LOAD_IN' ? 'active' : '') + '" onclick="setProjectScanMode(\'' + pKey + '\', \'LOAD_IN\')">⬇️ ' + (curMode === 'LOAD_IN' ? 'LOAD-IN ACTIEF' : 'START LOAD-IN') + '</button>' +
-                      '<button type="button" class="btn-mode btn-loadout ' + (curMode === 'LOAD_OUT' ? 'active' : '') + '" onclick="setProjectScanMode(\'' + pKey + '\', \'LOAD_OUT\')">⬆️ ' + (curMode === 'LOAD_OUT' ? 'LOAD-OUT ACTIEF' : 'START LOAD-OUT') + '</button>' +
-                      (isScanActive ? '<button type="button" class="btn-stop" onclick="stopProjectScan()">Stoppen</button>' : '') +
-                      '<button type="button" class="btn-delete" title="Verwijder dit evenement" onclick="deleteProjectCloud(\'' + pKey + '\', \'' + encodeURIComponent(p.name || 'Evenement') + '\')">🗑️</button>' +
-                    '</div>' +
-                  '</div>';
-
-        if (isScanActive) {
-          html += '<div class="scan-bar">' +
-                    '<div style="font-size:12px; font-weight:bold; color:#00F2FE;">📡 Scan artikel óf een heel krat (bijv. KRAT-7) voor ' + (curMode === 'LOAD_IN' ? 'LOAD-IN' : 'LOAD-OUT') + ':</div>' +
-                    '<div class="scan-input-group">' +
-                      '<input type="text" id="manual-scan-input" class="scan-input" placeholder="Barcode of Kratnaam & Enter..." onkeydown="if(event.key===\'Enter\') submitManualScan(\'' + pKey + '\')">' +
-                      '<button type="button" class="btn-action" onclick="submitManualScan(\'' + pKey + '\')">Scan</button>' +
-                    '</div>' +
-                  '</div>';
-        }
-
-        if (missing.length > 0) {
-          html += '<div class="alert-missing">⚠️ Let op: nog ' + missing.length + ' artikel(en) uitgeladen en nog niet terug in het krat!</div>';
-        } else if (pItems.length > 0) {
-          html += '<div class="alert-complete">✅ Alle ingeladen artikelen zijn weer veilig terug in de kratten.</div>';
-        }
-
-        if (pItems.length > 0) {
-          html += '<div style="overflow-x:auto;"><table><thead><tr><th>Apparaat</th><th>Krat</th><th style="text-align:center;">Nodig</th><th style="text-align:center;">Load-In</th><th style="text-align:center;">Load-Out</th><th style="text-align:center;">Status</th></tr></thead><tbody>';
-          for (var j = 0; j < pItems.length; j++) {
-            var item = pItems[j];
-            var req = parseInt(item.requiredCount) || 1;
-            var inC = parseInt(item.loadedInCount) || 0;
-            var outC = parseInt(item.loadedOutCount) || 0;
-            var isDone = (inC >= req) && (outC >= inC);
-
-            html += '<tr class="clickable-row" onclick="openModal(\'' + encodeURIComponent(item.gearQr || '') + '\')">' +
-                      '<td style="color:#fff; font-weight:bold;">' + (item.gearName || item.gearQr) + '</td>' +
-                      '<td><span class="badge-crate">📦 ' + (item.defaultLocation || '-') + '</span></td>' +
-                      '<td style="text-align:center; font-weight:bold; color:#CBD5E1;">' + req + '</td>' +
-                      '<td style="text-align:center; color:#00F2FE; font-weight:bold;">' + inC + '/' + req + '</td>' +
-                      '<td style="text-align:center; color:#FF007F; font-weight:bold;">' + outC + '/' + inC + '</td>' +
-                      '<td style="text-align:center;">' +
-                        (isDone 
-                          ? '<span style="background:#064E3B; color:#6EE7B7; padding:2px 6px; border-radius:4px; font-size:10px; font-weight:bold;">Compleet</span>'
-                          : '<span style="background:#78350F; color:#FCD34D; padding:2px 6px; border-radius:4px; font-size:10px; font-weight:bold;">Actief</span>') +
-                      '</td>' +
-                    '</tr>';
-          }
-          html += '</tbody></table></div>';
-        } else {
-          html += '<div style="font-size:12px; color:#64748B; font-style:italic;">Nog geen artikelen gekoppeld. Start Load-In om direct artikelen of kratten te scannen.</div>';
-        }
-        html += '</div>';
-      }
-      cont.innerHTML = html;
-
-      if (activeProjectScan.projectId) {
-        var inp = document.getElementById("manual-scan-input");
-        if (inp) inp.focus();
-      }
+            <table class="gig-table">
+              <thead>
+                <tr>
+                  <th>Aantal</th>
+                  <th>Artikel</th>
+                  <th>Opslaglocatie</th>
+                  <th>In / Uit</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${items.map(item => `
+                  <tr>
+                    <td><strong>${item.requiredCount}x</strong></td>
+                    <td>${escapeHtml(item.gearName)} <span style="color:#6B7280;font-family:monospace;">[${escapeHtml(item.gearQr)}]</span></td>
+                    <td><span class="loc-tag">📦 ${escapeHtml(item.defaultLocation || 'Niet ingedeeld')}</span></td>
+                    <td><span style="color:var(--cyan);">In: ${item.loadedInCount || 0}/${item.requiredCount}</span> &nbsp; <span style="color:var(--magenta);">Uit: ${item.loadedOutCount || 0}/${item.loadedInCount || 0}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }).join('');
     }
 
-    async function deleteProjectCloud(projectKey, encName) {
-      var name = decodeURIComponent(encName);
-      if (!confirm('Weet je zeker dat je evenement "' + name + '" definitief wilt verwijderen?')) return;
+    // =========================================================
+    // A4 PAKBON GENERATOR VOOR THE LEDSHED
+    // =========================================================
+    function printPackingSlip(projectId) {
+      const project = allProjects.find(p => String(p.id) === String(projectId));
+      if (!project) return;
 
-      try {
-        await db.ref("projects/" + projectKey).remove();
-        showToast('🗑️ Evenement "' + name + '" verwijderd!', 'ok');
-      } catch (e) {
-        showToast('❌ Fout bij verwijderen: ' + e.message, 'err');
-      }
-    }
-
-    // --- 8. LOAD-IN / LOAD-OUT (INCLUSIEF SLIMME KRAT-SCAN) ---
-    function setProjectScanMode(projectId, mode) {
-      if (activeProjectScan.projectId == projectId && activeProjectScan.mode === mode) {
-        stopProjectScan();
-      } else {
-        activeProjectScan = { projectId: projectId, mode: mode };
-        renderProjects();
-      }
-    }
-
-    function stopProjectScan() {
-      activeProjectScan = { projectId: null, mode: null };
-      renderProjects();
-    }
-
-    function submitManualScan(projectId) {
-      var input = document.getElementById("manual-scan-input");
-      if (!input) return;
-      var code = input.value.trim();
-      if (!code) return;
-      input.value = "";
-      processProjectBarcodeScan(projectId, activeProjectScan.mode, code);
-    }
-
-    async function processProjectBarcodeScan(projectKey, mode, code) {
-      var proj = allProjects.find(function(p) { return (p._firebaseKey || p.id) == projectKey; });
-      if (!proj) return;
-
-      var items = proj.items ? (Array.isArray(proj.items) ? proj.items.filter(Boolean) : Object.values(proj.items)) : [];
-      var normalizedCode = code.trim().toLowerCase();
-
-      // CHECK 1: Is dit een KRAT-barcode (bijv. "KRAT-7" of "Krat 7")?
-      var crateItems = allGear.filter(function(g) {
-        var loc = (g.defaultLocation || "").trim();
-        var locZplBarcode = loc.toUpperCase().replace(/[^A-Z0-9_-]/g, '-').toLowerCase();
-        return loc.toLowerCase() === normalizedCode || locZplBarcode === normalizedCode;
+      const rawItems = Array.isArray(project.items) ? project.items : Object.values(project.items || {});
+      const sortedItems = [...rawItems].sort((a, b) => {
+        const locCmp = (a.defaultLocation || '').toLowerCase().localeCompare((b.defaultLocation || '').toLowerCase());
+        if (locCmp !== 0) return locCmp;
+        return (a.gearName || '').toLowerCase().localeCompare((b.gearName || '').toLowerCase());
       });
 
-      if (crateItems.length > 0) {
-        var crateName = crateItems[0].defaultLocation;
-        if (mode === "LOAD_IN") {
-          for (var c = 0; c < crateItems.length; c++) {
-            var gItem = crateItems[c];
-            var idx = items.findIndex(function(i) { return (i.gearQr || "").trim().toLowerCase() === gItem.qrCode.trim().toLowerCase(); });
-            var qty = parseInt(gItem.quantity) || 1;
-            if (idx !== -1) {
-              var target = Math.max(parseInt(items[idx].requiredCount) || 1, qty);
-              items[idx].requiredCount = target;
-              items[idx].loadedInCount = target;
-            } else {
-              items.push({
-                gearQr: gItem.qrCode,
-                gearName: gItem.name,
-                defaultLocation: gItem.defaultLocation,
-                category: gItem.category,
-                photoUri: gItem.photoUri || null,
-                requiredCount: qty,
-                loadedInCount: qty,
-                loadedOutCount: 0
-              });
+      const totalLines = sortedItems.length;
+      const totalPieces = sortedItems.reduce((sum, i) => sum + (Number(i.requiredCount) || 0), 0);
+      const uniqueLocations = [...new Set(sortedItems.map(i => (i.defaultLocation || '').trim()).filter(Boolean))];
+
+      const now = new Date();
+      const printDate = now.toLocaleDateString('nl-NL') + ' ' + now.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
+
+      const rowsHtml = sortedItems.map(item => {
+        const photo = item.photoUri || findGearPhoto(item.gearQr);
+        const imgHtml = photo
+          ? `<img src="${photo}" class="thumb" />`
+          : `<div class="thumb-placeholder">-</div>`;
+
+        return `
+          <tr>
+            <td class="col-check"><span class="checkbox"></span></td>
+            <td class="col-photo">${imgHtml}</td>
+            <td class="col-qty">${item.requiredCount}x</td>
+            <td class="col-name">
+              <div class="item-title">${escapeHtml(item.gearName)}</div>
+              <div class="item-meta">Code: ${escapeHtml(item.gearQr)} &bull; ${escapeHtml(item.category || 'Overig')}</div>
+            </td>
+            <td class="col-loc"><span class="loc-badge">${escapeHtml(item.defaultLocation || 'Niet ingedeeld')}</span></td>
+            <td class="col-retour"><span class="checkbox"></span></td>
+          </tr>
+        `;
+      }).join('');
+
+      const html = `
+        <!DOCTYPE html>
+        <html lang="nl">
+        <head>
+          <meta charset="UTF-8" />
+          <title>The LedShed - Pakbon ${escapeHtml(project.name)}</title>
+          <style>
+            @page { size: A4; margin: 12mm; }
+            * { box-sizing: border-box; }
+            body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #111827; font-size: 11px; margin: 0; padding: 0; line-height: 1.4; }
+            .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
+            .brand-name { font-size: 26px; font-weight: 900; letter-spacing: 1.5px; color: #0f172a; margin: 0; }
+            .brand-sub { font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+            .doc-info { text-align: right; }
+            .doc-title { font-size: 16px; font-weight: 800; color: #0284c7; text-transform: uppercase; }
+            .doc-date { font-size: 10px; color: #64748b; }
+            .gig-box { display: flex; justify-content: space-between; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; }
+            .gig-col { width: 48%; }
+            .gig-label { font-size: 9px; text-transform: uppercase; color: #64748b; font-weight: 700; }
+            .gig-val { font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+            table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+            thead th { background: #0f172a; color: #ffffff; text-align: left; padding: 7px 6px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+            tbody tr { border-bottom: 1px solid #e2e8f0; page-break-inside: avoid; }
+            tbody tr:nth-child(even) { background: #f8fafc; }
+            td { padding: 6px; vertical-align: middle; }
+            .col-check, .col-retour { width: 36px; text-align: center; }
+            .col-photo { width: 48px; text-align: center; }
+            .col-qty { width: 48px; font-size: 13px; font-weight: 800; color: #0f172a; text-align: center; }
+            .col-loc { width: 135px; }
+            .checkbox { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #475569; border-radius: 3px; }
+            .thumb { width: 38px; height: 38px; object-fit: contain; background: #000; border-radius: 4px; border: 1px solid #cbd5e1; }
+            .thumb-placeholder { width: 38px; height: 38px; line-height: 38px; text-align: center; background: #e2e8f0; color: #94a3b8; border-radius: 4px; font-size: 10px; }
+            .item-title { font-size: 12px; font-weight: 700; color: #0f172a; }
+            .item-meta { font-size: 9.5px; color: #64748b; font-family: monospace; }
+            .loc-badge { display: inline-block; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 3px 7px; border-radius: 4px; font-weight: 700; font-size: 10px; }
+            .totals-box { display: flex; justify-content: space-between; background: #f1f5f9; border: 1.5px solid #94a3b8; border-radius: 6px; padding: 10px 14px; margin-bottom: 18px; page-break-inside: avoid; }
+            .total-item { text-align: center; }
+            .total-num { font-size: 16px; font-weight: 900; color: #0f172a; }
+            .total-lbl { font-size: 9.5px; color: #475569; text-transform: uppercase; }
+            .sign-row { display: flex; justify-content: space-between; margin-top: 20px; page-break-inside: avoid; }
+            .sign-box { width: 45%; border-top: 1px solid #64748b; padding-top: 5px; font-size: 10px; color: #475569; }
+            @media print {
+              body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             }
-          }
-          playBeep("new");
-          showToast('📦 Hele ' + crateName + ' (' + crateItems.length + ' artikelen) in één keer ingeladen!', 'ok');
-        } else if (mode === "LOAD_OUT") {
-          var packedCount = 0;
-          for (var d = 0; d < crateItems.length; d++) {
-            var gOut = crateItems[d];
-            var oIdx = items.findIndex(function(i) { return (i.gearQr || "").trim().toLowerCase() === gOut.qrCode.trim().toLowerCase(); });
-            if (oIdx !== -1 && (parseInt(items[oIdx].loadedInCount) || 0) > 0) {
-              items[oIdx].loadedOutCount = items[oIdx].loadedInCount;
-              packedCount++;
-            }
-          }
-          playBeep("new");
-          showToast('📦 Hele ' + crateName + ' (' + packedCount + ' artikelen) compleet ingepakt!', 'ok');
-        }
+          </style>
+        </head>
+        <body>
+          <div class="header">
+            <div>
+              <div class="brand-name">The LedShed</div>
+              <div class="brand-sub">Licht &amp; Geluid Verhuur &bull; Pakbon</div>
+            </div>
+            <div class="doc-info">
+              <div class="doc-title">Pakbon / Laadlijst</div>
+              <div class="doc-date">Afgedrukt op: ${printDate}</div>
+            </div>
+          </div>
 
-        proj.items = items;
-        await saveProjectToCloud(projectKey, proj);
-        return;
-      }
+          <div class="gig-box">
+            <div class="gig-col">
+              <div class="gig-label">Evenement / Gig</div>
+              <div class="gig-val">${escapeHtml(project.name)}</div>
+              <div class="gig-label">Locatie</div>
+              <div class="gig-val" style="margin-bottom:0;">${escapeHtml(project.location || '-')}</div>
+            </div>
+            <div class="gig-col">
+              <div class="gig-label">Datum Evenement</div>
+              <div class="gig-val">${escapeHtml(project.date || '-')}</div>
+              <div class="gig-label">Kratten / Opslaglocaties</div>
+              <div class="gig-val" style="margin-bottom:0; font-size:11px;">${escapeHtml(uniqueLocations.join(', ') || '-')}</div>
+            </div>
+          </div>
 
-      // CHECK 2: Regulier los artikel scannen
-      var gearInfo = allGear.find(function(g) {
-        return (g.qrCode || "").trim().toLowerCase() === normalizedCode;
-      });
+          <table>
+            <thead>
+              <tr>
+                <th class="col-check">Uit</th>
+                <th class="col-photo">Foto</th>
+                <th class="col-qty">Aantal</th>
+                <th>Artikel &amp; Barcode</th>
+                <th class="col-loc">Opslaglocatie / Krat</th>
+                <th class="col-retour">Retour</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
 
-      if (!gearInfo) {
-        playBeep("err");
-        showToast('❌ Barcode of krat "' + code + '" bestaat niet in je voorraad!', "err");
-        return;
-      }
+          <div class="totals-box">
+            <div class="total-item">
+              <div class="total-num">${totalLines}</div>
+              <div class="total-lbl">Unieke artikelen</div>
+            </div>
+            <div class="total-item">
+              <div class="total-num">${totalPieces}</div>
+              <div class="total-lbl">Totaal aantal stuks</div>
+            </div>
+            <div class="total-item">
+              <div class="total-num">${uniqueLocations.length}</div>
+              <div class="total-lbl">Kratten / Locaties</div>
+            </div>
+          </div>
 
-      var entryIndex = items.findIndex(function(i) {
-        return (i.gearQr || "").trim().toLowerCase() === normalizedCode;
-      });
+          <div class="sign-row">
+            <div class="sign-box">Klaargezet / Meegegeven door:</div>
+            <div class="sign-box">Compleet retour gecontroleerd door:</div>
+          </div>
+        </body>
+        </html>
+      `;
 
-      if (mode === "LOAD_IN") {
-        if (entryIndex !== -1) {
-          var entry = items[entryIndex];
-          var curIn = parseInt(entry.loadedInCount) || 0;
-          var req = parseInt(entry.requiredCount) || 1;
-          var maxStock = parseInt(gearInfo.quantity) || 99;
-
-          if (curIn < req) {
-            entry.loadedInCount = curIn + 1;
-            playBeep("ok");
-            showToast('✅ Ingeladen: ' + entry.gearName + ' (' + entry.loadedInCount + '/' + req + ')', "ok");
-          } else if (curIn < maxStock) {
-            entry.requiredCount = req + 1;
-            entry.loadedInCount = curIn + 1;
-            playBeep("new");
-            showToast('➕ Extra exemplaar ingeladen: ' + entry.gearName + ' (' + entry.loadedInCount + '/' + maxStock + ')', "ok");
-          } else {
-            playBeep("err");
-            showToast('⚠️ Alle ' + maxStock + ' stuks van "' + entry.gearName + '" uit voorraad zijn al ingeladen!', "warn");
-            return;
-          }
-        } else {
-          items.push({
-            gearQr: gearInfo.qrCode,
-            gearName: gearInfo.name,
-            defaultLocation: gearInfo.defaultLocation,
-            category: gearInfo.category,
-            photoUri: gearInfo.photoUri || null,
-            requiredCount: 1,
-            loadedInCount: 1,
-            loadedOutCount: 0
-          });
-          playBeep("new");
-          showToast('➕ Nieuw toegevoegd aan project: ' + gearInfo.name, "ok");
-        }
-      } else if (mode === "LOAD_OUT") {
-        if (entryIndex === -1) {
-          playBeep("err");
-          showToast('❌ "' + gearInfo.name + '" hoort niet bij dit evenement!', "err");
-          return;
-        }
-        var outEntry = items[entryIndex];
-        var inC = parseInt(outEntry.loadedInCount) || 0;
-        var outC = parseInt(outEntry.loadedOutCount) || 0;
-
-        if (inC === 0) {
-          playBeep("err");
-          showToast('⚠️ "' + outEntry.gearName + '" was nog niet ingeladen bij opbouw!', "warn");
-          return;
-        } else if (outC >= inC) {
-          playBeep("err");
-          showToast('⚠️ Alle stuks van "' + outEntry.gearName + '" zitten al in ' + (outEntry.defaultLocation || 'het krat') + '!', "warn");
-          return;
-        } else {
-          outEntry.loadedOutCount = outC + 1;
-          playBeep("ok");
-          showToast('📦 Inpakken in [' + (outEntry.defaultLocation || 'Krat') + ']: ' + outEntry.gearName + ' (' + outEntry.loadedOutCount + '/' + inC + ')', "ok");
-        }
-      }
-
-      proj.items = items;
-      await saveProjectToCloud(projectKey, proj);
+      const printWin = window.open('', '_blank', 'width=900,height=1100');
+      printWin.document.open();
+      printWin.document.write(html);
+      printWin.document.close();
+      printWin.onload = () => {
+        printWin.focus();
+        printWin.print();
+      };
     }
-
-    async function saveProjectToCloud(projectKey, proj) {
-      try {
-        var cleanCopy = {
-          id: Number(proj.id) || Date.now(),
-          name: proj.name || "",
-          location: proj.location || "",
-          date: proj.date || "",
-          items: proj.items || []
-        };
-        await db.ref("projects/" + projectKey).set(cleanCopy);
-      } catch (e) {
-        playBeep("err");
-        showToast("❌ Fout bij opslaan naar cloud: " + e.message, "err");
-      }
-    }
-
-    // --- 9. ZPL GENERATOR (KRAT ÉN LOS APPARAAT) ---
-    function generateCrateZpl(locName, items) {
-      var barcodeData = locName.toUpperCase().replace(/[^A-Z0-9_-]/g, '-');
-      if (!barcodeData) barcodeData = "KRAT";
-
-      var z = "^XA\n^PW812\n^LL1218\n^CI28\n";
-      z += "^FO40,40^GB732,1138,4^FS\n";
-      z += "^FO70,70^A0N,50,50^FDGIGMATE CRATE LABEL^FS\n";
-      z += "^FO70,130^GB672,3,3^FS\n";
-      z += "^FO70,160^A0N,75,75^FDKRAT: " + locName.toUpperCase() + "^FS\n";
-      z += "^FO70,260^BY3,3,90\n^BCN,90,Y,N,N\n^FD" + barcodeData + "^FS\n";
-      z += "^FO70,410^GB672,2,2^FS\n";
-      z += "^FO70,430^A0N,32,32^FDVASTE INHOUD (" + items.length + " ARTIKELEN):^FS\n";
-      
-      var y = 480;
-      var maxItems = Math.min(items.length, 12);
-      for (var i = 0; i < maxItems; i++) {
-        var it = items[i];
-        var nameClean = (it.name || "Apparaat").substring(0, 24);
-        var qrClean = (it.qrCode || "").substring(0, 10);
-        var qty = it.quantity || 1;
-        
-        z += "^FO70," + y + "^A0N,28,28^FD- [" + qrClean + "] " + nameClean + "^FS\n";
-        z += "^FO680," + y + "^A0N,28,28^FD" + qty + "x^FS\n";
-        y += 44;
-      }
-      if (items.length > 12) {
-        z += "^FO70," + y + "^A0N,24,24^FD... en nog " + (items.length - 12) + " extra artikel(en)^FS\n";
-      }
-      z += "^FO70,1110^A0N,22,22^FDGIGMATE STAGE GEAR • PRINTDATUM: " + new Date().toLocaleDateString('nl-NL') + "^FS\n";
-      z += "^XZ\n";
-      return z;
-    }
-
-    function generateItemZpl(item) {
-      var qr = (item.qrCode || "0000").trim();
-      var z = "^XA\n^PW812\n^LL1218\n^CI28\n";
-      z += "^FO40,40^GB732,1138,4^FS\n";
-      z += "^FO70,70^A0N,45,45^FDGIGMATE EQUIPMENT TAG^FS\n";
-      z += "^FO70,130^GB672,3,3^FS\n";
-      z += "^FO70,170^A0N,65,65^FD" + (item.name || "APPARAAT").toUpperCase().substring(0, 20) + "^FS\n";
-      z += "^FO70,255^A0N,35,35^FDCATEGORIE: " + (item.category || "-").toUpperCase() + "^FS\n";
-      z += "^FO70,340^BY4,3,140\n^BCN,140,Y,N,N\n^FD" + qr + "^FS\n";
-      z += "^FO70,560^GB672,3,3^FS\n";
-      z += "^FO70,600^A0N,55,55^FDVASTE LOCATIE / KRAT:^FS\n";
-      z += "^FO70,680^A0N,90,90^FD" + (item.defaultLocation || "OVERIG").toUpperCase() + "^FS\n";
-      z += "^FO70,820^A0N,35,35^FDAANTAL IN VOORRAAD: " + (item.quantity || 1) + " STUK(S)^FS\n";
-      if (item.description) {
-        z += "^FO70,890^A0N,28,28^FDNOTITIE: " + item.description.substring(0, 38) + "^FS\n";
-      }
-      z += "^FO70,1110^A0N,22,22^FDGIGMATE STAGE GEAR • PROPERTY OF ARJAN BRUINS^FS\n";
-      z += "^XZ\n";
-      return z;
-    }
-
-    function openZplModal(encLoc) {
-      var locName = decodeURIComponent(encLoc);
-      currentZplName = locName;
-
-      var items = allGear.filter(function(g) {
-        return (g.defaultLocation || "Overig").trim().toLowerCase() === locName.toLowerCase();
-      });
-
-      var zplCode = generateCrateZpl(locName, items);
-      document.getElementById('zpl-output').value = zplCode;
-      document.getElementById('zpl-modal-title').textContent = "Zebra Kratlabel: " + locName;
-      document.getElementById('zpl-preview-wrap').style.display = 'none';
-      document.getElementById('zpl-modal').style.display = 'flex';
-    }
-
-    function openItemZplModal(item) {
-      closeModal();
-      currentZplName = item.name || item.qrCode;
-      var zplCode = generateItemZpl(item);
-      document.getElementById('zpl-output').value = zplCode;
-      document.getElementById('zpl-modal-title').textContent = "Artikel Label: " + currentZplName;
-      document.getElementById('zpl-preview-wrap').style.display = 'none';
-      document.getElementById('zpl-modal').style.display = 'flex';
-    }
-
-    function closeZplModal() {
-      document.getElementById('zpl-modal').style.display = 'none';
-    }
-
-    function copyZplCode() {
-      var textarea = document.getElementById('zpl-output');
-      textarea.select();
-      document.execCommand('copy');
-      showToast('📋 ZPL-code gekopieerd naar klembord!', 'ok');
-    }
-
-    function downloadZplFile() {
-      var zpl = document.getElementById('zpl-output').value;
-      var blob = new Blob([zpl], { type: 'text/plain' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = "label_" + currentZplName.replace(/[^a-zA-Z0-9]/g, '_') + ".zpl";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }
-
-    function previewZplLabel() {
-      var zpl = document.getElementById('zpl-output').value;
-      var wrap = document.getElementById('zpl-preview-wrap');
-      var img = document.getElementById('zpl-preview-img');
-      var url = "https://api.labelary.com/v1/printers/8dpmm/labels/4x6/0/" + encodeURIComponent(zpl);
-      img.src = url;
-      wrap.style.display = 'block';
-    }
-
-    function directPrintZpl() {
-      var zpl = document.getElementById('zpl-output').value;
-      var imgUrl = "https://api.labelary.com/v1/printers/8dpmm/labels/4x6/0/" + encodeURIComponent(zpl);
-
-      var printWindow = window.open('', '_blank', 'width=600,height=800');
-      if (!printWindow) {
-        showToast("⚠️ Pop-up geblokkeerd! Sta pop-ups toe voor deze site.", "warn");
-        return;
-      }
-      printWindow.document.write('<!DOCTYPE html><html><head><title>Print Label - ' + currentZplName + '</title>');
-      printWindow.document.write('<style>@page { size: 102mm 152mm; margin: 0; } body { margin: 0; display: flex; justify-content: center; align-items: center; background: #fff; } img { width: 100%; height: auto; max-height: 100vh; object-fit: contain; }</style>');
-      printWindow.document.write('</head><body>');
-      printWindow.document.write('<img src="' + imgUrl + '" onload="setTimeout(function(){ window.print(); window.close(); }, 250);" />');
-      printWindow.document.write('</body></html>');
-      printWindow.document.close();
-    }
-
-    // --- 10. MODAL ARTIKEL DETAILS ---
-    function openModal(encCode) {
-      var code = decodeURIComponent(encCode);
-      var item = allGear.find(function(g) { return (g.qrCode || "").toLowerCase() === code.toLowerCase(); });
-      if (!item) return;
-
-      document.getElementById('modal-title').textContent = item.name || 'Artikel';
-      document.getElementById('modal-code').textContent = item.qrCode || '-';
-      document.getElementById('modal-cat').textContent = item.category || '-';
-      document.getElementById('modal-loc').textContent = '📦 ' + (item.defaultLocation || '-');
-      document.getElementById('modal-qty').textContent = (item.quantity || 1) + ' stuk(s)';
-      document.getElementById('modal-desc').textContent = item.description || 'Geen extra opmerkingen.';
-
-      var btnZpl = document.getElementById('btn-item-zpl');
-      btnZpl.onclick = function() { openItemZplModal(item); };
-
-      var imgWrap = document.getElementById('modal-img-wrap');
-      var img = document.getElementById('modal-img');
-      if (item.photoUri) {
-        img.src = item.photoUri;
-        imgWrap.style.display = 'block';
-      } else {
-        imgWrap.style.display = 'none';
-      }
-
-      document.getElementById('modal').style.display = 'flex';
-    }
-
-    function closeModal() {
-      document.getElementById('modal').style.display = 'none';
-    }
-
-    // --- 11. USB / BLUETOOTH HANDSCANNER LISTENER (ARTIKEL ÉN KRAT) ---
-    var scanBuffer = "";
-    var lastKeyTime = Date.now();
-
-    window.addEventListener("keydown", function(e) {
-      if (e.key === "Escape") {
-        closeModal();
-        closeZplModal();
-        closeAuthModal();
-      }
-
-      var activeEl = document.activeElement;
-      if (activeEl && (activeEl.id === "search-box" || activeEl.id === "manual-scan-input" || activeEl.id === "auth-email" || activeEl.id === "auth-pass")) {
-        return;
-      }
-
-      var now = Date.now();
-      if (now - lastKeyTime > 120) {
-        scanBuffer = "";
-      }
-      lastKeyTime = now;
-
-      if (e.key === "Enter") {
-        var code = scanBuffer.trim();
-        if (code.length > 0) {
-          if (activeProjectScan.projectId && activeProjectScan.mode) {
-            processProjectBarcodeScan(activeProjectScan.projectId, activeProjectScan.mode, code);
-          } else {
-            // Check 1: Is het een los artikel?
-            var foundItem = allGear.find(function(g) { return (g.qrCode || "").toLowerCase() === code.toLowerCase(); });
-            if (foundItem) {
-              playBeep("ok");
-              openModal(encodeURIComponent(foundItem.qrCode));
-            } else {
-              // Check 2: Is het een krat-barcode (zoals KRAT-7)? Toon dan direct alle artikelen uit dat krat!
-              var crateMatches = allGear.filter(function(g) { return isCrateMatch(g.defaultLocation, code); });
-              if (crateMatches.length > 0) {
-                playBeep("new");
-                var realCrateName = crateMatches[0].defaultLocation;
-                switchTab('inventory');
-                document.getElementById('search-box').value = realCrateName;
-                renderGear();
-                showToast('📦 ' + realCrateName + ' geopend (' + crateMatches.length + ' artikelen)', 'ok');
-              } else {
-                playBeep("err");
-                showToast('❌ Gezochte barcode of krat "' + code + '" niet gevonden', 'err');
-              }
-            }
-          }
-        }
-        scanBuffer = "";
-      } else if (e.key.length === 1) {
-        scanBuffer += e.key;
-      }
-    });
   </script>
 </body>
 </html>
