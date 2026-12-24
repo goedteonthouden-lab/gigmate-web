@@ -20,17 +20,29 @@
     }
 
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: var(--bg-dark); color: var(--text); }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text);
+    }
 
     header {
-      background: var(--header-bg); border-bottom: 1px solid var(--border);
-      padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand h1 { margin: 0; font-size: 22px; letter-spacing: 2px; color: var(--cyan); font-weight: 900; }
     .badge {
-      font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px;
-      background: rgba(255, 0, 127, 0.2); color: var(--magenta); border: 1px solid rgba(255, 0, 127, 0.4);
+      font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 4px;
+      background: rgba(255, 0, 127, 0.2); color: var(--magenta); border: 1px solid rgba(255, 0, 127, 0.45);
+      letter-spacing: 1px;
     }
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .status-pill {
@@ -39,13 +51,20 @@
     }
 
     nav {
-      background: #090F1C; display: flex; border-bottom: 1px solid var(--border);
-      padding: 0 24px; gap: 4px; overflow-x: auto;
+      background: #090F1C;
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      gap: 4px;
+      overflow-x: auto;
     }
     nav button {
       background: none; border: none; color: var(--muted); padding: 14px 16px;
-      font-size: 14px; font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      border-bottom: 3px solid transparent; white-space: nowrap;
+      transition: color 0.15s ease;
     }
+    nav button:hover { color: var(--text); }
     nav button.active { color: var(--cyan); border-bottom-color: var(--cyan); }
 
     main { max-width: 1240px; margin: 0 auto; padding: 20px 24px 70px; }
@@ -53,16 +72,21 @@
     .btn {
       border: none; border-radius: 8px; padding: 9px 14px; font-weight: 700;
       font-size: 13px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: opacity 0.15s ease;
     }
-    .btn:hover { opacity: 0.9; }
+    .btn:hover { opacity: 0.88; }
     .btn-cyan { background: var(--cyan); color: #000; }
+    .btn-magenta { background: var(--magenta); color: #fff; }
     .btn-green { background: var(--green); color: #000; }
     .btn-amber { background: var(--amber); color: #000; }
     .btn-outline { background: transparent; color: var(--text); border: 1px solid #374151; }
     .btn-red { background: var(--red); color: #fff; }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
 
-    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .toolbar {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 16px; flex-wrap: wrap;
+    }
     .search-group { display: flex; gap: 10px; flex: 1; flex-wrap: wrap; align-items: center; }
 
     input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
@@ -72,16 +96,16 @@
     .search-group input { flex: 1; min-width: 220px; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
-    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
 
     .gear-row { display: flex; gap: 12px; align-items: center; }
     .gear-thumb {
       width: 56px; height: 56px; border-radius: 8px; background: #000;
       border: 1px solid #374151; object-fit: contain; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center; color: #4B5563;
+      display: flex; align-items: center; justify-content: center; color: #4B5563; font-size: 12px;
     }
     .gear-info { flex: 1; min-width: 0; }
-    .gear-title { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
+    .gear-title { font-weight: 700; font-size: 15px; margin-bottom: 3px; word-break: break-word; }
     .gear-meta { font-size: 12px; color: var(--muted); font-family: monospace; }
     .loc-tag {
       display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 700;
@@ -104,17 +128,34 @@
       border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; gap: 12px;
     }
 
-    .gig-card { margin-bottom: 16px; }
+    .gig-card {
+      margin-bottom: 16px;
+      border-left: 4px solid var(--cyan);
+    }
+    .gig-card.archived-card {
+      border-left-color: var(--amber);
+      opacity: 0.92;
+    }
     .gig-header {
       display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 12px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+      gap: 12px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
     .gig-title { font-size: 19px; font-weight: 900; margin: 0 0 4px; }
-    .gig-sub { font-size: 13px; color: var(--muted); }
+    .gig-sub { font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .gig-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
-    .gig-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .gig-table th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; padding: 8px 6px; border-bottom: 1px solid var(--border); }
+    .table-wrap { overflow-x: auto; }
+    .gig-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 560px; }
+    .gig-table th {
+      text-align: left; color: var(--muted); font-size: 11px;
+      text-transform: uppercase; padding: 8px 6px; border-bottom: 1px solid var(--border);
+    }
     .gig-table td { padding: 8px 6px; border-bottom: 1px solid #1a2234; vertical-align: middle; }
+    .gig-item-thumb {
+      width: 34px; height: 34px; border-radius: 4px; object-fit: contain;
+      background: #000; border: 1px solid #374151; vertical-align: middle;
+    }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
@@ -122,12 +163,13 @@
     }
     .modal {
       background: var(--card-bg); border: 1px solid #374151; border-radius: 14px;
-      width: 100%; max-width: 600px; max-height: 92vh; overflow-y: auto; padding: 20px;
+      width: 100%; max-width: 620px; max-height: 92vh; overflow-y: auto; padding: 20px;
     }
     .modal h2 { margin: 0 0 14px; color: var(--cyan); font-size: 18px; }
     .section-label {
       font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
-      color: var(--magenta); font-weight: 800; margin: 14px 0 8px; border-bottom: 1px solid #1F2937; padding-bottom: 4px;
+      color: var(--magenta); font-weight: 800; margin: 14px 0 8px;
+      border-bottom: 1px solid #1F2937; padding-bottom: 4px;
     }
     .form-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .form-group { margin-bottom: 10px; flex: 1; min-width: 150px; }
@@ -135,14 +177,27 @@
     .form-group input, .form-group select, .form-group textarea { width: 100%; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
-    .gear-picker { max-height: 250px; overflow-y: auto; border: 1px solid #374151; border-radius: 8px; padding: 6px; background: var(--bg-dark); }
-    .picker-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-bottom: 1px solid #1F2937; gap: 8px; font-size: 13px; }
-    .picker-row input[type="number"] { width: 66px; padding: 4px 6px; text-align: center; }
+    .gear-picker {
+      max-height: 260px; overflow-y: auto; border: 1px solid #374151;
+      border-radius: 8px; padding: 6px; background: var(--bg-dark);
+    }
+    .picker-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 6px 8px; border-bottom: 1px solid #1F2937; gap: 8px; font-size: 13px;
+    }
+    .picker-row input[type="number"] { width: 68px; padding: 4px 6px; text-align: center; }
 
-    .login-box { max-width: 400px; margin: 60px auto; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .login-box {
+      max-width: 400px; margin: 60px auto; background: var(--card-bg);
+      border: 1px solid var(--border); border-radius: 14px; padding: 24px;
+    }
     .login-box h2 { margin-top: 0; color: var(--cyan); }
     .login-box input { width: 100%; margin-bottom: 12px; }
     .error-msg { color: var(--red); font-size: 13px; margin-bottom: 10px; }
+    .empty-state {
+      background: var(--card-bg); border: 1px dashed #374151; border-radius: 12px;
+      padding: 28px; text-align: center; color: var(--muted); font-size: 14px;
+    }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -162,6 +217,7 @@
 
   <nav id="mainNav" class="hidden">
     <button id="tab-gigs" class="active" onclick="switchTab('gigs')">Gigs (<span id="count-gigs">0</span>)</button>
+    <button id="tab-archive" onclick="switchTab('archive')">Archief (<span id="count-archive">0</span>)</button>
     <button id="tab-gear" onclick="switchTab('gear')">Voorraad (<span id="count-gear">0</span>)</button>
     <button id="tab-clients" onclick="switchTab('clients')">Klanten (<span id="count-clients">0</span>)</button>
     <button id="tab-categories" onclick="switchTab('categories')">Categorieën (<span id="count-cats">0</span>)</button>
@@ -180,18 +236,28 @@
 
   <!-- Hoofdinhoud -->
   <main id="appSection" class="hidden">
-    <!-- Tab: Gigs -->
+
+    <!-- Tab: Actieve Gigs -->
     <section id="view-gigs">
       <div class="toolbar">
         <div class="search-group">
-          <h2 style="margin:0; font-size:18px;">Evenementen / Gigs</h2>
-          <label style="font-size:13px; color:#9CA3AF; cursor:pointer; margin-left:12px;">
-            <input type="checkbox" id="showArchivedToggle" onchange="renderGigs()" /> Toon archief
-          </label>
+          <h2 style="margin:0; font-size:18px; white-space:nowrap;">Actieve Gigs</h2>
+          <input type="text" id="gigSearch" placeholder="Zoek op gig, locatie, klant of datum..." oninput="renderGigs()" />
         </div>
         <button class="btn btn-cyan" onclick="openGigModal()">+ Nieuwe Gig</button>
       </div>
       <div id="gigsContainer"></div>
+    </section>
+
+    <!-- Tab: Archief -->
+    <section id="view-archive" class="hidden">
+      <div class="toolbar">
+        <div class="search-group">
+          <h2 style="margin:0; font-size:18px; white-space:nowrap;">Archief</h2>
+          <input type="text" id="archiveSearch" placeholder="Zoek in archief..." oninput="renderGigs()" />
+        </div>
+      </div>
+      <div id="archiveContainer"></div>
     </section>
 
     <!-- Tab: Voorraad -->
@@ -211,7 +277,10 @@
     <!-- Tab: Klanten -->
     <section id="view-clients" class="hidden">
       <div class="toolbar">
-        <h2 style="margin:0; font-size:18px;">Klanten (CRM)</h2>
+        <div class="search-group">
+          <h2 style="margin:0; font-size:18px; white-space:nowrap;">Klanten (CRM)</h2>
+          <input type="text" id="clientSearch" placeholder="Zoek op naam, klantnummer of plaats..." oninput="renderClients()" />
+        </div>
         <button class="btn btn-cyan" onclick="openClientModal()">+ Nieuwe Klant</button>
       </div>
       <div id="clientsContainer" class="grid"></div>
@@ -238,6 +307,7 @@
       </div>
       <div id="locationsContainer"></div>
     </section>
+
   </main>
 
   <!-- Modal: Bedrijfsgegevens -->
@@ -249,20 +319,12 @@
         <div class="form-group"><label>Ondertitel</label><input type="text" id="setSubtitle" /></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>Adres</label><input type="text" id="setAddress" /></div>
-        <div class="form-group"><label>Postcode &amp; Plaats</label><input type="text" id="setCity" /></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>E-mailadres</label><input type="email" id="setEmail" /></div>
+        <div class="form-group"><label>Contactpersoon</label><input type="text" id="setContactName" /></div>
         <div class="form-group"><label>Telefoonnummer</label><input type="text" id="setPhone" /></div>
       </div>
       <div class="form-row">
-        <div class="form-group"><label>KvK-nummer</label><input type="text" id="setKvk" /></div>
-        <div class="form-group"><label>IBAN</label><input type="text" id="setIban" /></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>BTW-nummer</label><input type="text" id="setBtw" /></div>
-        <div class="form-group"><label>Betalingstermijn (dagen)</label><input type="number" id="setPayDays" min="0" value="14" /></div>
+        <div class="form-group"><label>E-mailadres</label><input type="email" id="setEmail" /></div>
+        <div class="form-group"><label>IBAN (optioneel)</label><input type="text" id="setIban" /></div>
       </div>
       <div class="modal-footer">
         <button class="btn btn-outline" onclick="closeModal('settingsModal')">Annuleren</button>
@@ -306,10 +368,10 @@
   <div id="gearModal" class="modal-backdrop hidden">
     <div class="modal">
       <h2 id="gearModalTitle">Nieuw Artikel</h2>
-      <input type="hidden" id="gearOldBarcode" />
+      <input type="hidden" id="gearOldKey" />
       <div class="form-row">
         <div class="form-group"><label>Barcode (qrCode)</label><input type="text" id="gearQr" /></div>
-        <div class="form-group"><label>Dagprijs / dailyRate (€)</label><input type="number" id="gearPrice" step="0.01" min="0" value="0" /></div>
+        <div class="form-group"><label>Dagtarief / dailyRate (€)</label><input type="number" id="gearPrice" step="0.01" min="0" value="0" /></div>
       </div>
       <div class="form-group"><label>Artikelnaam</label><input type="text" id="gearName" /></div>
       <div class="form-row">
@@ -332,9 +394,9 @@
 
   <!-- Modal: Gig -->
   <div id="gigModal" class="modal-backdrop hidden">
-    <div class="modal" style="max-width:720px;">
+    <div class="modal" style="max-width:740px;">
       <h2 id="gigModalTitle">Nieuwe Gig</h2>
-      <input type="hidden" id="gigId" />
+      <input type="hidden" id="gigFbKey" />
       <div class="section-label">Evenement &amp; Klant</div>
       <div class="form-row">
         <div class="form-group"><label>Naam Evenement / Gig</label><input type="text" id="gigName" /></div>
@@ -349,7 +411,7 @@
         <div class="form-group"><label>Klant (clientId)</label><select id="gigClientSelect" onchange="applySelectedClientDiscount()"></select></div>
         <div class="form-group"><label>Korting % (discountPercentage)</label><input type="number" id="gigDiscountPct" step="0.5" min="0" max="100" value="0" /></div>
       </div>
-      <div class="form-row" style="margin-top:4px;">
+      <div class="form-row" style="margin-top:6px;">
         <label style="font-size:13px; cursor:pointer; margin-right:20px;">
           <input type="checkbox" id="gigApplyBtw" /> 21% BTW toepassen (applyBtw)
         </label>
@@ -357,8 +419,8 @@
           <input type="checkbox" id="gigArchived" /> Gearchiveerd (isArchived)
         </label>
       </div>
-      <div class="section-label">Artikelen selecteren (dagprijs &amp; aantal)</div>
-      <input type="text" id="gigGearSearch" placeholder="Filter artikelen..." oninput="renderGigGearPicker()" style="width:100%; margin-bottom:8px;" />
+      <div class="section-label">Artikelen selecteren (dagtarief &amp; aantal)</div>
+      <input type="text" id="gigGearSearch" placeholder="Filter artikelen op naam, barcode of krat..." oninput="renderGigGearPicker()" style="width:100%; margin-bottom:8px;" />
       <div id="gigGearPicker" class="gear-picker"></div>
       <div class="modal-footer">
         <button class="btn btn-outline" onclick="closeModal('gigModal')">Annuleren</button>
@@ -367,7 +429,7 @@
     </div>
   </div>
 
-  <!-- Firebase SDK -->
+  <!-- Firebase SDK (v10 Compat) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -395,20 +457,31 @@
     let allCategories = [];
     let allLocations = [];
     let companySettings = {
-      companyName: 'The LedShed', subtitle: 'Licht & Geluid Verhuur',
-      address: '', city: 'Veenhuizen', email: '', phone: '',
-      kvk: '', iban: '', btw: '', payDays: 14
+      companyName: 'The LedShed',
+      subtitle: 'Licht & Geluid Verhuur',
+      contactName: 'Arjan Bruins',
+      phone: '+31643877558',
+      email: '',
+      iban: ''
     };
 
     let currentPhotoBase64 = null;
     let gigSelectedItems = {}; // qrCode -> { count, dailyRate }
+    let listenersAttached = false;
 
-    function safeKey(str) { return String(str || '').trim().replace(/[.#$\[\]]/g, '_'); }
+    function safeKey(str) {
+      return String(str || '').trim().replace(/[.#$\[\]]/g, '_');
+    }
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
     function formatEuro(num) {
       return '€ ' + (Number(num) || 0).toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function isProjectArchived(proj) {
+      return Boolean(proj && (proj.isArchived === true || proj.archived === true));
     }
 
     // =========================================================
@@ -422,7 +495,10 @@
       document.getElementById('logoutBtn').classList.toggle('hidden', !loggedIn);
       document.getElementById('settingsBtn').classList.toggle('hidden', !loggedIn);
       document.getElementById('statusPill').textContent = loggedIn ? ('🟢 ' + user.email) : 'Niet ingelogd';
-      if (loggedIn) attachListeners();
+      if (loggedIn && !listenersAttached) {
+        listenersAttached = true;
+        attachListeners();
+      }
     });
 
     function login() {
@@ -435,15 +511,22 @@
         errBox.classList.remove('hidden');
       });
     }
-    function logout() { auth.signOut(); }
+
+    function logout() {
+      listenersAttached = false;
+      auth.signOut();
+    }
 
     function switchTab(tab) {
-      ['gigs', 'gear', 'clients', 'categories', 'locations'].forEach(t => {
+      ['gigs', 'archive', 'gear', 'clients', 'categories', 'locations'].forEach(t => {
         document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
         document.getElementById('tab-' + t).classList.toggle('active', t === tab);
       });
     }
-    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
 
     // =========================================================
     // REALTIME DATABASE LISTENERS
@@ -469,11 +552,16 @@
 
       db.ref('gear_items').on('value', snap => {
         const val = snap.val() || {};
-        allGear = Object.entries(val).map(([key, item]) => ({
-          qrCode: item.qrCode || key,
-          dailyRate: Number(item.dailyRate) || 0,
-          ...item
-        })).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+        allGear = Object.entries(val)
+          .filter(([, item]) => item && typeof item === 'object')
+          .map(([key, item]) => ({
+            _fbKey: key,
+            qrCode: String(item.qrCode || key),
+            dailyRate: Number(item.dailyRate) || 0,
+            quantity: Number(item.quantity) || 1,
+            ...item
+          }))
+          .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
         document.getElementById('count-gear').textContent = allGear.length;
         rebuildDerivedLists();
         renderGear();
@@ -482,10 +570,14 @@
 
       db.ref('clients').on('value', snap => {
         const val = snap.val() || {};
-        allClients = Object.entries(val).map(([key, c]) => ({
-          id: Number(c.id || key),
-          ...c
-        })).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+        allClients = Object.entries(val)
+          .filter(([, c]) => c && typeof c === 'object')
+          .map(([key, c]) => ({
+            _fbKey: key,
+            id: Number(c.id || key) || 0,
+            ...c
+          }))
+          .sort((a, b) => (a.name || '').localeCompare(b.name || ''));
         document.getElementById('count-clients').textContent = allClients.length;
         renderClients();
         renderGigs();
@@ -493,11 +585,14 @@
 
       db.ref('projects').on('value', snap => {
         const val = snap.val() || {};
-        allProjects = Object.entries(val).map(([key, p]) => ({
-          id: Number(p.id || key),
-          _fbKey: key,
-          ...p
-        })).sort((a, b) => b.id - a.id);
+        allProjects = Object.entries(val)
+          .filter(([, p]) => p && typeof p === 'object')
+          .map(([key, p]) => ({
+            _fbKey: key,
+            id: Number(p.id || key) || 0,
+            ...p
+          }))
+          .sort((a, b) => b.id - a.id);
         renderGigs();
       });
 
@@ -531,14 +626,10 @@
     function openSettingsModal() {
       document.getElementById('setCompanyName').value = companySettings.companyName || 'The LedShed';
       document.getElementById('setSubtitle').value = companySettings.subtitle || 'Licht & Geluid Verhuur';
-      document.getElementById('setAddress').value = companySettings.address || '';
-      document.getElementById('setCity').value = companySettings.city || '';
+      document.getElementById('setContactName').value = companySettings.contactName || 'Arjan Bruins';
+      document.getElementById('setPhone').value = companySettings.phone || '+31643877558';
       document.getElementById('setEmail').value = companySettings.email || '';
-      document.getElementById('setPhone').value = companySettings.phone || '';
-      document.getElementById('setKvk').value = companySettings.kvk || '';
       document.getElementById('setIban').value = companySettings.iban || '';
-      document.getElementById('setBtw').value = companySettings.btw || '';
-      document.getElementById('setPayDays').value = companySettings.payDays ?? 14;
       document.getElementById('settingsModal').classList.remove('hidden');
     }
 
@@ -546,14 +637,10 @@
       await db.ref('company_settings').set({
         companyName: document.getElementById('setCompanyName').value.trim() || 'The LedShed',
         subtitle: document.getElementById('setSubtitle').value.trim() || 'Licht & Geluid Verhuur',
-        address: document.getElementById('setAddress').value.trim(),
-        city: document.getElementById('setCity').value.trim(),
+        contactName: document.getElementById('setContactName').value.trim() || 'Arjan Bruins',
+        phone: document.getElementById('setPhone').value.trim() || '+31643877558',
         email: document.getElementById('setEmail').value.trim(),
-        phone: document.getElementById('setPhone').value.trim(),
-        kvk: document.getElementById('setKvk').value.trim(),
-        iban: document.getElementById('setIban').value.trim(),
-        btw: document.getElementById('setBtw').value.trim(),
-        payDays: parseInt(document.getElementById('setPayDays').value, 10) || 14
+        iban: document.getElementById('setIban').value.trim()
       });
       closeModal('settingsModal');
     }
@@ -562,29 +649,39 @@
     // KLANTEN (clients)
     // =========================================================
     function renderClients() {
+      const q = (document.getElementById('clientSearch')?.value || '').trim().toLowerCase();
+      const filtered = allClients.filter(c =>
+        !q ||
+        (c.name || '').toLowerCase().includes(q) ||
+        (c.clientNumber || '').toLowerCase().includes(q) ||
+        (c.city || '').toLowerCase().includes(q)
+      );
       const container = document.getElementById('clientsContainer');
-      if (!allClients.length) { container.innerHTML = '<p style="color:#9CA3AF;">Geen klanten gevonden.</p>'; return; }
-      container.innerHTML = allClients.map(c => `
+      if (!filtered.length) {
+        container.innerHTML = '<div class="empty-state">Geen klanten gevonden.</div>';
+        return;
+      }
+      container.innerHTML = filtered.map(c => `
         <div class="card">
           <div class="gear-title">${escapeHtml(c.name)}</div>
           <div class="gear-meta">${escapeHtml(c.clientNumber || '')} ${c.defaultDiscount ? '&bull; Korting: ' + c.defaultDiscount + '%' : ''}</div>
           <div style="font-size:12px;color:#9CA3AF;margin-top:6px;">
-            ${escapeHtml(c.address || '')}, ${escapeHtml(c.zipCode || '')} ${escapeHtml(c.city || '')}<br/>
+            ${escapeHtml(c.address || '')}${c.address && (c.zipCode || c.city) ? ', ' : ''}${escapeHtml(c.zipCode || '')} ${escapeHtml(c.city || '')}<br/>
             ${escapeHtml(c.email || '')} ${c.phone ? '&bull; ' + escapeHtml(c.phone) : ''}
           </div>
           <div class="card-actions">
-            <button class="btn btn-outline btn-sm" onclick="openClientModal(${c.id})">✏️ Bewerken</button>
-            <button class="btn btn-red btn-sm" onclick="deleteClient(${c.id}, '${escapeHtml(c.name)}')">🗑️ Verwijder</button>
+            <button class="btn btn-outline btn-sm" onclick="openClientModal('${c._fbKey}')">✏️ Bewerken</button>
+            <button class="btn btn-red btn-sm" onclick="deleteClient('${c._fbKey}')">🗑️ Verwijder</button>
           </div>
         </div>`).join('');
     }
 
-    function openClientModal(clientId = null) {
-      if (clientId) {
-        const c = allClients.find(x => x.id === Number(clientId));
+    function openClientModal(fbKey = null) {
+      if (fbKey) {
+        const c = allClients.find(x => String(x._fbKey) === String(fbKey));
         if (!c) return;
         document.getElementById('clientModalTitle').textContent = 'Klant Bewerken';
-        document.getElementById('clientId').value = c.id;
+        document.getElementById('clientId').value = c._fbKey;
         document.getElementById('cliName').value = c.name || '';
         document.getElementById('cliNumber').value = c.clientNumber || '';
         document.getElementById('cliAddress').value = c.address || '';
@@ -616,12 +713,13 @@
     }
 
     async function saveClient() {
-      const existingId = document.getElementById('clientId').value;
-      const id = existingId ? Number(existingId) : Date.now();
+      const existingKey = document.getElementById('clientId').value;
+      const id = existingKey ? (Number(existingKey) || Date.now()) : Date.now();
+      const fbKey = existingKey || String(id);
       const name = document.getElementById('cliName').value.trim();
       if (!name) { alert('Vul een klantnaam in.'); return; }
 
-      await db.ref('clients/' + id).set({
+      await db.ref('clients/' + fbKey).set({
         id,
         clientNumber: document.getElementById('cliNumber').value.trim(),
         name,
@@ -638,9 +736,10 @@
       closeModal('clientModal');
     }
 
-    async function deleteClient(id, name) {
-      if (!confirm(`Klant '${name}' verwijderen?`)) return;
-      await db.ref('clients/' + id).remove();
+    async function deleteClient(fbKey) {
+      const c = allClients.find(x => String(x._fbKey) === String(fbKey));
+      if (!confirm(`Klant '${c?.name || fbKey}' verwijderen?`)) return;
+      await db.ref('clients/' + fbKey).remove();
     }
 
     // =========================================================
@@ -658,12 +757,17 @@
       const cat = document.getElementById('catFilter').value;
       const filtered = allGear.filter(item => {
         const matchCat = cat === 'Alle' || (item.category || '').toLowerCase() === cat.toLowerCase();
-        const matchQ = !q || (item.name || '').toLowerCase().includes(q) ||
-          (item.qrCode || '').toLowerCase().includes(q) || (item.defaultLocation || '').toLowerCase().includes(q);
+        const matchQ = !q ||
+          (item.name || '').toLowerCase().includes(q) ||
+          (item.qrCode || '').toLowerCase().includes(q) ||
+          (item.defaultLocation || '').toLowerCase().includes(q);
         return matchCat && matchQ;
       });
       const container = document.getElementById('gearContainer');
-      if (!filtered.length) { container.innerHTML = '<p style="color:#9CA3AF;">Geen artikelen gevonden.</p>'; return; }
+      if (!filtered.length) {
+        container.innerHTML = '<div class="empty-state">Geen artikelen gevonden.</div>';
+        return;
+      }
 
       container.innerHTML = filtered.map(item => `
         <div class="card">
@@ -678,20 +782,21 @@
             <div class="qty-badge">${item.quantity || 1}x</div>
           </div>
           <div class="card-actions">
-            <button class="btn btn-outline btn-sm" onclick="openGearModal('${escapeHtml(item.qrCode)}')">✏️ Bewerken</button>
-            <button class="btn btn-red btn-sm" onclick="deleteGear('${escapeHtml(item.qrCode)}', '${escapeHtml(item.name)}')">🗑️ Verwijder</button>
+            <button class="btn btn-outline btn-sm" onclick="openGearModal('${encodeURIComponent(item._fbKey)}')">✏️ Bewerken</button>
+            <button class="btn btn-red btn-sm" onclick="deleteGear('${encodeURIComponent(item._fbKey)}')">🗑️ Verwijder</button>
           </div>
         </div>`).join('');
     }
 
-    function openGearModal(qrCode = null) {
+    function openGearModal(encodedKey = null) {
       updateDropdowns();
       document.getElementById('gearPhotoFile').value = '';
-      if (qrCode) {
-        const item = allGear.find(g => g.qrCode === qrCode);
+      if (encodedKey) {
+        const fbKey = decodeURIComponent(encodedKey);
+        const item = allGear.find(g => g._fbKey === fbKey);
         if (!item) return;
         document.getElementById('gearModalTitle').textContent = 'Artikel Bewerken';
-        document.getElementById('gearOldBarcode').value = item.qrCode;
+        document.getElementById('gearOldKey').value = item._fbKey;
         document.getElementById('gearQr').value = item.qrCode;
         document.getElementById('gearName').value = item.name || '';
         document.getElementById('gearCategory').value = item.category || allCategories[0] || 'Overig';
@@ -702,7 +807,7 @@
         currentPhotoBase64 = item.photoUri || null;
       } else {
         document.getElementById('gearModalTitle').textContent = 'Nieuw Artikel';
-        document.getElementById('gearOldBarcode').value = '';
+        document.getElementById('gearOldKey').value = '';
         document.getElementById('gearQr').value = generateNextBarcode();
         document.getElementById('gearName').value = '';
         document.getElementById('gearQty').value = 1;
@@ -738,13 +843,14 @@
     }
 
     async function saveGear() {
-      const oldQr = document.getElementById('gearOldBarcode').value.trim();
+      const oldKey = document.getElementById('gearOldKey').value.trim();
       const newQr = document.getElementById('gearQr').value.trim();
+      const newKey = safeKey(newQr);
       const name = document.getElementById('gearName').value.trim();
       if (!newQr || !name) { alert('Vul minimaal een barcode en artikelnaam in.'); return; }
-      if (oldQr && oldQr !== newQr) await db.ref('gear_items/' + safeKey(oldQr)).remove();
+      if (oldKey && oldKey !== newKey) await db.ref('gear_items/' + oldKey).remove();
 
-      await db.ref('gear_items/' + safeKey(newQr)).set({
+      await db.ref('gear_items/' + newKey).set({
         qrCode: newQr,
         name,
         category: document.getElementById('gearCategory').value,
@@ -757,9 +863,11 @@
       closeModal('gearModal');
     }
 
-    async function deleteGear(qrCode, name) {
-      if (!confirm(`Artikel '${name}' verwijderen?`)) return;
-      await db.ref('gear_items/' + safeKey(qrCode)).remove();
+    async function deleteGear(encodedKey) {
+      const fbKey = decodeURIComponent(encodedKey);
+      const item = allGear.find(g => g._fbKey === fbKey);
+      if (!confirm(`Artikel '${item?.name || fbKey}' verwijderen?`)) return;
+      await db.ref('gear_items/' + fbKey).remove();
     }
 
     // =========================================================
@@ -767,14 +875,14 @@
     // =========================================================
     function renderCategories() {
       const container = document.getElementById('categoriesContainer');
-      if (!allCategories.length) { container.innerHTML = '<p style="color:#9CA3AF;">Geen categorieën.</p>'; return; }
-      container.innerHTML = allCategories.map(cat => {
+      if (!allCategories.length) { container.innerHTML = '<div class="empty-state">Geen categorieën gevonden.</div>'; return; }
+      container.innerHTML = allCategories.map((cat, idx) => {
         const count = allGear.filter(g => (g.category || '').toLowerCase() === cat.toLowerCase()).length;
         return `<div class="list-row">
           <div><strong>${escapeHtml(cat)}</strong> <span style="color:#9CA3AF;font-size:12px;">(${count} artikelen)</span></div>
           <div style="display:flex;gap:6px;">
-            <button class="btn btn-outline btn-sm" onclick="renameCategory('${escapeHtml(cat)}')">✏️ Hernoemen</button>
-            <button class="btn btn-red btn-sm" onclick="deleteCategory('${escapeHtml(cat)}')">🗑️ Verwijder</button>
+            <button class="btn btn-outline btn-sm" onclick="renameCategory(${idx})">✏️ Hernoemen</button>
+            <button class="btn btn-red btn-sm" onclick="deleteCategory(${idx})">🗑️ Verwijder</button>
           </div></div>`;
       }).join('');
     }
@@ -784,32 +892,38 @@
       await db.ref('categories/' + safeKey(name)).set(name);
       input.value = '';
     }
-    async function renameCategory(oldName) {
-      const newName = prompt('Nieuwe naam:', oldName);
+    async function renameCategory(idx) {
+      const oldName = allCategories[idx];
+      if (!oldName) return;
+      const newName = prompt('Nieuwe naam voor categorie:', oldName);
       if (!newName || !newName.trim() || newName.trim() === oldName) return;
       const trimmed = newName.trim();
       const updates = {};
-      allGear.filter(g => g.category === oldName).forEach(g => { updates['gear_items/' + safeKey(g.qrCode) + '/category'] = trimmed; });
+      allGear.filter(g => g.category === oldName).forEach(g => { updates['gear_items/' + g._fbKey + '/category'] = trimmed; });
       if (Object.keys(updates).length) await db.ref().update(updates);
       await db.ref('categories/' + safeKey(oldName)).remove();
       await db.ref('categories/' + safeKey(trimmed)).set(trimmed);
     }
-    async function deleteCategory(name) {
-      if (allGear.some(g => (g.category || '').toLowerCase() === name.toLowerCase())) { alert('Nog in gebruik bij artikelen.'); return; }
+    async function deleteCategory(idx) {
+      const name = allCategories[idx];
+      if (!name) return;
+      if (allGear.some(g => (g.category || '').toLowerCase() === name.toLowerCase())) {
+        alert(`Kan categorie '${name}' niet verwijderen: deze is nog in gebruik.`); return;
+      }
       await db.ref('categories/' + safeKey(name)).remove();
     }
 
     function renderLocations() {
       const container = document.getElementById('locationsContainer');
-      if (!allLocations.length) { container.innerHTML = '<p style="color:#9CA3AF;">Geen locaties.</p>'; return; }
-      container.innerHTML = allLocations.map(loc => {
+      if (!allLocations.length) { container.innerHTML = '<div class="empty-state">Geen locaties gevonden.</div>'; return; }
+      container.innerHTML = allLocations.map((loc, idx) => {
         const items = allGear.filter(g => (g.defaultLocation || '').toLowerCase() === loc.toLowerCase());
         const stuks = items.reduce((s, i) => s + (Number(i.quantity) || 0), 0);
         return `<div class="list-row">
           <div><strong>📦 ${escapeHtml(loc)}</strong> <span style="color:#9CA3AF;font-size:12px;">(${items.length} artikelen / ${stuks} stuks)</span></div>
           <div style="display:flex;gap:6px;">
-            <button class="btn btn-outline btn-sm" onclick="renameLocation('${escapeHtml(loc)}')">✏️ Hernoemen</button>
-            <button class="btn btn-red btn-sm" onclick="deleteLocation('${escapeHtml(loc)}')">🗑️ Verwijder</button>
+            <button class="btn btn-outline btn-sm" onclick="renameLocation(${idx})">✏️ Hernoemen</button>
+            <button class="btn btn-red btn-sm" onclick="deleteLocation(${idx})">🗑️ Verwijder</button>
           </div></div>`;
       }).join('');
     }
@@ -819,23 +933,29 @@
       await db.ref('locations/' + safeKey(name)).set(name);
       input.value = '';
     }
-    async function renameLocation(oldName) {
-      const newName = prompt('Nieuwe naam:', oldName);
+    async function renameLocation(idx) {
+      const oldName = allLocations[idx];
+      if (!oldName) return;
+      const newName = prompt('Nieuwe naam voor locatie / krat:', oldName);
       if (!newName || !newName.trim() || newName.trim() === oldName) return;
       const trimmed = newName.trim();
       const updates = {};
-      allGear.filter(g => g.defaultLocation === oldName).forEach(g => { updates['gear_items/' + safeKey(g.qrCode) + '/defaultLocation'] = trimmed; });
+      allGear.filter(g => g.defaultLocation === oldName).forEach(g => { updates['gear_items/' + g._fbKey + '/defaultLocation'] = trimmed; });
       if (Object.keys(updates).length) await db.ref().update(updates);
       await db.ref('locations/' + safeKey(oldName)).remove();
       await db.ref('locations/' + safeKey(trimmed)).set(trimmed);
     }
-    async function deleteLocation(name) {
-      if (allGear.some(g => (g.defaultLocation || '').toLowerCase() === name.toLowerCase())) { alert('Nog in gebruik bij artikelen.'); return; }
+    async function deleteLocation(idx) {
+      const name = allLocations[idx];
+      if (!name) return;
+      if (allGear.some(g => (g.defaultLocation || '').toLowerCase() === name.toLowerCase())) {
+        alert(`Kan locatie '${name}' niet verwijderen: er zitten nog artikelen in.`); return;
+      }
       await db.ref('locations/' + safeKey(name)).remove();
     }
 
     // =========================================================
-    // GIGS / PROJECTEN (EXACT VOLGENS GigProject MODEL)
+    // GIGS & ARCHIEF (EXACT VOLGENS GigProject MODEL)
     // =========================================================
     function normalizeProjectItems(proj) {
       if (!proj || !proj.items) return [];
@@ -843,21 +963,23 @@
         ? proj.items.map((i, idx) => [i?.gearQr || idx, i])
         : Object.entries(proj.items);
 
-      return entries.filter(([, i]) => i).map(([key, i]) => {
-        const qr = i.gearQr || i.qrCode || String(key);
-        const gear = allGear.find(g => String(g.qrCode) === String(qr));
-        return {
-          gearQr: qr,
-          gearName: i.gearName || gear?.name || ('Artikel ' + qr),
-          defaultLocation: i.defaultLocation || gear?.defaultLocation || 'Los',
-          category: i.category || gear?.category || 'Overig',
-          photoUri: i.photoUri || gear?.photoUri || null,
-          requiredCount: Number(i.requiredCount ?? 1) || 1,
-          loadedInCount: Number(i.loadedInCount || 0),
-          loadedOutCount: Number(i.loadedOutCount || 0),
-          dailyRate: i.dailyRate !== undefined ? Number(i.dailyRate) : (Number(gear?.dailyRate) || 0)
-        };
-      });
+      return entries
+        .filter(([, i]) => i && typeof i === 'object')
+        .map(([key, i]) => {
+          const qr = String(i.gearQr || i.qrCode || key);
+          const gear = allGear.find(g => String(g.qrCode) === qr);
+          return {
+            gearQr: qr,
+            gearName: i.gearName || i.name || gear?.name || ('Artikel ' + qr),
+            defaultLocation: i.defaultLocation || gear?.defaultLocation || 'Los',
+            category: i.category || gear?.category || 'Overig',
+            photoUri: i.photoUri || gear?.photoUri || null,
+            requiredCount: Number(i.requiredCount ?? i.quantity ?? 1) || 1,
+            loadedInCount: Number(i.loadedInCount || 0),
+            loadedOutCount: Number(i.loadedOutCount || 0),
+            dailyRate: i.dailyRate !== undefined ? Number(i.dailyRate) : (Number(gear?.dailyRate) || 0)
+          };
+        });
     }
 
     function calcGigTotals(proj) {
@@ -867,73 +989,139 @@
       const discountPct = Number(proj.discountPercentage) || 0;
       const discountAmount = subtotal * (discountPct / 100);
       const afterDiscount = Math.max(0, subtotal - discountAmount);
-      const applyBtw = !!proj.applyBtw;
+      const applyBtw = Boolean(proj.applyBtw);
       const btwAmount = applyBtw ? afterDiscount * 0.21 : 0;
       return { days, subtotal, discountPct, discountAmount, afterDiscount, applyBtw, btwAmount, total: afterDiscount + btwAmount };
     }
 
-    function renderGigs() {
-      const showArchived = document.getElementById('showArchivedToggle')?.checked;
-      const visible = allProjects.filter(p => showArchived ? true : !p.isArchived);
-      document.getElementById('count-gigs').textContent = allProjects.filter(p => !p.isArchived).length;
-
-      const container = document.getElementById('gigsContainer');
-      if (!visible.length) { container.innerHTML = '<p style="color:#9CA3AF;">Geen gigs gevonden.</p>'; return; }
-
-      container.innerHTML = visible.map(proj => {
-        const items = normalizeProjectItems(proj);
-        const totalPieces = items.reduce((s, i) => s + i.requiredCount, 0);
-        const fin = calcGigTotals(proj);
-        const client = proj.clientId ? allClients.find(c => c.id === Number(proj.clientId)) : null;
-
-        return `
-          <div class="card gig-card">
-            <div class="gig-header">
-              <div>
-                <h2 class="gig-title">${escapeHtml(proj.name || 'Gig #' + proj.id)}${proj.isArchived ? '<span class="archive-tag">ARCHIEF</span>' : ''}</h2>
-                <div class="gig-sub">
-                  📍 ${escapeHtml(proj.location || '-')} &nbsp;|&nbsp; 📅 ${escapeHtml(proj.date || '-')} (${fin.days} dag${fin.days > 1 ? 'en' : ''})
-                  ${client ? ` &nbsp;|&nbsp; 👤 ${escapeHtml(client.name)}` : ''}
-                  &nbsp;|&nbsp; <strong>${formatEuro(fin.total)}</strong> (${fin.applyBtw ? 'incl. 21% BTW' : 'excl./0% BTW'}) &bull; ${totalPieces} stuks
-                </div>
-              </div>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn btn-cyan btn-sm" onclick="printPackingSlip('${proj._fbKey}')">🖨️ Pakbon</button>
-                <button class="btn btn-amber btn-sm" onclick="printFinancialDoc('${proj._fbKey}', 'OFFERTE')">📄 Offerte</button>
-                <button class="btn btn-green btn-sm" onclick="printFinancialDoc('${proj._fbKey}', 'FACTUUR')">💶 Factuur</button>
-                <button class="btn btn-outline btn-sm" onclick="openGigModal('${proj._fbKey}')">✏️</button>
-                <button class="btn btn-red btn-sm" onclick="deleteGig('${proj._fbKey}', '${escapeHtml(proj.name || proj.id)}')">🗑️</button>
-              </div>
-            </div>
-            <table class="gig-table">
-              <thead><tr><th>Aantal</th><th>Artikel</th><th>Opslaglocatie</th><th>Dagprijs</th><th>In / Uit</th></tr></thead>
-              <tbody>
-                ${items.map(item => `
-                  <tr>
-                    <td><strong>${item.requiredCount}x</strong></td>
-                    <td>${escapeHtml(item.gearName)} <span style="color:#6B7280;font-family:monospace;">[${escapeHtml(item.gearQr)}]</span></td>
-                    <td><span class="loc-tag">📦 ${escapeHtml(item.defaultLocation)}</span></td>
-                    <td>${formatEuro(item.dailyRate)}</td>
-                    <td><span style="color:var(--cyan);">In: ${item.loadedInCount}/${item.requiredCount}</span> &nbsp; <span style="color:var(--magenta);">Uit: ${item.loadedOutCount}/${item.loadedInCount}</span></td>
-                  </tr>`).join('')}
-              </tbody>
-            </table>
-          </div>`;
-      }).join('');
+    function matchesGigSearch(proj, query) {
+      if (!query) return true;
+      const q = query.toLowerCase();
+      const client = proj.clientId ? allClients.find(c => c.id === Number(proj.clientId)) : null;
+      return (proj.name || '').toLowerCase().includes(q) ||
+             (proj.location || '').toLowerCase().includes(q) ||
+             (proj.date || '').toLowerCase().includes(q) ||
+             (proj.invoiceNumber || '').toLowerCase().includes(q) ||
+             (client?.name || '').toLowerCase().includes(q);
     }
 
-    function openGigModal(fbKey = null) {
+    function buildGigCardHtml(proj) {
+      const items = normalizeProjectItems(proj);
+      const totalPieces = items.reduce((s, i) => s + i.requiredCount, 0);
+      const fin = calcGigTotals(proj);
+      const client = proj.clientId ? allClients.find(c => c.id === Number(proj.clientId)) : null;
+      const archived = isProjectArchived(proj);
+      const keyEnc = encodeURIComponent(proj._fbKey);
+
+      return `
+        <div class="card gig-card ${archived ? 'archived-card' : ''}">
+          <div class="gig-header">
+            <div>
+              <h2 class="gig-title">
+                ${escapeHtml(proj.name || ('Gig #' + proj.id))}
+                ${archived ? '<span class="archive-tag">ARCHIEF</span>' : ''}
+              </h2>
+              <div class="gig-sub">
+                📍 ${escapeHtml(proj.location || '-')} &nbsp;|&nbsp;
+                📅 ${escapeHtml(proj.date || '-')} (${fin.days} dag${fin.days > 1 ? 'en' : ''})
+                ${client ? ` &nbsp;|&nbsp; 👤 ${escapeHtml(client.name)}` : ''}
+                ${proj.invoiceNumber ? ` &nbsp;|&nbsp; # ${escapeHtml(proj.invoiceNumber)}` : ''}
+                <br/>
+                💰 <strong>${formatEuro(fin.total)}</strong> (${fin.applyBtw ? 'incl. 21% BTW' : 'excl./0% BTW'}${fin.discountPct > 0 ? ', incl. ' + fin.discountPct + '% korting' : ''})
+                &nbsp;|&nbsp; 📦 ${items.length} regels (${totalPieces} stuks)
+              </div>
+            </div>
+            <div class="gig-actions">
+              <button class="btn btn-cyan btn-sm" onclick="printPackingSlip('${keyEnc}')">🖨️ Pakbon</button>
+              <button class="btn btn-amber btn-sm" onclick="printFinancialDoc('${keyEnc}', 'OFFERTE')">📄 Offerte</button>
+              <button class="btn btn-green btn-sm" onclick="printFinancialDoc('${keyEnc}', 'FACTUUR')">💶 Factuur</button>
+              <button class="btn btn-outline btn-sm" onclick="toggleArchiveGig('${keyEnc}', ${!archived})">
+                ${archived ? '♻️ Herstel' : '📦 Archiveer'}
+              </button>
+              <button class="btn btn-outline btn-sm" onclick="openGigModal('${keyEnc}')">✏️</button>
+              <button class="btn btn-red btn-sm" onclick="deleteGig('${keyEnc}')">🗑️</button>
+            </div>
+          </div>
+          ${items.length ? `
+            <div class="table-wrap">
+              <table class="gig-table">
+                <thead>
+                  <tr>
+                    <th style="width:44px;">Foto</th>
+                    <th style="width:60px;">Aantal</th>
+                    <th>Artikel</th>
+                    <th>Opslaglocatie</th>
+                    <th style="text-align:right;">Dagtarief</th>
+                    <th style="text-align:right;">In / Uit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${items.map(item => `
+                    <tr>
+                      <td>${item.photoUri ? `<img src="${item.photoUri}" class="gig-item-thumb" />` : '-'}</td>
+                      <td><strong style="color:var(--green);">${item.requiredCount}x</strong></td>
+                      <td>
+                        <strong>${escapeHtml(item.gearName)}</strong>
+                        <div style="font-size:11px;color:#6B7280;font-family:monospace;">[${escapeHtml(item.gearQr)}] &bull; ${escapeHtml(item.category)}</div>
+                      </td>
+                      <td><span class="loc-tag">📦 ${escapeHtml(item.defaultLocation)}</span></td>
+                      <td style="text-align:right;">${formatEuro(item.dailyRate)}</td>
+                      <td style="text-align:right;white-space:nowrap;">
+                        <span style="color:var(--cyan);">In: ${item.loadedInCount}/${item.requiredCount}</span>
+                        &nbsp;
+                        <span style="color:var(--magenta);">Uit: ${item.loadedOutCount}/${item.loadedInCount}</span>
+                      </td>
+                    </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : `<p style="color:#9CA3AF;font-size:13px;margin:4px 0 0;">Geen artikelen gekoppeld aan deze gig.</p>`}
+        </div>`;
+    }
+
+    function renderGigs() {
+      const gigQ = (document.getElementById('gigSearch')?.value || '').trim();
+      const archQ = (document.getElementById('archiveSearch')?.value || '').trim();
+
+      const activeAll = allProjects.filter(p => !isProjectArchived(p));
+      const archivedAll = allProjects.filter(p => isProjectArchived(p));
+
+      document.getElementById('count-gigs').textContent = activeAll.length;
+      document.getElementById('count-archive').textContent = archivedAll.length;
+
+      const activeFiltered = activeAll.filter(p => matchesGigSearch(p, gigQ));
+      const archivedFiltered = archivedAll.filter(p => matchesGigSearch(p, archQ));
+
+      document.getElementById('gigsContainer').innerHTML = activeFiltered.length
+        ? activeFiltered.map(buildGigCardHtml).join('')
+        : '<div class="empty-state">Geen actieve gigs gevonden.</div>';
+
+      document.getElementById('archiveContainer').innerHTML = archivedFiltered.length
+        ? archivedFiltered.map(buildGigCardHtml).join('')
+        : '<div class="empty-state">Het archief is leeg.</div>';
+    }
+
+    async function toggleArchiveGig(encodedKey, archiveState) {
+      const fbKey = decodeURIComponent(encodedKey);
+      await db.ref('projects/' + fbKey).update({
+        isArchived: archiveState,
+        archived: archiveState
+      });
+    }
+
+    function openGigModal(encodedKey = null) {
       gigSelectedItems = {};
       document.getElementById('gigGearSearch').value = '';
       const cliSel = document.getElementById('gigClientSelect');
       cliSel.innerHTML = '<option value="0">-- Geen klant gekoppeld --</option>' +
-        allClients.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (${escapeHtml(c.clientNumber || '')})</option>`).join('');
+        allClients.map(c => `<option value="${c.id}">${escapeHtml(c.name)} ${c.clientNumber ? '(' + escapeHtml(c.clientNumber) + ')' : ''}</option>`).join('');
 
-      if (fbKey) {
+      if (encodedKey) {
+        const fbKey = decodeURIComponent(encodedKey);
         const proj = allProjects.find(p => String(p._fbKey) === String(fbKey));
         if (!proj) return;
         document.getElementById('gigModalTitle').textContent = 'Gig Bewerken';
-        document.getElementById('gigId').value = proj._fbKey;
+        document.getElementById('gigFbKey').value = proj._fbKey;
         document.getElementById('gigName').value = proj.name || '';
         document.getElementById('gigLocation').value = proj.location || '';
         document.getElementById('gigDate').value = proj.date || '';
@@ -941,8 +1129,8 @@
         document.getElementById('gigInvoiceNumber').value = proj.invoiceNumber || '';
         cliSel.value = String(proj.clientId || 0);
         document.getElementById('gigDiscountPct').value = proj.discountPercentage || 0;
-        document.getElementById('gigApplyBtw').checked = !!proj.applyBtw;
-        document.getElementById('gigArchived').checked = !!proj.isArchived;
+        document.getElementById('gigApplyBtw').checked = Boolean(proj.applyBtw);
+        document.getElementById('gigArchived').checked = isProjectArchived(proj);
 
         normalizeProjectItems(proj).forEach(i => {
           gigSelectedItems[i.gearQr] = { count: i.requiredCount, dailyRate: i.dailyRate };
@@ -950,7 +1138,7 @@
       } else {
         const now = Date.now();
         document.getElementById('gigModalTitle').textContent = 'Nieuwe Gig';
-        document.getElementById('gigId').value = '';
+        document.getElementById('gigFbKey').value = '';
         document.getElementById('gigName').value = '';
         document.getElementById('gigLocation').value = '';
         document.getElementById('gigDate').value = new Date().toLocaleDateString('nl-NL');
@@ -975,21 +1163,32 @@
 
     function renderGigGearPicker() {
       const q = (document.getElementById('gigGearSearch').value || '').trim().toLowerCase();
-      const filtered = allGear.filter(g => !q || (g.name || '').toLowerCase().includes(q) || (g.defaultLocation || '').toLowerCase().includes(q));
+      const filtered = allGear.filter(g =>
+        !q ||
+        (g.name || '').toLowerCase().includes(q) ||
+        (g.qrCode || '').toLowerCase().includes(q) ||
+        (g.defaultLocation || '').toLowerCase().includes(q)
+      );
       document.getElementById('gigGearPicker').innerHTML = filtered.map(g => {
         const sel = gigSelectedItems[g.qrCode] || { count: 0, dailyRate: Number(g.dailyRate) || 0 };
+        const qrEnc = encodeURIComponent(g.qrCode);
         return `<div class="picker-row">
-          <div style="flex:1;"><strong>${escapeHtml(g.name)}</strong><div style="font-size:11px;color:#9CA3AF;">📦 ${escapeHtml(g.defaultLocation || 'Los')} &bull; Voorraad: ${g.quantity}</div></div>
+          <div style="flex:1;">
+            <strong>${escapeHtml(g.name)}</strong>
+            <div style="font-size:11px;color:#9CA3AF;">[${escapeHtml(g.qrCode)}] &bull; 📦 ${escapeHtml(g.defaultLocation || 'Los')} &bull; Voorraad: ${g.quantity}</div>
+          </div>
           <div style="display:flex;align-items:center;gap:6px;">
             <span style="font-size:11px;color:#9CA3AF;">€</span>
-            <input type="number" step="0.01" min="0" value="${sel.dailyRate}" onchange="updatePickerItem('${escapeHtml(g.qrCode)}', null, this.value)" />
+            <input type="number" step="0.01" min="0" value="${sel.dailyRate}" title="Dagtarief" onchange="updatePickerItem('${qrEnc}', null, this.value)" />
             <span style="font-size:11px;color:#9CA3AF;">x</span>
-            <input type="number" min="0" max="${g.quantity || 99}" value="${sel.count}" onchange="updatePickerItem('${escapeHtml(g.qrCode)}', this.value, null)" />
-          </div></div>`;
+            <input type="number" min="0" max="${g.quantity || 99}" value="${sel.count}" title="Aantal" onchange="updatePickerItem('${qrEnc}', this.value, null)" />
+          </div>
+        </div>`;
       }).join('');
     }
 
-    function updatePickerItem(qr, countVal, rateVal) {
+    function updatePickerItem(encodedQr, countVal, rateVal) {
+      const qr = decodeURIComponent(encodedQr);
       const g = allGear.find(x => x.qrCode === qr);
       const cur = gigSelectedItems[qr] || { count: 0, dailyRate: Number(g?.dailyRate) || 0 };
       if (countVal !== null) cur.count = parseInt(countVal, 10) || 0;
@@ -998,15 +1197,18 @@
     }
 
     async function saveGig() {
-      const existingKey = document.getElementById('gigId').value;
-      const pId = existingKey ? Number(existingKey) : Date.now();
+      const existingKey = document.getElementById('gigFbKey').value.trim();
+      const pId = existingKey ? (Number(existingKey) || Date.now()) : Date.now();
+      const fbKey = existingKey || String(pId);
       const name = document.getElementById('gigName').value.trim();
       if (!name) { alert('Vul een naam voor de gig in.'); return; }
 
       const existingProgress = {};
       if (existingKey) {
         const oldProj = allProjects.find(p => String(p._fbKey) === String(existingKey));
-        normalizeProjectItems(oldProj).forEach(i => { existingProgress[i.gearQr] = { inC: i.loadedInCount, outC: i.loadedOutCount }; });
+        normalizeProjectItems(oldProj).forEach(i => {
+          existingProgress[i.gearQr] = { inC: i.loadedInCount, outC: i.loadedOutCount };
+        });
       }
 
       const itemsList = [];
@@ -1030,7 +1232,8 @@
         }
       });
 
-      await db.ref('projects/' + pId).set({
+      const archivedVal = document.getElementById('gigArchived').checked;
+      await db.ref('projects/' + fbKey).set({
         id: pId,
         name,
         location: document.getElementById('gigLocation').value.trim(),
@@ -1040,33 +1243,45 @@
         discountPercentage: parseFloat(document.getElementById('gigDiscountPct').value) || 0,
         applyBtw: document.getElementById('gigApplyBtw').checked,
         invoiceNumber: document.getElementById('gigInvoiceNumber').value.trim(),
-        isArchived: document.getElementById('gigArchived').checked,
+        isArchived: archivedVal,
+        archived: archivedVal,
         items: itemsList
       });
       closeModal('gigModal');
     }
 
-    async function deleteGig(fbKey, name) {
-      if (!confirm(`Gig '${name}' verwijderen?`)) return;
+    async function deleteGig(encodedKey) {
+      const fbKey = decodeURIComponent(encodedKey);
+      const proj = allProjects.find(p => String(p._fbKey) === String(fbKey));
+      if (!confirm(`Gig '${proj?.name || fbKey}' definitief verwijderen?`)) return;
       await db.ref('projects/' + fbKey).remove();
     }
 
     // =========================================================
-    // A4 PRINTEN (PAKBON, OFFERTE, FACTUUR)
+    // A4 PRINT HELPER
     // =========================================================
     function openPrintWindow(html) {
       const w = window.open('', '_blank', 'width=920,height=1100');
-      w.document.open(); w.document.write(html); w.document.close();
+      w.document.open();
+      w.document.write(html);
+      w.document.close();
       w.onload = () => { w.focus(); w.print(); };
     }
 
-    function printPackingSlip(fbKey) {
+    // =========================================================
+    // 1. A4 PAKBON (EXACT VOLGENS Gigmate_Document_Templates.md)
+    // =========================================================
+    function printPackingSlip(encodedKey) {
+      const fbKey = decodeURIComponent(encodedKey);
       const project = allProjects.find(p => String(p._fbKey) === String(fbKey));
       if (!project) return;
+
       const sortedItems = normalizeProjectItems(project).sort((a, b) => {
         const c = a.defaultLocation.toLowerCase().localeCompare(b.defaultLocation.toLowerCase());
         return c !== 0 ? c : a.gearName.toLowerCase().localeCompare(b.gearName.toLowerCase());
       });
+
+      const totalLines = sortedItems.length;
       const totalPieces = sortedItems.reduce((s, i) => s + i.requiredCount, 0);
       const uniqueLocations = [...new Set(sortedItems.map(i => i.defaultLocation).filter(Boolean))];
       const now = new Date();
@@ -1074,128 +1289,303 @@
 
       const rowsHtml = sortedItems.map(item => `
         <tr>
-          <td style="text-align:center;width:36px;"><span class="checkbox"></span></td>
-          <td style="text-align:center;width:48px;">${item.photoUri ? `<img src="${item.photoUri}" class="thumb" />` : `<div class="thumb-placeholder">-</div>`}</td>
-          <td style="text-align:center;width:48px;font-weight:800;font-size:13px;">${item.requiredCount}x</td>
-          <td><div style="font-weight:700;font-size:12px;">${escapeHtml(item.gearName)}</div><div style="font-size:9.5px;color:#64748b;font-family:monospace;">Code: ${escapeHtml(item.gearQr)} &bull; ${escapeHtml(item.category)}</div></td>
-          <td style="width:135px;"><span class="loc-badge">${escapeHtml(item.defaultLocation)}</span></td>
-          <td style="text-align:center;width:36px;"><span class="checkbox"></span></td>
+          <td class="col-check"><span class="checkbox"></span></td>
+          <td class="col-photo">${item.photoUri ? `<img src="${item.photoUri}" class="thumb" />` : `<div class="thumb-placeholder">-</div>`}</td>
+          <td class="col-qty">${item.requiredCount}x</td>
+          <td class="col-name">
+            <div class="item-title">${escapeHtml(item.gearName)}</div>
+            <div class="item-meta">Code: ${escapeHtml(item.gearQr)} &bull; ${escapeHtml(item.category)}</div>
+          </td>
+          <td class="col-loc"><span class="loc-badge">${escapeHtml(item.defaultLocation)}</span></td>
+          <td class="col-retour"><span class="checkbox"></span></td>
         </tr>`).join('');
 
       openPrintWindow(`
-        <!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8" />
-        <title>${escapeHtml(companySettings.companyName)} - Pakbon ${escapeHtml(project.name || '')}</title>
-        <style>
-          @page { size: A4; margin: 12mm; } * { box-sizing: border-box; }
-          body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #111827; font-size: 11px; margin: 0; line-height: 1.4; }
-          .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
-          .brand-name { font-size: 26px; font-weight: 900; color: #0f172a; }
-          .doc-title { font-size: 16px; font-weight: 800; color: #0284c7; text-transform: uppercase; text-align:right; }
-          .gig-box { display: flex; justify-content: space-between; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; }
-          .lbl { font-size: 9px; text-transform: uppercase; color: #64748b; font-weight: 700; }
-          .val { font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
-          table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
-          thead th { background: #0f172a; color: #fff; text-align: left; padding: 7px 6px; font-size: 10px; text-transform: uppercase; }
-          tbody tr { border-bottom: 1px solid #e2e8f0; page-break-inside: avoid; }
-          tbody tr:nth-child(even) { background: #f8fafc; } td { padding: 6px; vertical-align: middle; }
-          .checkbox { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #475569; border-radius: 3px; }
-          .thumb { width: 38px; height: 38px; object-fit: contain; background: #000; border-radius: 4px; border: 1px solid #cbd5e1; }
-          .thumb-placeholder { width: 38px; height: 38px; line-height: 38px; text-align: center; background: #e2e8f0; color: #94a3b8; border-radius: 4px; }
-          .loc-badge { display: inline-block; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 3px 7px; border-radius: 4px; font-weight: 700; font-size: 10px; }
-          .totals-box { display: flex; justify-content: space-between; background: #f1f5f9; border: 1.5px solid #94a3b8; border-radius: 6px; padding: 10px 14px; margin-bottom: 18px; }
-          .sign-row { display: flex; justify-content: space-between; margin-top: 20px; }
-          .sign-box { width: 45%; border-top: 1px solid #64748b; padding-top: 5px; font-size: 10px; color: #475569; }
-          @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
-        </style></head><body>
+        <!DOCTYPE html>
+        <html lang="nl">
+        <head>
+          <meta charset="UTF-8" />
+          <title>${escapeHtml(companySettings.companyName)} - Pakbon ${escapeHtml(project.name || '')}</title>
+          <style>
+            @page { size: A4; margin: 12mm; }
+            * { box-sizing: border-box; }
+            body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #111827; font-size: 11px; margin: 0; padding: 0; line-height: 1.4; }
+            .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3.5px solid #FF007F; padding-bottom: 10px; margin-bottom: 14px; }
+            .brand-title-wrap { display: flex; align-items: center; gap: 8px; }
+            .brand-name { font-size: 26px; font-weight: 900; letter-spacing: 1px; color: #0F172A; margin: 0; }
+            .brand-badge { background: #FF007F; color: #FFFFFF; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 4px; letter-spacing: 1.5px; text-transform: uppercase; }
+            .brand-sub { font-size: 11px; color: #10B981; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; margin-top: 3px; }
+            .doc-info { text-align: right; }
+            .doc-title { font-size: 18px; font-weight: 900; color: #FF007F; text-transform: uppercase; letter-spacing: 0.5px; }
+            .doc-date { font-size: 10px; color: #64748b; font-weight: 600; margin-top: 2px; }
+            .gig-box { display: flex; justify-content: space-between; background: #F0FDF4; border: 1.5px solid #A7F3D0; border-left: 5px solid #10B981; border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; }
+            .gig-col { width: 48%; }
+            .gig-label { font-size: 9px; text-transform: uppercase; color: #047857; font-weight: 800; letter-spacing: 0.5px; }
+            .gig-val { font-size: 13px; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
+            table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+            thead th { background: #0F172A; color: #FFFFFF; text-align: left; padding: 8px 6px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 2px solid #FF007F; }
+            tbody tr { border-bottom: 1px solid #E2E8F0; page-break-inside: avoid; }
+            tbody tr:nth-child(even) { background: #F8FAFC; }
+            td { padding: 6px; vertical-align: middle; }
+            .col-check, .col-retour { width: 36px; text-align: center; }
+            .col-photo { width: 48px; text-align: center; }
+            .col-qty { width: 48px; font-size: 13px; font-weight: 900; color: #10B981; text-align: center; }
+            .col-loc { width: 130px; }
+            .checkbox { display: inline-block; width: 15px; height: 15px; border: 1.5px solid #475569; border-radius: 3px; }
+            .thumb { width: 38px; height: 38px; object-fit: contain; background: #000; border-radius: 4px; border: 1px solid #cbd5e1; }
+            .thumb-placeholder { width: 38px; height: 38px; line-height: 38px; text-align: center; background: #e2e8f0; color: #94a3b8; border-radius: 4px; font-size: 10px; }
+            .item-title { font-size: 12px; font-weight: 700; color: #0f172a; }
+            .item-meta { font-size: 9.5px; color: #64748b; font-family: monospace; }
+            .loc-badge { display: inline-block; background: #FDF2F8; color: #BE185D; border: 1px solid #FBCFE8; padding: 3px 7px; border-radius: 4px; font-weight: 700; font-size: 10px; }
+            .totals-box { display: flex; justify-content: space-between; background: #F8FAFC; border: 1.5px solid #10B981; border-top: 3px solid #FF007F; border-radius: 6px; padding: 10px 16px; margin-bottom: 18px; page-break-inside: avoid; }
+            .total-item { text-align: center; }
+            .total-num { font-size: 17px; font-weight: 900; color: #0F172A; }
+            .total-lbl { font-size: 9.5px; color: #047857; text-transform: uppercase; font-weight: 800; }
+            .sign-row { display: flex; justify-content: space-between; margin-top: 22px; page-break-inside: avoid; }
+            .sign-box { width: 45%; border-top: 1.5px dashed #10B981; padding-top: 6px; font-size: 10px; color: #475569; font-weight: 600; }
+            @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+          </style>
+        </head>
+        <body>
           <div class="header">
-            <div><div class="brand-name">${escapeHtml(companySettings.companyName)}</div><div style="font-size:11px;color:#475569;">${escapeHtml(companySettings.subtitle)} &bull; Pakbon</div></div>
-            <div><div class="doc-title">Pakbon / Laadlijst</div><div style="font-size:10px;color:#64748b;text-align:right;">Afgedrukt op: ${printDate}</div></div>
+            <div>
+              <div class="brand-title-wrap">
+                <span class="brand-name">${escapeHtml(companySettings.companyName)}</span>
+                <span class="brand-badge">GIGMATE</span>
+              </div>
+              <div class="brand-sub">${escapeHtml(companySettings.subtitle)} &bull; Pakbon</div>
+            </div>
+            <div class="doc-info">
+              <div class="doc-title">Pakbon / Laadlijst</div>
+              <div class="doc-date">Afgedrukt op: ${printDate}</div>
+            </div>
           </div>
           <div class="gig-box">
-            <div style="width:48%;"><div class="lbl">Evenement / Gig</div><div class="val">${escapeHtml(project.name || '-')}</div><div class="lbl">Locatie</div><div class="val" style="margin-bottom:0;">${escapeHtml(project.location || '-')}</div></div>
-            <div style="width:48%;"><div class="lbl">Datum Evenement</div><div class="val">${escapeHtml(project.date || '-')}</div><div class="lbl">Kratten / Opslaglocaties</div><div class="val" style="margin-bottom:0;font-size:11px;">${escapeHtml(uniqueLocations.join(', ') || '-')}</div></div>
+            <div class="gig-col">
+              <div class="gig-label">Evenement / Gig</div>
+              <div class="gig-val">${escapeHtml(project.name || '-')}</div>
+              <div class="gig-label">Locatie</div>
+              <div class="gig-val" style="margin-bottom:0;">${escapeHtml(project.location || '-')}</div>
+            </div>
+            <div class="gig-col">
+              <div class="gig-label">Datum Evenement</div>
+              <div class="gig-val">${escapeHtml(project.date || '-')}</div>
+              <div class="gig-label">Kratten / Opslaglocaties</div>
+              <div class="gig-val" style="margin-bottom:0; font-size:11px;">${escapeHtml(uniqueLocations.join(', ') || '-')}</div>
+            </div>
           </div>
-          <table><thead><tr><th style="text-align:center;">Uit</th><th style="text-align:center;">Foto</th><th style="text-align:center;">Aantal</th><th>Artikel &amp; Barcode</th><th>Opslaglocatie / Krat</th><th style="text-align:center;">Retour</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+          <table>
+            <thead>
+              <tr>
+                <th class="col-check">Uit</th>
+                <th class="col-photo">Foto</th>
+                <th class="col-qty">Aantal</th>
+                <th>Artikel &amp; Barcode</th>
+                <th class="col-loc">Opslaglocatie / Krat</th>
+                <th class="col-retour">Retour</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
           <div class="totals-box">
-            <div style="text-align:center;"><div style="font-size:16px;font-weight:900;">${sortedItems.length}</div><div style="font-size:9.5px;color:#475569;">UNIEKE ARTIKELEN</div></div>
-            <div style="text-align:center;"><div style="font-size:16px;font-weight:900;">${totalPieces}</div><div style="font-size:9.5px;color:#475569;">TOTAAL AANTAL STUKS</div></div>
-            <div style="text-align:center;"><div style="font-size:16px;font-weight:900;">${uniqueLocations.length}</div><div style="font-size:9.5px;color:#475569;">KRATTEN / LOCATIES</div></div>
+            <div class="total-item">
+              <div class="total-num">${totalLines}</div>
+              <div class="total-lbl">Unieke artikelen</div>
+            </div>
+            <div class="total-item">
+              <div class="total-num">${totalPieces}</div>
+              <div class="total-lbl">Totaal aantal stuks</div>
+            </div>
+            <div class="total-item">
+              <div class="total-num">${uniqueLocations.length}</div>
+              <div class="total-lbl">Kratten / Locaties</div>
+            </div>
           </div>
-          <div class="sign-row"><div class="sign-box">Klaargezet / Meegegeven door:</div><div class="sign-box">Compleet retour gecontroleerd door:</div></div>
-        </body></html>`);
+          <div class="sign-row">
+            <div class="sign-box">Klaargezet / Meegegeven door:</div>
+            <div class="sign-box">Compleet retour gecontroleerd door:</div>
+          </div>
+          <div style="margin-top: 24px; font-size: 9px; color: #94a3b8; text-align: center;">
+            ${escapeHtml(companySettings.contactName)} &bull; ${escapeHtml(companySettings.phone)}
+          </div>
+        </body>
+        </html>`);
     }
 
-    function printFinancialDoc(fbKey, docType) {
+    // =========================================================
+    // 2. A4 OFFERTE & FACTUUR (EXACT VOLGENS TEMPLATE)
+    // =========================================================
+    function printFinancialDoc(encodedKey, docType) {
+      const fbKey = decodeURIComponent(encodedKey);
       const project = allProjects.find(p => String(p._fbKey) === String(fbKey));
       if (!project) return;
+
       const isInvoice = docType === 'FACTUUR';
+      const docTitle = isInvoice ? 'Factuur' : 'Offerte';
       const items = normalizeProjectItems(project);
       const fin = calcGigTotals(project);
       const client = project.clientId ? allClients.find(c => c.id === Number(project.clientId)) : null;
 
       const today = new Date();
-      const due = new Date(today); due.setDate(today.getDate() + (Number(companySettings.payDays) || 14));
-      const todayStr = today.toLocaleDateString('nl-NL'), dueStr = due.toLocaleDateString('nl-NL');
-      const docNr = project.invoiceNumber || `${isInvoice ? 'FACT' : 'OFF'}-${today.getFullYear()}-${String(project.id).slice(-4)}`;
+      const printDate = today.toLocaleDateString('nl-NL');
+      const docNum = isInvoice
+        ? (project.invoiceNumber || `FACT-${today.getFullYear()}-${String(project.id).slice(-4)}`)
+        : (project.invoiceNumber ? project.invoiceNumber.replace(/^FACT/i, 'OFF') : `OFF-${today.getFullYear()}-${String(project.id).slice(-4)}`);
+
+      const clientHtml = client
+        ? `
+          <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:3px;">${escapeHtml(client.name)}</div>
+          ${client.clientNumber ? `<div style="font-size:10px;color:#64748b;margin-bottom:4px;">Klantnr: ${escapeHtml(client.clientNumber)}</div>` : ''}
+          <div>${escapeHtml(client.address || '')}</div>
+          <div>${escapeHtml(client.zipCode || '')} ${escapeHtml(client.city || '')}</div>
+          ${client.email ? `<div>${escapeHtml(client.email)}</div>` : ''}
+          ${client.phone ? `<div>${escapeHtml(client.phone)}</div>` : ''}
+          ${client.kvkNumber ? `<div style="font-size:10px;color:#64748b;margin-top:4px;">KvK: ${escapeHtml(client.kvkNumber)}</div>` : ''}
+          ${client.btwNumber ? `<div style="font-size:10px;color:#64748b;">BTW: ${escapeHtml(client.btwNumber)}</div>` : ''}
+        `
+        : `<div style="color:#64748b;font-style:italic;">Geen klant gekoppeld</div>`;
 
       const rowsHtml = items.map(item => `
         <tr>
-          <td style="text-align:center;font-weight:700;">${item.requiredCount}x</td>
-          <td><strong>${escapeHtml(item.gearName)}</strong><div style="font-size:9.5px;color:#64748b;">${escapeHtml(item.category)}</div></td>
-          <td style="text-align:center;">${fin.days}</td>
-          <td style="text-align:right;">${formatEuro(item.dailyRate)}</td>
-          <td style="text-align:right;font-weight:700;">${formatEuro(item.requiredCount * fin.days * item.dailyRate)}</td>
+          <td class="col-photo">${item.photoUri ? `<img src="${item.photoUri}" class="thumb" />` : `<div class="thumb-placeholder">-</div>`}</td>
+          <td class="col-qty">${item.requiredCount}x</td>
+          <td class="col-name">
+            <div class="item-title">${escapeHtml(item.gearName)}</div>
+            <div class="item-meta">${escapeHtml(item.category)} &bull; Code: ${escapeHtml(item.gearQr)}</div>
+          </td>
+          <td class="col-price">${formatEuro(item.dailyRate)}</td>
+          <td class="col-price">${formatEuro(item.requiredCount * fin.days * item.dailyRate)}</td>
         </tr>`).join('');
 
+      const discountHtml = fin.discountPct > 0
+        ? `<div class="totals-row discount"><div>Korting (${fin.discountPct}%)</div><div>- ${formatEuro(fin.discountAmount)}</div></div>`
+        : '';
+
+      const btwHtml = fin.applyBtw
+        ? `<div class="totals-row"><div>BTW (21%)</div><div>${formatEuro(fin.btwAmount)}</div></div>`
+        : '';
+
+      const conditionsHtml = !isInvoice
+        ? `<div style="margin-top: 24px; padding: 12px 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-left: 4px solid #FF007F; border-radius: 6px; font-size: 10px; color: #475569; page-break-inside: avoid;">
+             <strong style="color:#0f172a;">Voorwaarden offerte:</strong><br/>
+             Deze offerte is 14 dagen geldig na offertedatum (${printDate}). Na akkoord worden de materialen definitief gereserveerd.
+           </div>`
+        : '';
+
       openPrintWindow(`
-        <!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8" />
-        <title>${escapeHtml(companySettings.companyName)} - ${docType} ${escapeHtml(docNr)}</title>
-        <style>
-          @page { size: A4; margin: 14mm; } * { box-sizing: border-box; }
-          body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #111827; font-size: 11px; margin: 0; line-height: 1.45; }
-          .header { display: flex; justify-content: space-between; border-bottom: 3px solid #0f172a; padding-bottom: 12px; margin-bottom: 18px; }
-          .brand-name { font-size: 26px; font-weight: 900; color: #0f172a; }
-          .doc-title { font-size: 22px; font-weight: 900; color: ${isInvoice ? '#059669' : '#d97706'}; text-align:right; }
-          .meta-grid { display: flex; justify-content: space-between; margin-bottom: 18px; gap: 16px; }
-          .box { flex: 1; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; }
-          .lbl { font-size: 9px; text-transform: uppercase; color: #64748b; font-weight: 700; }
-          table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
-          thead th { background: #0f172a; color: #fff; text-align: left; padding: 8px 6px; font-size: 10px; text-transform: uppercase; }
-          tbody tr { border-bottom: 1px solid #e2e8f0; } td { padding: 7px 6px; }
-          .totals-wrap { display: flex; justify-content: flex-end; margin-bottom: 18px; }
-          .totals-table { width: 290px; border-collapse: collapse; }
-          .totals-table td { padding: 5px 8px; border-bottom: 1px solid #e2e8f0; }
-          .totals-table .grand td { font-size: 14px; font-weight: 900; background: #0f172a; color: #fff; border: none; }
-          .pay-box { background: #f1f5f9; border-left: 4px solid #0284c7; padding: 10px 14px; border-radius: 4px; font-size: 10.5px; }
-          @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
-        </style></head><body>
+        <!DOCTYPE html>
+        <html lang="nl">
+        <head>
+          <meta charset="UTF-8" />
+          <title>${escapeHtml(companySettings.companyName)} - ${docTitle} ${escapeHtml(docNum)}</title>
+          <style>
+            @page { size: A4; margin: 12mm; }
+            * { box-sizing: border-box; }
+            body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #111827; font-size: 11px; margin: 0; padding: 0; line-height: 1.4; }
+            .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3.5px solid #FF007F; padding-bottom: 14px; margin-bottom: 24px; }
+            .brand-title-wrap { display: flex; align-items: center; gap: 8px; }
+            .brand-name { font-size: 26px; font-weight: 900; letter-spacing: 1px; color: #0F172A; margin: 0; }
+            .brand-badge { background: #FF007F; color: #FFFFFF; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 4px; letter-spacing: 1.5px; text-transform: uppercase; }
+            .brand-sub { font-size: 11px; color: #10B981; font-weight: 800; text-transform: uppercase; letter-spacing: 1.2px; margin-top: 3px; }
+            .sender-info { font-size: 10px; color: #64748b; margin-top: 8px; }
+            .doc-info { text-align: right; }
+            .doc-title { font-size: 22px; font-weight: 900; color: #FF007F; text-transform: uppercase; letter-spacing: 0.5px; }
+            .doc-date { font-size: 11px; color: #64748b; font-weight: 600; margin-top: 4px; }
+            .meta-row { display: flex; justify-content: space-between; margin-bottom: 24px; }
+            .client-box { width: 45%; padding: 12px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; }
+            .gig-box { width: 45%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; }
+            .gig-label { font-size: 9px; text-transform: uppercase; color: #64748b; font-weight: 700; }
+            .gig-val { font-size: 12px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+            table { width: 100%; border-collapse: collapse; margin-bottom: 24px; }
+            thead th { background: #0F172A; color: #FFFFFF; text-align: left; padding: 8px 6px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.8px; border-bottom: 2px solid #FF007F; }
+            tbody tr { border-bottom: 1px solid #E2E8F0; page-break-inside: avoid; }
+            tbody tr:nth-child(even) { background: #F8FAFC; }
+            td { padding: 8px 6px; vertical-align: middle; }
+            .col-photo { width: 48px; text-align: center; }
+            .col-qty { width: 48px; font-size: 13px; font-weight: 900; color: #10B981; text-align: center; }
+            .col-price { width: 85px; text-align: right; font-variant-numeric: tabular-nums; }
+            .thumb { width: 38px; height: 38px; object-fit: contain; background: #000; border-radius: 4px; border: 1px solid #cbd5e1; }
+            .thumb-placeholder { width: 38px; height: 38px; line-height: 38px; text-align: center; background: #e2e8f0; color: #94a3b8; border-radius: 4px; font-size: 10px; }
+            .item-title { font-size: 12px; font-weight: 700; color: #0f172a; }
+            .item-meta { font-size: 9.5px; color: #64748b; }
+            .summary-box { width: 250px; margin-left: auto; border: 1.5px solid #10B981; border-top: 3px solid #FF007F; border-radius: 6px; padding: 12px 16px; background: #F0FDF4; page-break-inside: avoid; }
+            .totals-row { display: flex; justify-content: space-between; font-size: 11px; color: #475569; margin-bottom: 4px; }
+            .totals-row.discount { color: #BE185D; }
+            .totals-row.grand { border-top: 1px solid #A7F3D0; margin-top: 6px; padding-top: 6px; font-size: 14px; font-weight: 900; color: #0F172A; }
+            .footer { margin-top: 40px; text-align: center; font-size: 10px; color: #64748b; page-break-inside: avoid; }
+            @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+          </style>
+        </head>
+        <body>
           <div class="header">
-            <div><div class="brand-name">${escapeHtml(companySettings.companyName)}</div><div style="font-size:11px;color:#475569;">${escapeHtml(companySettings.subtitle)}</div><div style="font-size:10px;color:#475569;margin-top:4px;">${escapeHtml(companySettings.address)} ${escapeHtml(companySettings.city)} &bull; ${escapeHtml(companySettings.email)}</div></div>
-            <div style="text-align:right;"><div class="doc-title">${docType}</div><div><strong>Nummer:</strong> ${escapeHtml(docNr)}<br/><strong>Datum:</strong> ${todayStr}<br/><strong>${isInvoice ? 'Vervaldatum' : 'Geldig tot'}:</strong> ${dueStr}</div></div>
-          </div>
-          <div class="meta-grid">
-            <div class="box">
-              <div class="lbl">Klant ${client?.clientNumber ? '(' + escapeHtml(client.clientNumber) + ')' : ''}</div>
-              <div style="font-size:13px;font-weight:700;">${escapeHtml(client?.name || 'Klant')}</div>
-              <div>${escapeHtml(client?.address || '')} ${escapeHtml(client?.zipCode || '')} ${escapeHtml(client?.city || '')}</div>
-              <div>${escapeHtml(client?.email || '')} ${client?.phone ? '&bull; ' + escapeHtml(client.phone) : ''}</div>
+            <div>
+              <div class="brand-title-wrap">
+                <span class="brand-name">${escapeHtml(companySettings.companyName)}</span>
+                <span class="brand-badge">GIGMATE</span>
+              </div>
+              <div class="brand-sub">${escapeHtml(companySettings.subtitle)}</div>
+              <div class="sender-info">${escapeHtml(companySettings.contactName)} &bull; ${escapeHtml(companySettings.phone)}${companySettings.email ? ' &bull; ' + escapeHtml(companySettings.email) : ''}</div>
             </div>
-            <div class="box">
-              <div class="lbl">Evenement</div>
-              <div style="font-size:13px;font-weight:700;">${escapeHtml(project.name || '-')}</div>
-              <div>${escapeHtml(project.location || '-')} &bull; ${escapeHtml(project.date || '-')}</div>
-              <div>Huurdagen: ${fin.days}</div>
+            <div class="doc-info">
+              <div class="doc-title">${docTitle}</div>
+              <div class="doc-date">Datum: ${printDate}</div>
+              <div class="doc-date" style="font-weight: 900; color: #0f172a;">Nummer: ${escapeHtml(docNum)}</div>
             </div>
           </div>
-          <table><thead><tr><th style="text-align:center;">Aantal</th><th>Omschrijving</th><th style="text-align:center;">Dagen</th><th style="text-align:right;">Dagprijs</th><th style="text-align:right;">Totaal</th></tr></thead><tbody>${rowsHtml}</tbody></table>
-          <div class="totals-wrap"><table class="totals-table">
-            <tr><td>Subtotaal</td><td style="text-align:right;">${formatEuro(fin.subtotal)}</td></tr>
-            ${fin.discountPct > 0 ? `<tr><td>Korting (${fin.discountPct}%)</td><td style="text-align:right;color:#dc2626;">- ${formatEuro(fin.discountAmount)}</td></tr>` : ''}
-            ${fin.applyBtw ? `<tr><td>BTW (21%)</td><td style="text-align:right;">${formatEuro(fin.btwAmount)}</td></tr>` : `<tr><td>BTW (0% / KOR)</td><td style="text-align:right;">€ 0,00</td></tr>`}
-            <tr class="grand"><td>Totaal</td><td style="text-align:right;">${formatEuro(fin.total)}</td></tr>
-          </table></div>
-          <div class="pay-box">${isInvoice ? `Gelieve <strong>${formatEuro(fin.total)}</strong> binnen ${companySettings.payDays || 14} dagen over te maken op <strong>${escapeHtml(companySettings.iban || '[IBAN]')}</strong> t.n.v. ${escapeHtml(companySettings.companyName)} o.v.v. ${escapeHtml(docNr)}.` : `Deze offerte is 14 dagen geldig na ${todayStr}.`}</div>
-        </body></html>`);
+
+          <div class="meta-row">
+            <div class="client-box">
+              <div class="gig-label" style="margin-bottom: 6px;">Aan</div>
+              ${clientHtml}
+            </div>
+            <div class="gig-box">
+              <div class="gig-label">Evenement / Gig</div>
+              <div class="gig-val">${escapeHtml(project.name || '-')}</div>
+              <div class="gig-label">Locatie</div>
+              <div class="gig-val">${escapeHtml(project.location || '-')}</div>
+              <div class="gig-label">Datum Evenement</div>
+              <div class="gig-val" style="margin-bottom: 0;">${escapeHtml(project.date || '-')}</div>
+            </div>
+          </div>
+
+          <div style="font-size: 11px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">
+            Huurperiode: ${fin.days} dag(en)
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th class="col-photo">Foto</th>
+                <th class="col-qty">Aantal</th>
+                <th>Artikel</th>
+                <th class="col-price" style="text-align: right;">Dagtarief</th>
+                <th class="col-price" style="text-align: right;">Bedrag</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+
+          <div class="summary-box">
+            <div class="totals-row">
+              <div>Subtotaal</div>
+              <div>${formatEuro(fin.subtotal)}</div>
+            </div>
+            ${discountHtml}
+            ${btwHtml}
+            <div class="totals-row grand">
+              <div>Totaal</div>
+              <div>${formatEuro(fin.total)}</div>
+            </div>
+          </div>
+
+          ${conditionsHtml}
+
+          <div class="footer">
+            Betaling geschiedt contant of per betalingsverzoek.${companySettings.iban ? '<br/>IBAN: ' + escapeHtml(companySettings.iban) : ''}<br/>
+            Gegenereerd door Gigmate
+          </div>
+        </body>
+        </html>`);
     }
   </script>
 </body>
