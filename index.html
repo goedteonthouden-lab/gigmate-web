@@ -20,49 +20,31 @@
     }
 
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
-      background: var(--bg-dark);
-      color: var(--text);
-    }
+    body { margin: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: var(--bg-dark); color: var(--text); }
 
     header {
-      background: var(--header-bg);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      background: var(--header-bg); border-bottom: 1px solid var(--border);
+      padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
     }
-
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand h1 { margin: 0; font-size: 22px; letter-spacing: 2px; color: var(--cyan); font-weight: 900; }
     .badge {
       font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px;
       background: rgba(255, 0, 127, 0.2); color: var(--magenta); border: 1px solid rgba(255, 0, 127, 0.4);
     }
-
-    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .status-pill {
       font-size: 12px; padding: 6px 12px; border-radius: 20px;
       background: var(--card-bg); border: 1px solid var(--border); color: var(--muted);
     }
 
     nav {
-      background: #090F1C;
-      display: flex;
-      border-bottom: 1px solid var(--border);
-      padding: 0 24px;
-      gap: 4px;
-      overflow-x: auto;
+      background: #090F1C; display: flex; border-bottom: 1px solid var(--border);
+      padding: 0 24px; gap: 4px; overflow-x: auto;
     }
     nav button {
-      background: none; border: none; color: var(--muted);
-      padding: 14px 16px; font-size: 14px; font-weight: 700;
-      cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap;
+      background: none; border: none; color: var(--muted); padding: 14px 16px;
+      font-size: 14px; font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap;
     }
     nav button.active { color: var(--cyan); border-bottom-color: var(--cyan); }
 
@@ -74,33 +56,23 @@
     }
     .btn:hover { opacity: 0.9; }
     .btn-cyan { background: var(--cyan); color: #000; }
-    .btn-magenta { background: var(--magenta); color: #fff; }
+    .btn-green { background: var(--green); color: #000; }
+    .btn-amber { background: var(--amber); color: #000; }
     .btn-outline { background: transparent; color: var(--text); border: 1px solid #374151; }
     .btn-red { background: var(--red); color: #fff; }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
 
-    .toolbar {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 10px; margin-bottom: 16px; flex-wrap: wrap;
-    }
-    .search-group { display: flex; gap: 10px; flex: 1; flex-wrap: wrap; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .search-group { display: flex; gap: 10px; flex: 1; flex-wrap: wrap; align-items: center; }
 
     input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
       background: var(--card-bg); border: 1px solid #374151; color: var(--text);
-      padding: 10px 12px; border-radius: 8px; font-size: 14px; font-family: inherit;
+      padding: 9px 12px; border-radius: 8px; font-size: 14px; font-family: inherit;
     }
     .search-group input { flex: 1; min-width: 220px; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background: var(--card-bg); border: 1px solid var(--border);
-      border-radius: 12px; padding: 14px;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+    .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
 
     .gear-row { display: flex; gap: 12px; align-items: center; }
     .gear-thumb {
@@ -115,6 +87,14 @@
       display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 700;
       padding: 2px 7px; border-radius: 4px; background: rgba(255, 0, 127, 0.15); color: #FF80BF;
     }
+    .price-tag {
+      display: inline-block; margin-top: 5px; margin-left: 4px; font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 4px; background: rgba(16, 185, 129, 0.15); color: #34D399;
+    }
+    .archive-tag {
+      display: inline-block; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px;
+      background: rgba(245, 158, 11, 0.2); color: var(--amber); margin-left: 8px; vertical-align: middle;
+    }
     .card-actions { display: flex; align-items: center; gap: 6px; margin-top: 10px; justify-content: flex-end; }
     .qty-badge { font-size: 18px; font-weight: 900; color: var(--cyan); margin-left: 8px; }
 
@@ -127,49 +107,39 @@
     .gig-card { margin-bottom: 16px; }
     .gig-header {
       display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 12px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
+      gap: 12px; flex-wrap: wrap; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
     .gig-title { font-size: 19px; font-weight: 900; margin: 0 0 4px; }
     .gig-sub { font-size: 13px; color: var(--muted); }
 
     .gig-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    .gig-table th {
-      text-align: left; color: var(--muted); font-size: 11px;
-      text-transform: uppercase; padding: 8px 6px; border-bottom: 1px solid var(--border);
-    }
+    .gig-table th { text-align: left; color: var(--muted); font-size: 11px; text-transform: uppercase; padding: 8px 6px; border-bottom: 1px solid var(--border); }
     .gig-table td { padding: 8px 6px; border-bottom: 1px solid #1a2234; vertical-align: middle; }
 
-    /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.75);
-      display: flex; align-items: center; justify-content: center;
-      z-index: 1000; padding: 16px;
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78);
+      display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px;
     }
     .modal {
       background: var(--card-bg); border: 1px solid #374151; border-radius: 14px;
-      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto; padding: 20px;
+      width: 100%; max-width: 600px; max-height: 92vh; overflow-y: auto; padding: 20px;
     }
     .modal h2 { margin: 0 0 14px; color: var(--cyan); font-size: 18px; }
-    .form-group { margin-bottom: 12px; }
+    .section-label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 1px;
+      color: var(--magenta); font-weight: 800; margin: 14px 0 8px; border-bottom: 1px solid #1F2937; padding-bottom: 4px;
+    }
+    .form-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .form-group { margin-bottom: 10px; flex: 1; min-width: 150px; }
     .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
     .form-group input, .form-group select, .form-group textarea { width: 100%; }
     .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 
-    .gear-picker {
-      max-height: 280px; overflow-y: auto; border: 1px solid #374151;
-      border-radius: 8px; padding: 8px; background: var(--bg-dark);
-    }
-    .picker-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 8px; border-bottom: 1px solid #1F2937; gap: 8px; font-size: 13px;
-    }
-    .picker-row input[type="number"] { width: 68px; padding: 4px 8px; text-align: center; }
+    .gear-picker { max-height: 250px; overflow-y: auto; border: 1px solid #374151; border-radius: 8px; padding: 6px; background: var(--bg-dark); }
+    .picker-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 8px; border-bottom: 1px solid #1F2937; gap: 8px; font-size: 13px; }
+    .picker-row input[type="number"] { width: 66px; padding: 4px 6px; text-align: center; }
 
-    .login-box {
-      max-width: 400px; margin: 60px auto; background: var(--card-bg);
-      border: 1px solid var(--border); border-radius: 14px; padding: 24px;
-    }
+    .login-box { max-width: 400px; margin: 60px auto; background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
     .login-box h2 { margin-top: 0; color: var(--cyan); }
     .login-box input { width: 100%; margin-bottom: 12px; }
     .error-msg { color: var(--red); font-size: 13px; margin-bottom: 10px; }
@@ -185,13 +155,15 @@
     </div>
     <div class="header-actions">
       <span id="statusPill" class="status-pill">Niet ingelogd</span>
-      <button id="logoutBtn" class="btn btn-outline hidden" onclick="logout()">Uitloggen</button>
+      <button id="settingsBtn" class="btn btn-outline btn-sm hidden" onclick="openSettingsModal()">⚙️ Bedrijfsgegevens</button>
+      <button id="logoutBtn" class="btn btn-outline btn-sm hidden" onclick="logout()">Uitloggen</button>
     </div>
   </header>
 
   <nav id="mainNav" class="hidden">
-    <button id="tab-gigs" class="active" onclick="switchTab('gigs')">Gigs &amp; Pakbonnen (<span id="count-gigs">0</span>)</button>
+    <button id="tab-gigs" class="active" onclick="switchTab('gigs')">Gigs (<span id="count-gigs">0</span>)</button>
     <button id="tab-gear" onclick="switchTab('gear')">Voorraad (<span id="count-gear">0</span>)</button>
+    <button id="tab-clients" onclick="switchTab('clients')">Klanten (<span id="count-clients">0</span>)</button>
     <button id="tab-categories" onclick="switchTab('categories')">Categorieën (<span id="count-cats">0</span>)</button>
     <button id="tab-locations" onclick="switchTab('locations')">Locaties &amp; Kratten (<span id="count-locs">0</span>)</button>
   </nav>
@@ -208,11 +180,15 @@
 
   <!-- Hoofdinhoud -->
   <main id="appSection" class="hidden">
-
     <!-- Tab: Gigs -->
     <section id="view-gigs">
       <div class="toolbar">
-        <h2 style="margin:0; font-size:18px;">Evenementen / Gigs</h2>
+        <div class="search-group">
+          <h2 style="margin:0; font-size:18px;">Evenementen / Gigs</h2>
+          <label style="font-size:13px; color:#9CA3AF; cursor:pointer; margin-left:12px;">
+            <input type="checkbox" id="showArchivedToggle" onchange="renderGigs()" /> Toon archief
+          </label>
+        </div>
         <button class="btn btn-cyan" onclick="openGigModal()">+ Nieuwe Gig</button>
       </div>
       <div id="gigsContainer"></div>
@@ -230,6 +206,15 @@
         <button class="btn btn-cyan" onclick="openGearModal()">+ Nieuw Artikel</button>
       </div>
       <div id="gearContainer" class="grid"></div>
+    </section>
+
+    <!-- Tab: Klanten -->
+    <section id="view-clients" class="hidden">
+      <div class="toolbar">
+        <h2 style="margin:0; font-size:18px;">Klanten (CRM)</h2>
+        <button class="btn btn-cyan" onclick="openClientModal()">+ Nieuwe Klant</button>
+      </div>
+      <div id="clientsContainer" class="grid"></div>
     </section>
 
     <!-- Tab: Categorieën -->
@@ -253,38 +238,86 @@
       </div>
       <div id="locationsContainer"></div>
     </section>
-
   </main>
 
-  <!-- Modal: Artikel Toevoegen / Bewerken -->
+  <!-- Modal: Bedrijfsgegevens -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>Bedrijfsgegevens (The LedShed)</h2>
+      <div class="form-row">
+        <div class="form-group"><label>Bedrijfsnaam</label><input type="text" id="setCompanyName" /></div>
+        <div class="form-group"><label>Ondertitel</label><input type="text" id="setSubtitle" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Adres</label><input type="text" id="setAddress" /></div>
+        <div class="form-group"><label>Postcode &amp; Plaats</label><input type="text" id="setCity" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>E-mailadres</label><input type="email" id="setEmail" /></div>
+        <div class="form-group"><label>Telefoonnummer</label><input type="text" id="setPhone" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>KvK-nummer</label><input type="text" id="setKvk" /></div>
+        <div class="form-group"><label>IBAN</label><input type="text" id="setIban" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>BTW-nummer</label><input type="text" id="setBtw" /></div>
+        <div class="form-group"><label>Betalingstermijn (dagen)</label><input type="number" id="setPayDays" min="0" value="14" /></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('settingsModal')">Annuleren</button>
+        <button class="btn btn-cyan" onclick="saveCompanySettings()">Opslaan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Klant -->
+  <div id="clientModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2 id="clientModalTitle">Nieuwe Klant</h2>
+      <input type="hidden" id="clientId" />
+      <div class="form-row">
+        <div class="form-group"><label>Klantnaam / Bedrijf</label><input type="text" id="cliName" /></div>
+        <div class="form-group"><label>Klantnummer</label><input type="text" id="cliNumber" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Adres</label><input type="text" id="cliAddress" /></div>
+        <div class="form-group"><label>Postcode</label><input type="text" id="cliZip" /></div>
+        <div class="form-group"><label>Plaats</label><input type="text" id="cliCity" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>E-mail</label><input type="email" id="cliEmail" /></div>
+        <div class="form-group"><label>Telefoon</label><input type="text" id="cliPhone" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>KvK-nummer</label><input type="text" id="cliKvk" /></div>
+        <div class="form-group"><label>BTW-nummer</label><input type="text" id="cliBtw" /></div>
+        <div class="form-group"><label>ID-nummer</label><input type="text" id="cliIdNumber" /></div>
+      </div>
+      <div class="form-group"><label>Standaard korting (%)</label><input type="number" id="cliDiscount" step="0.5" min="0" max="100" value="0" /></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('clientModal')">Annuleren</button>
+        <button class="btn btn-cyan" onclick="saveClient()">Opslaan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Artikel -->
   <div id="gearModal" class="modal-backdrop hidden">
     <div class="modal">
       <h2 id="gearModalTitle">Nieuw Artikel</h2>
       <input type="hidden" id="gearOldBarcode" />
-      <div class="form-group">
-        <label>Barcode (Uniek - automatisch vanaf 10000)</label>
-        <input type="text" id="gearQr" />
+      <div class="form-row">
+        <div class="form-group"><label>Barcode (qrCode)</label><input type="text" id="gearQr" /></div>
+        <div class="form-group"><label>Dagprijs / dailyRate (€)</label><input type="number" id="gearPrice" step="0.01" min="0" value="0" /></div>
       </div>
-      <div class="form-group">
-        <label>Artikelnaam</label>
-        <input type="text" id="gearName" placeholder="Bijv. Verlengkabel 10m naar 3x schuko" />
+      <div class="form-group"><label>Artikelnaam</label><input type="text" id="gearName" /></div>
+      <div class="form-row">
+        <div class="form-group"><label>Categorie</label><select id="gearCategory"></select></div>
+        <div class="form-group"><label>Opslaglocatie / Krat</label><select id="gearLocation"></select></div>
       </div>
-      <div class="form-group">
-        <label>Categorie</label>
-        <select id="gearCategory"></select>
-      </div>
-      <div class="form-group">
-        <label>Opslaglocatie / Krat</label>
-        <select id="gearLocation"></select>
-      </div>
-      <div class="form-group">
-        <label>Aantal op voorraad</label>
-        <input type="number" id="gearQty" min="1" value="1" />
-      </div>
-      <div class="form-group">
-        <label>Omschrijving</label>
-        <textarea id="gearDesc" rows="2"></textarea>
-      </div>
+      <div class="form-group"><label>Aantal op voorraad</label><input type="number" id="gearQty" min="1" value="1" /></div>
+      <div class="form-group"><label>Omschrijving</label><textarea id="gearDesc" rows="2"></textarea></div>
       <div class="form-group">
         <label>Foto (optioneel)</label>
         <input type="file" id="gearPhotoFile" accept="image/*" onchange="handlePhotoUpload(event)" />
@@ -297,30 +330,36 @@
     </div>
   </div>
 
-  <!-- Modal: Gig Toevoegen / Bewerken -->
+  <!-- Modal: Gig -->
   <div id="gigModal" class="modal-backdrop hidden">
-    <div class="modal" style="max-width:640px;">
+    <div class="modal" style="max-width:720px;">
       <h2 id="gigModalTitle">Nieuwe Gig</h2>
       <input type="hidden" id="gigId" />
-      <div class="form-group">
-        <label>Naam Evenement / Gig</label>
-        <input type="text" id="gigName" placeholder="Bijv. Suus Kerst" />
+      <div class="section-label">Evenement &amp; Klant</div>
+      <div class="form-row">
+        <div class="form-group"><label>Naam Evenement / Gig</label><input type="text" id="gigName" /></div>
+        <div class="form-group"><label>Locatie</label><input type="text" id="gigLocation" /></div>
       </div>
-      <div style="display:flex; gap:10px;">
-        <div class="form-group" style="flex:1;">
-          <label>Locatie</label>
-          <input type="text" id="gigLocation" placeholder="Bijv. Manege Norg" />
-        </div>
-        <div class="form-group" style="flex:1;">
-          <label>Datum</label>
-          <input type="text" id="gigDate" placeholder="DD-MM-JJJJ" />
-        </div>
+      <div class="form-row">
+        <div class="form-group"><label>Datum</label><input type="text" id="gigDate" placeholder="DD-MM-JJJJ" /></div>
+        <div class="form-group"><label>Huurdagen (rentalDays)</label><input type="number" id="gigDays" min="1" value="1" /></div>
+        <div class="form-group"><label>Factuurnummer (invoiceNumber)</label><input type="text" id="gigInvoiceNumber" placeholder="FACT-2026-0001" /></div>
       </div>
-      <div class="form-group">
-        <label>Artikelen selecteren (vul benodigd aantal in, 0 = niet mee)</label>
-        <input type="text" id="gigGearSearch" placeholder="Filter artikelen..." oninput="renderGigGearPicker()" style="margin-bottom:8px;" />
-        <div id="gigGearPicker" class="gear-picker"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Klant (clientId)</label><select id="gigClientSelect" onchange="applySelectedClientDiscount()"></select></div>
+        <div class="form-group"><label>Korting % (discountPercentage)</label><input type="number" id="gigDiscountPct" step="0.5" min="0" max="100" value="0" /></div>
       </div>
+      <div class="form-row" style="margin-top:4px;">
+        <label style="font-size:13px; cursor:pointer; margin-right:20px;">
+          <input type="checkbox" id="gigApplyBtw" /> 21% BTW toepassen (applyBtw)
+        </label>
+        <label style="font-size:13px; cursor:pointer;">
+          <input type="checkbox" id="gigArchived" /> Gearchiveerd (isArchived)
+        </label>
+      </div>
+      <div class="section-label">Artikelen selecteren (dagprijs &amp; aantal)</div>
+      <input type="text" id="gigGearSearch" placeholder="Filter artikelen..." oninput="renderGigGearPicker()" style="width:100%; margin-bottom:8px;" />
+      <div id="gigGearPicker" class="gear-picker"></div>
       <div class="modal-footer">
         <button class="btn btn-outline" onclick="closeModal('gigModal')">Annuleren</button>
         <button class="btn btn-cyan" onclick="saveGig()">Gig Opslaan</button>
@@ -350,19 +389,26 @@
 
     let allGear = [];
     let allProjects = [];
+    let allClients = [];
+    let fbCategories = [];
+    let fbLocations = [];
     let allCategories = [];
     let allLocations = [];
+    let companySettings = {
+      companyName: 'The LedShed', subtitle: 'Licht & Geluid Verhuur',
+      address: '', city: 'Veenhuizen', email: '', phone: '',
+      kvk: '', iban: '', btw: '', payDays: 14
+    };
+
     let currentPhotoBase64 = null;
-    let gigSelectedCounts = {}; // qrCode -> count
+    let gigSelectedItems = {}; // qrCode -> { count, dailyRate }
 
-    function safeKey(str) {
-      return String(str || '').trim().replace(/[.#$\[\]]/g, '_');
-    }
-
+    function safeKey(str) { return String(str || '').trim().replace(/[.#$\[\]]/g, '_'); }
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function formatEuro(num) {
+      return '€ ' + (Number(num) || 0).toLocaleString('nl-NL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     // =========================================================
@@ -374,6 +420,7 @@
       document.getElementById('mainNav').classList.toggle('hidden', !loggedIn);
       document.getElementById('appSection').classList.toggle('hidden', !loggedIn);
       document.getElementById('logoutBtn').classList.toggle('hidden', !loggedIn);
+      document.getElementById('settingsBtn').classList.toggle('hidden', !loggedIn);
       document.getElementById('statusPill').textContent = loggedIn ? ('🟢 ' + user.email) : 'Niet ingelogd';
       if (loggedIn) attachListeners();
     });
@@ -388,76 +435,216 @@
         errBox.classList.remove('hidden');
       });
     }
-
     function logout() { auth.signOut(); }
 
     function switchTab(tab) {
-      ['gigs', 'gear', 'categories', 'locations'].forEach(t => {
+      ['gigs', 'gear', 'clients', 'categories', 'locations'].forEach(t => {
         document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
         document.getElementById('tab-' + t).classList.toggle('active', t === tab);
       });
     }
-
     function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
     // =========================================================
     // REALTIME DATABASE LISTENERS
     // =========================================================
+    function rebuildDerivedLists() {
+      const catsFromGear = allGear.map(g => (g.category || '').trim()).filter(Boolean);
+      const locsFromGear = allGear.map(g => (g.defaultLocation || '').trim()).filter(Boolean);
+
+      allCategories = [...new Set([...fbCategories, ...catsFromGear])].sort((a, b) => a.localeCompare(b));
+      allLocations = [...new Set([...fbLocations, ...locsFromGear])].sort((a, b) => a.localeCompare(b));
+
+      document.getElementById('count-cats').textContent = allCategories.length;
+      document.getElementById('count-locs').textContent = allLocations.length;
+      updateDropdowns();
+      renderCategories();
+      renderLocations();
+    }
+
     function attachListeners() {
+      db.ref('company_settings').on('value', snap => {
+        if (snap.val()) companySettings = { ...companySettings, ...snap.val() };
+      });
+
       db.ref('gear_items').on('value', snap => {
         const val = snap.val() || {};
-        allGear = Object.values(val).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+        allGear = Object.entries(val).map(([key, item]) => ({
+          qrCode: item.qrCode || key,
+          dailyRate: Number(item.dailyRate) || 0,
+          ...item
+        })).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
         document.getElementById('count-gear').textContent = allGear.length;
+        rebuildDerivedLists();
         renderGear();
-        renderCategories();
-        renderLocations();
         renderGigs();
       });
 
-      db.ref('categories').on('value', snap => {
+      db.ref('clients').on('value', snap => {
         const val = snap.val() || {};
-        allCategories = [...new Set(Object.values(val).map(v => String(v).trim()).filter(Boolean))].sort();
-        document.getElementById('count-cats').textContent = allCategories.length;
-        updateCategoryDropdowns();
-        renderCategories();
-      });
-
-      db.ref('locations').on('value', snap => {
-        const val = snap.val() || {};
-        allLocations = [...new Set(Object.values(val).map(v => String(v).trim()).filter(Boolean))].sort();
-        document.getElementById('count-locs').textContent = allLocations.length;
-        updateLocationDropdowns();
-        renderLocations();
+        allClients = Object.entries(val).map(([key, c]) => ({
+          id: Number(c.id || key),
+          ...c
+        })).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+        document.getElementById('count-clients').textContent = allClients.length;
+        renderClients();
+        renderGigs();
       });
 
       db.ref('projects').on('value', snap => {
         const val = snap.val() || {};
-        allProjects = Object.values(val).sort((a, b) => (b.id || 0) - (a.id || 0));
-        document.getElementById('count-gigs').textContent = allProjects.length;
+        allProjects = Object.entries(val).map(([key, p]) => ({
+          id: Number(p.id || key),
+          _fbKey: key,
+          ...p
+        })).sort((a, b) => b.id - a.id);
         renderGigs();
+      });
+
+      db.ref('categories').on('value', snap => {
+        fbCategories = Object.values(snap.val() || {}).map(v => String(v).trim()).filter(Boolean);
+        rebuildDerivedLists();
+      });
+
+      db.ref('locations').on('value', snap => {
+        fbLocations = Object.values(snap.val() || {}).map(v => String(v).trim()).filter(Boolean);
+        rebuildDerivedLists();
       });
     }
 
-    function updateCategoryDropdowns() {
+    function updateDropdowns() {
       const filter = document.getElementById('catFilter');
       const cur = filter.value;
       filter.innerHTML = '<option value="Alle">Alle categorieën</option>' +
         allCategories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
       filter.value = cur || 'Alle';
 
-      const modalSel = document.getElementById('gearCategory');
-      modalSel.innerHTML = (allCategories.length ? allCategories : ['Overig'])
+      document.getElementById('gearCategory').innerHTML = (allCategories.length ? allCategories : ['Overig'])
         .map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-    }
-
-    function updateLocationDropdowns() {
-      const modalSel = document.getElementById('gearLocation');
-      modalSel.innerHTML = (allLocations.length ? allLocations : ['Magazijn'])
+      document.getElementById('gearLocation').innerHTML = (allLocations.length ? allLocations : ['Magazijn'])
         .map(l => `<option value="${escapeHtml(l)}">${escapeHtml(l)}</option>`).join('');
     }
 
     // =========================================================
-    // VOORRAAD (MET AUTOMATISCHE BARCODE 10000+ & WIJZIGING-FIX)
+    // BEDRIJFSINSTELLINGEN
+    // =========================================================
+    function openSettingsModal() {
+      document.getElementById('setCompanyName').value = companySettings.companyName || 'The LedShed';
+      document.getElementById('setSubtitle').value = companySettings.subtitle || 'Licht & Geluid Verhuur';
+      document.getElementById('setAddress').value = companySettings.address || '';
+      document.getElementById('setCity').value = companySettings.city || '';
+      document.getElementById('setEmail').value = companySettings.email || '';
+      document.getElementById('setPhone').value = companySettings.phone || '';
+      document.getElementById('setKvk').value = companySettings.kvk || '';
+      document.getElementById('setIban').value = companySettings.iban || '';
+      document.getElementById('setBtw').value = companySettings.btw || '';
+      document.getElementById('setPayDays').value = companySettings.payDays ?? 14;
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    async function saveCompanySettings() {
+      await db.ref('company_settings').set({
+        companyName: document.getElementById('setCompanyName').value.trim() || 'The LedShed',
+        subtitle: document.getElementById('setSubtitle').value.trim() || 'Licht & Geluid Verhuur',
+        address: document.getElementById('setAddress').value.trim(),
+        city: document.getElementById('setCity').value.trim(),
+        email: document.getElementById('setEmail').value.trim(),
+        phone: document.getElementById('setPhone').value.trim(),
+        kvk: document.getElementById('setKvk').value.trim(),
+        iban: document.getElementById('setIban').value.trim(),
+        btw: document.getElementById('setBtw').value.trim(),
+        payDays: parseInt(document.getElementById('setPayDays').value, 10) || 14
+      });
+      closeModal('settingsModal');
+    }
+
+    // =========================================================
+    // KLANTEN (clients)
+    // =========================================================
+    function renderClients() {
+      const container = document.getElementById('clientsContainer');
+      if (!allClients.length) { container.innerHTML = '<p style="color:#9CA3AF;">Geen klanten gevonden.</p>'; return; }
+      container.innerHTML = allClients.map(c => `
+        <div class="card">
+          <div class="gear-title">${escapeHtml(c.name)}</div>
+          <div class="gear-meta">${escapeHtml(c.clientNumber || '')} ${c.defaultDiscount ? '&bull; Korting: ' + c.defaultDiscount + '%' : ''}</div>
+          <div style="font-size:12px;color:#9CA3AF;margin-top:6px;">
+            ${escapeHtml(c.address || '')}, ${escapeHtml(c.zipCode || '')} ${escapeHtml(c.city || '')}<br/>
+            ${escapeHtml(c.email || '')} ${c.phone ? '&bull; ' + escapeHtml(c.phone) : ''}
+          </div>
+          <div class="card-actions">
+            <button class="btn btn-outline btn-sm" onclick="openClientModal(${c.id})">✏️ Bewerken</button>
+            <button class="btn btn-red btn-sm" onclick="deleteClient(${c.id}, '${escapeHtml(c.name)}')">🗑️ Verwijder</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function openClientModal(clientId = null) {
+      if (clientId) {
+        const c = allClients.find(x => x.id === Number(clientId));
+        if (!c) return;
+        document.getElementById('clientModalTitle').textContent = 'Klant Bewerken';
+        document.getElementById('clientId').value = c.id;
+        document.getElementById('cliName').value = c.name || '';
+        document.getElementById('cliNumber').value = c.clientNumber || '';
+        document.getElementById('cliAddress').value = c.address || '';
+        document.getElementById('cliZip').value = c.zipCode || '';
+        document.getElementById('cliCity').value = c.city || '';
+        document.getElementById('cliEmail').value = c.email || '';
+        document.getElementById('cliPhone').value = c.phone || '';
+        document.getElementById('cliKvk').value = c.kvkNumber || '';
+        document.getElementById('cliBtw').value = c.btwNumber || '';
+        document.getElementById('cliIdNumber').value = c.idNumber || '';
+        document.getElementById('cliDiscount').value = c.defaultDiscount || 0;
+      } else {
+        const newId = Date.now();
+        document.getElementById('clientModalTitle').textContent = 'Nieuwe Klant';
+        document.getElementById('clientId').value = '';
+        document.getElementById('cliName').value = '';
+        document.getElementById('cliNumber').value = 'KL-' + String(newId).slice(-6);
+        document.getElementById('cliAddress').value = '';
+        document.getElementById('cliZip').value = '';
+        document.getElementById('cliCity').value = '';
+        document.getElementById('cliEmail').value = '';
+        document.getElementById('cliPhone').value = '';
+        document.getElementById('cliKvk').value = '';
+        document.getElementById('cliBtw').value = '';
+        document.getElementById('cliIdNumber').value = '';
+        document.getElementById('cliDiscount').value = 0;
+      }
+      document.getElementById('clientModal').classList.remove('hidden');
+    }
+
+    async function saveClient() {
+      const existingId = document.getElementById('clientId').value;
+      const id = existingId ? Number(existingId) : Date.now();
+      const name = document.getElementById('cliName').value.trim();
+      if (!name) { alert('Vul een klantnaam in.'); return; }
+
+      await db.ref('clients/' + id).set({
+        id,
+        clientNumber: document.getElementById('cliNumber').value.trim(),
+        name,
+        address: document.getElementById('cliAddress').value.trim(),
+        zipCode: document.getElementById('cliZip').value.trim(),
+        city: document.getElementById('cliCity').value.trim(),
+        email: document.getElementById('cliEmail').value.trim(),
+        phone: document.getElementById('cliPhone').value.trim(),
+        defaultDiscount: parseFloat(document.getElementById('cliDiscount').value) || 0,
+        kvkNumber: document.getElementById('cliKvk').value.trim(),
+        btwNumber: document.getElementById('cliBtw').value.trim(),
+        idNumber: document.getElementById('cliIdNumber').value.trim()
+      });
+      closeModal('clientModal');
+    }
+
+    async function deleteClient(id, name) {
+      if (!confirm(`Klant '${name}' verwijderen?`)) return;
+      await db.ref('clients/' + id).remove();
+    }
+
+    // =========================================================
+    // VOORRAAD (gear_items)
     // =========================================================
     function generateNextBarcode() {
       const existing = new Set(allGear.map(g => parseInt(g.qrCode, 10)).filter(n => !isNaN(n)));
@@ -469,21 +656,14 @@
     function renderGear() {
       const q = (document.getElementById('gearSearch').value || '').trim().toLowerCase();
       const cat = document.getElementById('catFilter').value;
-
       const filtered = allGear.filter(item => {
         const matchCat = cat === 'Alle' || (item.category || '').toLowerCase() === cat.toLowerCase();
-        const matchQ = !q ||
-          (item.name || '').toLowerCase().includes(q) ||
-          (item.qrCode || '').toLowerCase().includes(q) ||
-          (item.defaultLocation || '').toLowerCase().includes(q);
+        const matchQ = !q || (item.name || '').toLowerCase().includes(q) ||
+          (item.qrCode || '').toLowerCase().includes(q) || (item.defaultLocation || '').toLowerCase().includes(q);
         return matchCat && matchQ;
       });
-
       const container = document.getElementById('gearContainer');
-      if (!filtered.length) {
-        container.innerHTML = '<p style="color:#9CA3AF;">Geen artikelen gevonden.</p>';
-        return;
-      }
+      if (!filtered.length) { container.innerHTML = '<p style="color:#9CA3AF;">Geen artikelen gevonden.</p>'; return; }
 
       container.innerHTML = filtered.map(item => `
         <div class="card">
@@ -492,7 +672,8 @@
             <div class="gear-info">
               <div class="gear-title">${escapeHtml(item.name)}</div>
               <div class="gear-meta">[${escapeHtml(item.qrCode)}] &bull; ${escapeHtml(item.category || 'Overig')}</div>
-              <span class="loc-tag">📦 ${escapeHtml(item.defaultLocation || 'Niet ingedeeld')}</span>
+              <span class="loc-tag">📦 ${escapeHtml(item.defaultLocation || 'Los')}</span>
+              <span class="price-tag">${formatEuro(item.dailyRate)} / dag</span>
             </div>
             <div class="qty-badge">${item.quantity || 1}x</div>
           </div>
@@ -500,15 +681,12 @@
             <button class="btn btn-outline btn-sm" onclick="openGearModal('${escapeHtml(item.qrCode)}')">✏️ Bewerken</button>
             <button class="btn btn-red btn-sm" onclick="deleteGear('${escapeHtml(item.qrCode)}', '${escapeHtml(item.name)}')">🗑️ Verwijder</button>
           </div>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
 
     function openGearModal(qrCode = null) {
-      updateCategoryDropdowns();
-      updateLocationDropdowns();
+      updateDropdowns();
       document.getElementById('gearPhotoFile').value = '';
-
       if (qrCode) {
         const item = allGear.find(g => g.qrCode === qrCode);
         if (!item) return;
@@ -519,6 +697,7 @@
         document.getElementById('gearCategory').value = item.category || allCategories[0] || 'Overig';
         document.getElementById('gearLocation').value = item.defaultLocation || allLocations[0] || 'Magazijn';
         document.getElementById('gearQty').value = item.quantity || 1;
+        document.getElementById('gearPrice').value = item.dailyRate || 0;
         document.getElementById('gearDesc').value = item.description || '';
         currentPhotoBase64 = item.photoUri || null;
       } else {
@@ -527,10 +706,10 @@
         document.getElementById('gearQr').value = generateNextBarcode();
         document.getElementById('gearName').value = '';
         document.getElementById('gearQty').value = 1;
+        document.getElementById('gearPrice').value = 0;
         document.getElementById('gearDesc').value = '';
         currentPhotoBase64 = null;
       }
-
       document.getElementById('gearPhotoPreview').innerHTML = currentPhotoBase64
         ? `<img src="${currentPhotoBase64}" style="max-height:80px;border-radius:6px;border:1px solid #374151;" />` : '';
       document.getElementById('gearModal').classList.remove('hidden');
@@ -562,456 +741,461 @@
       const oldQr = document.getElementById('gearOldBarcode').value.trim();
       const newQr = document.getElementById('gearQr').value.trim();
       const name = document.getElementById('gearName').value.trim();
-      const category = document.getElementById('gearCategory').value;
-      const defaultLocation = document.getElementById('gearLocation').value;
-      const quantity = parseInt(document.getElementById('gearQty').value, 10) || 1;
-      const description = document.getElementById('gearDesc').value.trim();
+      if (!newQr || !name) { alert('Vul minimaal een barcode en artikelnaam in.'); return; }
+      if (oldQr && oldQr !== newQr) await db.ref('gear_items/' + safeKey(oldQr)).remove();
 
-      if (!newQr || !name) {
-        alert('Vul minimaal een barcode en artikelnaam in.');
-        return;
-      }
-
-      // Barcode-wijziging fix: verwijder eerst het oude record zodat er geen duplicaat ontstaat
-      if (oldQr && oldQr !== newQr) {
-        await db.ref('gear_items/' + safeKey(oldQr)).remove();
-      }
-
-      const item = {
+      await db.ref('gear_items/' + safeKey(newQr)).set({
         qrCode: newQr,
         name,
-        category,
-        defaultLocation,
-        description,
-        quantity,
-        photoUri: currentPhotoBase64 || null
-      };
-
-      await db.ref('gear_items/' + safeKey(newQr)).set(item);
+        category: document.getElementById('gearCategory').value,
+        defaultLocation: document.getElementById('gearLocation').value,
+        description: document.getElementById('gearDesc').value.trim(),
+        quantity: parseInt(document.getElementById('gearQty').value, 10) || 1,
+        photoUri: currentPhotoBase64 || null,
+        dailyRate: parseFloat(document.getElementById('gearPrice').value) || 0
+      });
       closeModal('gearModal');
     }
 
     async function deleteGear(qrCode, name) {
-      if (!confirm(`Weet je zeker dat je '${name}' wilt verwijderen?`)) return;
+      if (!confirm(`Artikel '${name}' verwijderen?`)) return;
       await db.ref('gear_items/' + safeKey(qrCode)).remove();
     }
 
     // =========================================================
-    // CATEGORIEËN BEHEREN (MET GEBRUIKSCONTROLE)
+    // CATEGORIEËN & LOCATIES
     // =========================================================
     function renderCategories() {
       const container = document.getElementById('categoriesContainer');
-      if (!allCategories.length) {
-        container.innerHTML = '<p style="color:#9CA3AF;">Geen categorieën gevonden.</p>';
-        return;
-      }
+      if (!allCategories.length) { container.innerHTML = '<p style="color:#9CA3AF;">Geen categorieën.</p>'; return; }
       container.innerHTML = allCategories.map(cat => {
         const count = allGear.filter(g => (g.category || '').toLowerCase() === cat.toLowerCase()).length;
-        return `
-          <div class="list-row">
-            <div>
-              <strong>${escapeHtml(cat)}</strong>
-              <span style="color:#9CA3AF; font-size:12px; margin-left:8px;">(${count} artikelen)</span>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-outline btn-sm" onclick="renameCategory('${escapeHtml(cat)}')">✏️ Hernoemen</button>
-              <button class="btn btn-red btn-sm" onclick="deleteCategory('${escapeHtml(cat)}')">🗑️ Verwijder</button>
-            </div>
-          </div>
-        `;
+        return `<div class="list-row">
+          <div><strong>${escapeHtml(cat)}</strong> <span style="color:#9CA3AF;font-size:12px;">(${count} artikelen)</span></div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="renameCategory('${escapeHtml(cat)}')">✏️ Hernoemen</button>
+            <button class="btn btn-red btn-sm" onclick="deleteCategory('${escapeHtml(cat)}')">🗑️ Verwijder</button>
+          </div></div>`;
       }).join('');
     }
-
     async function addCategory() {
-      const input = document.getElementById('newCatInput');
-      const name = input.value.trim();
-      if (!name) return;
-      if (allCategories.some(c => c.toLowerCase() === name.toLowerCase())) {
-        alert('Deze categorie bestaat al.');
-        return;
-      }
+      const input = document.getElementById('newCatInput'), name = input.value.trim();
+      if (!name || allCategories.some(c => c.toLowerCase() === name.toLowerCase())) return;
       await db.ref('categories/' + safeKey(name)).set(name);
       input.value = '';
     }
-
     async function renameCategory(oldName) {
-      const newName = prompt('Nieuwe naam voor categorie:', oldName);
+      const newName = prompt('Nieuwe naam:', oldName);
       if (!newName || !newName.trim() || newName.trim() === oldName) return;
       const trimmed = newName.trim();
-
+      const updates = {};
+      allGear.filter(g => g.category === oldName).forEach(g => { updates['gear_items/' + safeKey(g.qrCode) + '/category'] = trimmed; });
+      if (Object.keys(updates).length) await db.ref().update(updates);
       await db.ref('categories/' + safeKey(oldName)).remove();
       await db.ref('categories/' + safeKey(trimmed)).set(trimmed);
-
-      // Update gekoppelde artikelen
-      const updates = {};
-      allGear.filter(g => g.category === oldName).forEach(g => {
-        updates['gear_items/' + safeKey(g.qrCode) + '/category'] = trimmed;
-      });
-      if (Object.keys(updates).length) await db.ref().update(updates);
     }
-
     async function deleteCategory(name) {
-      const inUse = allGear.some(g => (g.category || '').toLowerCase() === name.toLowerCase());
-      if (inUse) {
-        alert(`Kan categorie '${name}' niet verwijderen: deze is nog gekoppeld aan artikelen.`);
-        return;
-      }
-      if (!confirm(`Categorie '${name}' verwijderen?`)) return;
+      if (allGear.some(g => (g.category || '').toLowerCase() === name.toLowerCase())) { alert('Nog in gebruik bij artikelen.'); return; }
       await db.ref('categories/' + safeKey(name)).remove();
     }
 
-    // =========================================================
-    // LOCATIES & KRATTEN BEHEREN (MET GEBRUIKSCONTROLE)
-    // =========================================================
     function renderLocations() {
       const container = document.getElementById('locationsContainer');
-      if (!allLocations.length) {
-        container.innerHTML = '<p style="color:#9CA3AF;">Geen locaties gevonden.</p>';
-        return;
-      }
+      if (!allLocations.length) { container.innerHTML = '<p style="color:#9CA3AF;">Geen locaties.</p>'; return; }
       container.innerHTML = allLocations.map(loc => {
-        const itemsInLoc = allGear.filter(g => (g.defaultLocation || '').toLowerCase() === loc.toLowerCase());
-        const totalStuks = itemsInLoc.reduce((s, i) => s + (Number(i.quantity) || 0), 0);
-        return `
-          <div class="list-row">
-            <div>
-              <strong>📦 ${escapeHtml(loc)}</strong>
-              <span style="color:#9CA3AF; font-size:12px; margin-left:8px;">(${itemsInLoc.length} artikelen / ${totalStuks} stuks)</span>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-outline btn-sm" onclick="renameLocation('${escapeHtml(loc)}')">✏️ Hernoemen</button>
-              <button class="btn btn-red btn-sm" onclick="deleteLocation('${escapeHtml(loc)}')">🗑️ Verwijder</button>
-            </div>
-          </div>
-        `;
+        const items = allGear.filter(g => (g.defaultLocation || '').toLowerCase() === loc.toLowerCase());
+        const stuks = items.reduce((s, i) => s + (Number(i.quantity) || 0), 0);
+        return `<div class="list-row">
+          <div><strong>📦 ${escapeHtml(loc)}</strong> <span style="color:#9CA3AF;font-size:12px;">(${items.length} artikelen / ${stuks} stuks)</span></div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline btn-sm" onclick="renameLocation('${escapeHtml(loc)}')">✏️ Hernoemen</button>
+            <button class="btn btn-red btn-sm" onclick="deleteLocation('${escapeHtml(loc)}')">🗑️ Verwijder</button>
+          </div></div>`;
       }).join('');
     }
-
     async function addLocation() {
-      const input = document.getElementById('newLocInput');
-      const name = input.value.trim();
-      if (!name) return;
-      if (allLocations.some(l => l.toLowerCase() === name.toLowerCase())) {
-        alert('Deze locatie bestaat al.');
-        return;
-      }
+      const input = document.getElementById('newLocInput'), name = input.value.trim();
+      if (!name || allLocations.some(l => l.toLowerCase() === name.toLowerCase())) return;
       await db.ref('locations/' + safeKey(name)).set(name);
       input.value = '';
     }
-
     async function renameLocation(oldName) {
-      const newName = prompt('Nieuwe naam voor locatie / krat:', oldName);
+      const newName = prompt('Nieuwe naam:', oldName);
       if (!newName || !newName.trim() || newName.trim() === oldName) return;
       const trimmed = newName.trim();
-
+      const updates = {};
+      allGear.filter(g => g.defaultLocation === oldName).forEach(g => { updates['gear_items/' + safeKey(g.qrCode) + '/defaultLocation'] = trimmed; });
+      if (Object.keys(updates).length) await db.ref().update(updates);
       await db.ref('locations/' + safeKey(oldName)).remove();
       await db.ref('locations/' + safeKey(trimmed)).set(trimmed);
-
-      // Update gekoppelde artikelen
-      const updates = {};
-      allGear.filter(g => g.defaultLocation === oldName).forEach(g => {
-        updates['gear_items/' + safeKey(g.qrCode) + '/defaultLocation'] = trimmed;
-      });
-      if (Object.keys(updates).length) await db.ref().update(updates);
     }
-
     async function deleteLocation(name) {
-      const inUse = allGear.some(g => (g.defaultLocation || '').toLowerCase() === name.toLowerCase());
-      if (inUse) {
-        alert(`Kan locatie '${name}' niet verwijderen: deze is nog gekoppeld aan artikelen.`);
-        return;
-      }
-      if (!confirm(`Locatie '${name}' verwijderen?`)) return;
+      if (allGear.some(g => (g.defaultLocation || '').toLowerCase() === name.toLowerCase())) { alert('Nog in gebruik bij artikelen.'); return; }
       await db.ref('locations/' + safeKey(name)).remove();
     }
 
     // =========================================================
-    // GIGS / PROJECTEN (AANMAKEN, BEWERKEN, VERWIJDEREN)
+    // GIGS / PROJECTEN (EXACT VOLGENS GigProject MODEL)
     // =========================================================
-    function renderGigs() {
-      const container = document.getElementById('gigsContainer');
-      if (!allProjects.length) {
-        container.innerHTML = '<p style="color:#9CA3AF;">Nog geen evenementen / gigs gevonden.</p>';
-        return;
-      }
+    function normalizeProjectItems(proj) {
+      if (!proj || !proj.items) return [];
+      const entries = Array.isArray(proj.items)
+        ? proj.items.map((i, idx) => [i?.gearQr || idx, i])
+        : Object.entries(proj.items);
 
-      container.innerHTML = allProjects.map(proj => {
-        const items = Array.isArray(proj.items) ? proj.items : Object.values(proj.items || {});
-        const totalPieces = items.reduce((s, i) => s + (Number(i.requiredCount) || 0), 0);
+      return entries.filter(([, i]) => i).map(([key, i]) => {
+        const qr = i.gearQr || i.qrCode || String(key);
+        const gear = allGear.find(g => String(g.qrCode) === String(qr));
+        return {
+          gearQr: qr,
+          gearName: i.gearName || gear?.name || ('Artikel ' + qr),
+          defaultLocation: i.defaultLocation || gear?.defaultLocation || 'Los',
+          category: i.category || gear?.category || 'Overig',
+          photoUri: i.photoUri || gear?.photoUri || null,
+          requiredCount: Number(i.requiredCount ?? 1) || 1,
+          loadedInCount: Number(i.loadedInCount || 0),
+          loadedOutCount: Number(i.loadedOutCount || 0),
+          dailyRate: i.dailyRate !== undefined ? Number(i.dailyRate) : (Number(gear?.dailyRate) || 0)
+        };
+      });
+    }
+
+    function calcGigTotals(proj) {
+      const items = normalizeProjectItems(proj);
+      const days = Number(proj.rentalDays) || 1;
+      const subtotal = items.reduce((s, i) => s + (i.requiredCount * days * i.dailyRate), 0);
+      const discountPct = Number(proj.discountPercentage) || 0;
+      const discountAmount = subtotal * (discountPct / 100);
+      const afterDiscount = Math.max(0, subtotal - discountAmount);
+      const applyBtw = !!proj.applyBtw;
+      const btwAmount = applyBtw ? afterDiscount * 0.21 : 0;
+      return { days, subtotal, discountPct, discountAmount, afterDiscount, applyBtw, btwAmount, total: afterDiscount + btwAmount };
+    }
+
+    function renderGigs() {
+      const showArchived = document.getElementById('showArchivedToggle')?.checked;
+      const visible = allProjects.filter(p => showArchived ? true : !p.isArchived);
+      document.getElementById('count-gigs').textContent = allProjects.filter(p => !p.isArchived).length;
+
+      const container = document.getElementById('gigsContainer');
+      if (!visible.length) { container.innerHTML = '<p style="color:#9CA3AF;">Geen gigs gevonden.</p>'; return; }
+
+      container.innerHTML = visible.map(proj => {
+        const items = normalizeProjectItems(proj);
+        const totalPieces = items.reduce((s, i) => s + i.requiredCount, 0);
+        const fin = calcGigTotals(proj);
+        const client = proj.clientId ? allClients.find(c => c.id === Number(proj.clientId)) : null;
 
         return `
           <div class="card gig-card">
             <div class="gig-header">
               <div>
-                <h2 class="gig-title">${escapeHtml(proj.name)}</h2>
-                <div class="gig-sub">📍 ${escapeHtml(proj.location || '-')} &nbsp;|&nbsp; 📅 ${escapeHtml(proj.date || '-')} &nbsp;|&nbsp; ${items.length} artikelen (${totalPieces} stuks)</div>
+                <h2 class="gig-title">${escapeHtml(proj.name || 'Gig #' + proj.id)}${proj.isArchived ? '<span class="archive-tag">ARCHIEF</span>' : ''}</h2>
+                <div class="gig-sub">
+                  📍 ${escapeHtml(proj.location || '-')} &nbsp;|&nbsp; 📅 ${escapeHtml(proj.date || '-')} (${fin.days} dag${fin.days > 1 ? 'en' : ''})
+                  ${client ? ` &nbsp;|&nbsp; 👤 ${escapeHtml(client.name)}` : ''}
+                  &nbsp;|&nbsp; <strong>${formatEuro(fin.total)}</strong> (${fin.applyBtw ? 'incl. 21% BTW' : 'excl./0% BTW'}) &bull; ${totalPieces} stuks
+                </div>
               </div>
               <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn btn-cyan btn-sm" onclick="printPackingSlip(${proj.id})">🖨️ Print Pakbon (A4)</button>
-                <button class="btn btn-outline btn-sm" onclick="openGigModal(${proj.id})">✏️ Bewerken</button>
-                <button class="btn btn-red btn-sm" onclick="deleteGig(${proj.id}, '${escapeHtml(proj.name)}')">🗑️ Verwijder</button>
+                <button class="btn btn-cyan btn-sm" onclick="printPackingSlip('${proj._fbKey}')">🖨️ Pakbon</button>
+                <button class="btn btn-amber btn-sm" onclick="printFinancialDoc('${proj._fbKey}', 'OFFERTE')">📄 Offerte</button>
+                <button class="btn btn-green btn-sm" onclick="printFinancialDoc('${proj._fbKey}', 'FACTUUR')">💶 Factuur</button>
+                <button class="btn btn-outline btn-sm" onclick="openGigModal('${proj._fbKey}')">✏️</button>
+                <button class="btn btn-red btn-sm" onclick="deleteGig('${proj._fbKey}', '${escapeHtml(proj.name || proj.id)}')">🗑️</button>
               </div>
             </div>
             <table class="gig-table">
-              <thead>
-                <tr>
-                  <th>Aantal</th>
-                  <th>Artikel</th>
-                  <th>Opslaglocatie</th>
-                  <th>In / Uit</th>
-                </tr>
-              </thead>
+              <thead><tr><th>Aantal</th><th>Artikel</th><th>Opslaglocatie</th><th>Dagprijs</th><th>In / Uit</th></tr></thead>
               <tbody>
                 ${items.map(item => `
                   <tr>
                     <td><strong>${item.requiredCount}x</strong></td>
                     <td>${escapeHtml(item.gearName)} <span style="color:#6B7280;font-family:monospace;">[${escapeHtml(item.gearQr)}]</span></td>
-                    <td><span class="loc-tag">📦 ${escapeHtml(item.defaultLocation || 'Niet ingedeeld')}</span></td>
-                    <td><span style="color:var(--cyan);">In: ${item.loadedInCount || 0}/${item.requiredCount}</span> &nbsp; <span style="color:var(--magenta);">Uit: ${item.loadedOutCount || 0}/${item.loadedInCount || 0}</span></td>
-                  </tr>
-                `).join('')}
+                    <td><span class="loc-tag">📦 ${escapeHtml(item.defaultLocation)}</span></td>
+                    <td>${formatEuro(item.dailyRate)}</td>
+                    <td><span style="color:var(--cyan);">In: ${item.loadedInCount}/${item.requiredCount}</span> &nbsp; <span style="color:var(--magenta);">Uit: ${item.loadedOutCount}/${item.loadedInCount}</span></td>
+                  </tr>`).join('')}
               </tbody>
             </table>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
-    function openGigModal(projectId = null) {
-      gigSelectedCounts = {};
+    function openGigModal(fbKey = null) {
+      gigSelectedItems = {};
       document.getElementById('gigGearSearch').value = '';
+      const cliSel = document.getElementById('gigClientSelect');
+      cliSel.innerHTML = '<option value="0">-- Geen klant gekoppeld --</option>' +
+        allClients.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (${escapeHtml(c.clientNumber || '')})</option>`).join('');
 
-      if (projectId) {
-        const proj = allProjects.find(p => String(p.id) === String(projectId));
+      if (fbKey) {
+        const proj = allProjects.find(p => String(p._fbKey) === String(fbKey));
         if (!proj) return;
         document.getElementById('gigModalTitle').textContent = 'Gig Bewerken';
-        document.getElementById('gigId').value = proj.id;
+        document.getElementById('gigId').value = proj._fbKey;
         document.getElementById('gigName').value = proj.name || '';
         document.getElementById('gigLocation').value = proj.location || '';
         document.getElementById('gigDate').value = proj.date || '';
-        const items = Array.isArray(proj.items) ? proj.items : Object.values(proj.items || {});
-        items.forEach(i => { gigSelectedCounts[i.gearQr] = i.requiredCount || 1; });
+        document.getElementById('gigDays').value = proj.rentalDays || 1;
+        document.getElementById('gigInvoiceNumber').value = proj.invoiceNumber || '';
+        cliSel.value = String(proj.clientId || 0);
+        document.getElementById('gigDiscountPct').value = proj.discountPercentage || 0;
+        document.getElementById('gigApplyBtw').checked = !!proj.applyBtw;
+        document.getElementById('gigArchived').checked = !!proj.isArchived;
+
+        normalizeProjectItems(proj).forEach(i => {
+          gigSelectedItems[i.gearQr] = { count: i.requiredCount, dailyRate: i.dailyRate };
+        });
       } else {
+        const now = Date.now();
         document.getElementById('gigModalTitle').textContent = 'Nieuwe Gig';
         document.getElementById('gigId').value = '';
         document.getElementById('gigName').value = '';
         document.getElementById('gigLocation').value = '';
         document.getElementById('gigDate').value = new Date().toLocaleDateString('nl-NL');
+        document.getElementById('gigDays').value = 1;
+        document.getElementById('gigInvoiceNumber').value = `FACT-${new Date().getFullYear()}-${String(now).slice(-4)}`;
+        cliSel.value = '0';
+        document.getElementById('gigDiscountPct').value = 0;
+        document.getElementById('gigApplyBtw').checked = false;
+        document.getElementById('gigArchived').checked = false;
       }
-
       renderGigGearPicker();
       document.getElementById('gigModal').classList.remove('hidden');
     }
 
+    function applySelectedClientDiscount() {
+      const cid = Number(document.getElementById('gigClientSelect').value) || 0;
+      const client = allClients.find(c => c.id === cid);
+      if (client && client.defaultDiscount) {
+        document.getElementById('gigDiscountPct').value = client.defaultDiscount;
+      }
+    }
+
     function renderGigGearPicker() {
       const q = (document.getElementById('gigGearSearch').value || '').trim().toLowerCase();
-      const filtered = allGear.filter(g =>
-        !q || (g.name || '').toLowerCase().includes(q) || (g.defaultLocation || '').toLowerCase().includes(q)
-      );
-      const container = document.getElementById('gigGearPicker');
-      container.innerHTML = filtered.map(g => {
-        const val = gigSelectedCounts[g.qrCode] || 0;
-        return `
-          <div class="picker-row">
-            <div>
-              <strong>${escapeHtml(g.name)}</strong>
-              <div style="font-size:11px; color:#9CA3AF;">📦 ${escapeHtml(g.defaultLocation || '-')} &bull; Voorraad: ${g.quantity}</div>
-            </div>
-            <input type="number" min="0" max="${g.quantity || 99}" value="${val}"
-              onchange="gigSelectedCounts['${escapeHtml(g.qrCode)}'] = parseInt(this.value, 10) || 0" />
-          </div>
-        `;
+      const filtered = allGear.filter(g => !q || (g.name || '').toLowerCase().includes(q) || (g.defaultLocation || '').toLowerCase().includes(q));
+      document.getElementById('gigGearPicker').innerHTML = filtered.map(g => {
+        const sel = gigSelectedItems[g.qrCode] || { count: 0, dailyRate: Number(g.dailyRate) || 0 };
+        return `<div class="picker-row">
+          <div style="flex:1;"><strong>${escapeHtml(g.name)}</strong><div style="font-size:11px;color:#9CA3AF;">📦 ${escapeHtml(g.defaultLocation || 'Los')} &bull; Voorraad: ${g.quantity}</div></div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:11px;color:#9CA3AF;">€</span>
+            <input type="number" step="0.01" min="0" value="${sel.dailyRate}" onchange="updatePickerItem('${escapeHtml(g.qrCode)}', null, this.value)" />
+            <span style="font-size:11px;color:#9CA3AF;">x</span>
+            <input type="number" min="0" max="${g.quantity || 99}" value="${sel.count}" onchange="updatePickerItem('${escapeHtml(g.qrCode)}', this.value, null)" />
+          </div></div>`;
       }).join('');
     }
 
-    async function saveGig() {
-      const existingId = document.getElementById('gigId').value;
-      const pId = existingId ? Number(existingId) : Date.now();
-      const name = document.getElementById('gigName').value.trim();
-      const location = document.getElementById('gigLocation').value.trim();
-      const date = document.getElementById('gigDate').value.trim();
+    function updatePickerItem(qr, countVal, rateVal) {
+      const g = allGear.find(x => x.qrCode === qr);
+      const cur = gigSelectedItems[qr] || { count: 0, dailyRate: Number(g?.dailyRate) || 0 };
+      if (countVal !== null) cur.count = parseInt(countVal, 10) || 0;
+      if (rateVal !== null) cur.dailyRate = parseFloat(rateVal) || 0;
+      gigSelectedItems[qr] = cur;
+    }
 
+    async function saveGig() {
+      const existingKey = document.getElementById('gigId').value;
+      const pId = existingKey ? Number(existingKey) : Date.now();
+      const name = document.getElementById('gigName').value.trim();
       if (!name) { alert('Vul een naam voor de gig in.'); return; }
 
-      // Behoud bestaande in-/uitlaad voortgang bij bewerken
       const existingProgress = {};
-      if (existingId) {
-        const oldProj = allProjects.find(p => String(p.id) === String(existingId));
-        const oldItems = oldProj ? (Array.isArray(oldProj.items) ? oldProj.items : Object.values(oldProj.items || {})) : [];
-        oldItems.forEach(i => { existingProgress[i.gearQr] = { inC: i.loadedInCount || 0, outC: i.loadedOutCount || 0 }; });
+      if (existingKey) {
+        const oldProj = allProjects.find(p => String(p._fbKey) === String(existingKey));
+        normalizeProjectItems(oldProj).forEach(i => { existingProgress[i.gearQr] = { inC: i.loadedInCount, outC: i.loadedOutCount }; });
       }
 
-      const items = [];
-      Object.entries(gigSelectedCounts).forEach(([qr, count]) => {
-        if (count > 0) {
+      const itemsList = [];
+      Object.entries(gigSelectedItems).forEach(([qr, data]) => {
+        if (data.count > 0) {
           const g = allGear.find(x => x.qrCode === qr);
           if (g) {
             const prog = existingProgress[qr] || { inC: 0, outC: 0 };
-            items.push({
+            itemsList.push({
               gearQr: g.qrCode,
               gearName: g.name,
-              defaultLocation: g.defaultLocation || '',
-              category: g.category || '',
+              defaultLocation: g.defaultLocation || 'Los',
+              category: g.category || 'Overig',
               photoUri: g.photoUri || null,
-              requiredCount: count,
+              requiredCount: data.count,
               loadedInCount: prog.inC,
-              loadedOutCount: prog.outC
+              loadedOutCount: prog.outC,
+              dailyRate: data.dailyRate
             });
           }
         }
       });
 
-      await db.ref('projects/' + pId).set({ id: pId, name, location, date, items });
+      await db.ref('projects/' + pId).set({
+        id: pId,
+        name,
+        location: document.getElementById('gigLocation').value.trim(),
+        date: document.getElementById('gigDate').value.trim(),
+        clientId: Number(document.getElementById('gigClientSelect').value) || 0,
+        rentalDays: parseInt(document.getElementById('gigDays').value, 10) || 1,
+        discountPercentage: parseFloat(document.getElementById('gigDiscountPct').value) || 0,
+        applyBtw: document.getElementById('gigApplyBtw').checked,
+        invoiceNumber: document.getElementById('gigInvoiceNumber').value.trim(),
+        isArchived: document.getElementById('gigArchived').checked,
+        items: itemsList
+      });
       closeModal('gigModal');
     }
 
-    async function deleteGig(projectId, name) {
-      if (!confirm(`Weet je zeker dat je gig '${name}' wilt verwijderen?`)) return;
-      await db.ref('projects/' + projectId).remove();
+    async function deleteGig(fbKey, name) {
+      if (!confirm(`Gig '${name}' verwijderen?`)) return;
+      await db.ref('projects/' + fbKey).remove();
     }
 
     // =========================================================
-    // A4 PAKBON GENERATOR VOOR THE LEDSHED
+    // A4 PRINTEN (PAKBON, OFFERTE, FACTUUR)
     // =========================================================
-    function findGearPhoto(qr) {
-      const found = allGear.find(g => (g.qrCode || '').trim().toLowerCase() === (qr || '').trim().toLowerCase());
-      return found ? found.photoUri : null;
+    function openPrintWindow(html) {
+      const w = window.open('', '_blank', 'width=920,height=1100');
+      w.document.open(); w.document.write(html); w.document.close();
+      w.onload = () => { w.focus(); w.print(); };
     }
 
-    function printPackingSlip(projectId) {
-      const project = allProjects.find(p => String(p.id) === String(projectId));
+    function printPackingSlip(fbKey) {
+      const project = allProjects.find(p => String(p._fbKey) === String(fbKey));
       if (!project) return;
-
-      const rawItems = Array.isArray(project.items) ? project.items : Object.values(project.items || {});
-      const sortedItems = [...rawItems].sort((a, b) => {
-        const locCmp = (a.defaultLocation || '').toLowerCase().localeCompare((b.defaultLocation || '').toLowerCase());
-        return locCmp !== 0 ? locCmp : (a.gearName || '').toLowerCase().localeCompare((b.gearName || '').toLowerCase());
+      const sortedItems = normalizeProjectItems(project).sort((a, b) => {
+        const c = a.defaultLocation.toLowerCase().localeCompare(b.defaultLocation.toLowerCase());
+        return c !== 0 ? c : a.gearName.toLowerCase().localeCompare(b.gearName.toLowerCase());
       });
-
-      const totalLines = sortedItems.length;
-      const totalPieces = sortedItems.reduce((sum, i) => sum + (Number(i.requiredCount) || 0), 0);
-      const uniqueLocations = [...new Set(sortedItems.map(i => (i.defaultLocation || '').trim()).filter(Boolean))];
+      const totalPieces = sortedItems.reduce((s, i) => s + i.requiredCount, 0);
+      const uniqueLocations = [...new Set(sortedItems.map(i => i.defaultLocation).filter(Boolean))];
       const now = new Date();
       const printDate = now.toLocaleDateString('nl-NL') + ' ' + now.toLocaleTimeString('nl-NL', { hour: '2-digit', minute: '2-digit' });
 
-      const rowsHtml = sortedItems.map(item => {
-        const photo = item.photoUri || findGearPhoto(item.gearQr);
-        const imgHtml = photo ? `<img src="${photo}" class="thumb" />` : `<div class="thumb-placeholder">-</div>`;
-        return `
-          <tr>
-            <td class="col-check"><span class="checkbox"></span></td>
-            <td class="col-photo">${imgHtml}</td>
-            <td class="col-qty">${item.requiredCount}x</td>
-            <td class="col-name">
-              <div class="item-title">${escapeHtml(item.gearName)}</div>
-              <div class="item-meta">Code: ${escapeHtml(item.gearQr)} &bull; ${escapeHtml(item.category || 'Overig')}</div>
-            </td>
-            <td class="col-loc"><span class="loc-badge">${escapeHtml(item.defaultLocation || 'Niet ingedeeld')}</span></td>
-            <td class="col-retour"><span class="checkbox"></span></td>
-          </tr>
-        `;
-      }).join('');
+      const rowsHtml = sortedItems.map(item => `
+        <tr>
+          <td style="text-align:center;width:36px;"><span class="checkbox"></span></td>
+          <td style="text-align:center;width:48px;">${item.photoUri ? `<img src="${item.photoUri}" class="thumb" />` : `<div class="thumb-placeholder">-</div>`}</td>
+          <td style="text-align:center;width:48px;font-weight:800;font-size:13px;">${item.requiredCount}x</td>
+          <td><div style="font-weight:700;font-size:12px;">${escapeHtml(item.gearName)}</div><div style="font-size:9.5px;color:#64748b;font-family:monospace;">Code: ${escapeHtml(item.gearQr)} &bull; ${escapeHtml(item.category)}</div></td>
+          <td style="width:135px;"><span class="loc-badge">${escapeHtml(item.defaultLocation)}</span></td>
+          <td style="text-align:center;width:36px;"><span class="checkbox"></span></td>
+        </tr>`).join('');
 
-      const html = `
-        <!DOCTYPE html>
-        <html lang="nl">
-        <head>
-          <meta charset="UTF-8" />
-          <title>The LedShed - Pakbon ${escapeHtml(project.name)}</title>
-          <style>
-            @page { size: A4; margin: 12mm; }
-            * { box-sizing: border-box; }
-            body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #111827; font-size: 11px; margin: 0; padding: 0; line-height: 1.4; }
-            .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
-            .brand-name { font-size: 26px; font-weight: 900; letter-spacing: 1.5px; color: #0f172a; margin: 0; }
-            .brand-sub { font-size: 11px; color: #475569; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
-            .doc-info { text-align: right; }
-            .doc-title { font-size: 16px; font-weight: 800; color: #0284c7; text-transform: uppercase; }
-            .doc-date { font-size: 10px; color: #64748b; }
-            .gig-box { display: flex; justify-content: space-between; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; }
-            .gig-col { width: 48%; }
-            .gig-label { font-size: 9px; text-transform: uppercase; color: #64748b; font-weight: 700; }
-            .gig-val { font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
-            table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
-            thead th { background: #0f172a; color: #ffffff; text-align: left; padding: 7px 6px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
-            tbody tr { border-bottom: 1px solid #e2e8f0; page-break-inside: avoid; }
-            tbody tr:nth-child(even) { background: #f8fafc; }
-            td { padding: 6px; vertical-align: middle; }
-            .col-check, .col-retour { width: 36px; text-align: center; }
-            .col-photo { width: 48px; text-align: center; }
-            .col-qty { width: 48px; font-size: 13px; font-weight: 800; color: #0f172a; text-align: center; }
-            .col-loc { width: 135px; }
-            .checkbox { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #475569; border-radius: 3px; }
-            .thumb { width: 38px; height: 38px; object-fit: contain; background: #000; border-radius: 4px; border: 1px solid #cbd5e1; }
-            .thumb-placeholder { width: 38px; height: 38px; line-height: 38px; text-align: center; background: #e2e8f0; color: #94a3b8; border-radius: 4px; font-size: 10px; }
-            .item-title { font-size: 12px; font-weight: 700; color: #0f172a; }
-            .item-meta { font-size: 9.5px; color: #64748b; font-family: monospace; }
-            .loc-badge { display: inline-block; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 3px 7px; border-radius: 4px; font-weight: 700; font-size: 10px; }
-            .totals-box { display: flex; justify-content: space-between; background: #f1f5f9; border: 1.5px solid #94a3b8; border-radius: 6px; padding: 10px 14px; margin-bottom: 18px; page-break-inside: avoid; }
-            .total-item { text-align: center; }
-            .total-num { font-size: 16px; font-weight: 900; color: #0f172a; }
-            .total-lbl { font-size: 9.5px; color: #475569; text-transform: uppercase; }
-            .sign-row { display: flex; justify-content: space-between; margin-top: 20px; page-break-inside: avoid; }
-            .sign-box { width: 45%; border-top: 1px solid #64748b; padding-top: 5px; font-size: 10px; color: #475569; }
-            @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
-          </style>
-        </head>
-        <body>
+      openPrintWindow(`
+        <!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8" />
+        <title>${escapeHtml(companySettings.companyName)} - Pakbon ${escapeHtml(project.name || '')}</title>
+        <style>
+          @page { size: A4; margin: 12mm; } * { box-sizing: border-box; }
+          body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #111827; font-size: 11px; margin: 0; line-height: 1.4; }
+          .header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #0f172a; padding-bottom: 10px; margin-bottom: 14px; }
+          .brand-name { font-size: 26px; font-weight: 900; color: #0f172a; }
+          .doc-title { font-size: 16px; font-weight: 800; color: #0284c7; text-transform: uppercase; text-align:right; }
+          .gig-box { display: flex; justify-content: space-between; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; margin-bottom: 14px; }
+          .lbl { font-size: 9px; text-transform: uppercase; color: #64748b; font-weight: 700; }
+          .val { font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+          table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+          thead th { background: #0f172a; color: #fff; text-align: left; padding: 7px 6px; font-size: 10px; text-transform: uppercase; }
+          tbody tr { border-bottom: 1px solid #e2e8f0; page-break-inside: avoid; }
+          tbody tr:nth-child(even) { background: #f8fafc; } td { padding: 6px; vertical-align: middle; }
+          .checkbox { display: inline-block; width: 14px; height: 14px; border: 1.5px solid #475569; border-radius: 3px; }
+          .thumb { width: 38px; height: 38px; object-fit: contain; background: #000; border-radius: 4px; border: 1px solid #cbd5e1; }
+          .thumb-placeholder { width: 38px; height: 38px; line-height: 38px; text-align: center; background: #e2e8f0; color: #94a3b8; border-radius: 4px; }
+          .loc-badge { display: inline-block; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; padding: 3px 7px; border-radius: 4px; font-weight: 700; font-size: 10px; }
+          .totals-box { display: flex; justify-content: space-between; background: #f1f5f9; border: 1.5px solid #94a3b8; border-radius: 6px; padding: 10px 14px; margin-bottom: 18px; }
+          .sign-row { display: flex; justify-content: space-between; margin-top: 20px; }
+          .sign-box { width: 45%; border-top: 1px solid #64748b; padding-top: 5px; font-size: 10px; color: #475569; }
+          @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+        </style></head><body>
           <div class="header">
-            <div>
-              <div class="brand-name">The LedShed</div>
-              <div class="brand-sub">Licht &amp; Geluid Verhuur &bull; Pakbon</div>
-            </div>
-            <div class="doc-info">
-              <div class="doc-title">Pakbon / Laadlijst</div>
-              <div class="doc-date">Afgedrukt op: ${printDate}</div>
-            </div>
+            <div><div class="brand-name">${escapeHtml(companySettings.companyName)}</div><div style="font-size:11px;color:#475569;">${escapeHtml(companySettings.subtitle)} &bull; Pakbon</div></div>
+            <div><div class="doc-title">Pakbon / Laadlijst</div><div style="font-size:10px;color:#64748b;text-align:right;">Afgedrukt op: ${printDate}</div></div>
           </div>
           <div class="gig-box">
-            <div class="gig-col">
-              <div class="gig-label">Evenement / Gig</div>
-              <div class="gig-val">${escapeHtml(project.name)}</div>
-              <div class="gig-label">Locatie</div>
-              <div class="gig-val" style="margin-bottom:0;">${escapeHtml(project.location || '-')}</div>
-            </div>
-            <div class="gig-col">
-              <div class="gig-label">Datum Evenement</div>
-              <div class="gig-val">${escapeHtml(project.date || '-')}</div>
-              <div class="gig-label">Kratten / Opslaglocaties</div>
-              <div class="gig-val" style="margin-bottom:0; font-size:11px;">${escapeHtml(uniqueLocations.join(', ') || '-')}</div>
-            </div>
+            <div style="width:48%;"><div class="lbl">Evenement / Gig</div><div class="val">${escapeHtml(project.name || '-')}</div><div class="lbl">Locatie</div><div class="val" style="margin-bottom:0;">${escapeHtml(project.location || '-')}</div></div>
+            <div style="width:48%;"><div class="lbl">Datum Evenement</div><div class="val">${escapeHtml(project.date || '-')}</div><div class="lbl">Kratten / Opslaglocaties</div><div class="val" style="margin-bottom:0;font-size:11px;">${escapeHtml(uniqueLocations.join(', ') || '-')}</div></div>
           </div>
-          <table>
-            <thead>
-              <tr>
-                <th class="col-check">Uit</th>
-                <th class="col-photo">Foto</th>
-                <th class="col-qty">Aantal</th>
-                <th>Artikel &amp; Barcode</th>
-                <th class="col-loc">Opslaglocatie / Krat</th>
-                <th class="col-retour">Retour</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
+          <table><thead><tr><th style="text-align:center;">Uit</th><th style="text-align:center;">Foto</th><th style="text-align:center;">Aantal</th><th>Artikel &amp; Barcode</th><th>Opslaglocatie / Krat</th><th style="text-align:center;">Retour</th></tr></thead><tbody>${rowsHtml}</tbody></table>
           <div class="totals-box">
-            <div class="total-item"><div class="total-num">${totalLines}</div><div class="total-lbl">Unieke artikelen</div></div>
-            <div class="total-item"><div class="total-num">${totalPieces}</div><div class="total-lbl">Totaal aantal stuks</div></div>
-            <div class="total-item"><div class="total-num">${uniqueLocations.length}</div><div class="total-lbl">Kratten / Locaties</div></div>
+            <div style="text-align:center;"><div style="font-size:16px;font-weight:900;">${sortedItems.length}</div><div style="font-size:9.5px;color:#475569;">UNIEKE ARTIKELEN</div></div>
+            <div style="text-align:center;"><div style="font-size:16px;font-weight:900;">${totalPieces}</div><div style="font-size:9.5px;color:#475569;">TOTAAL AANTAL STUKS</div></div>
+            <div style="text-align:center;"><div style="font-size:16px;font-weight:900;">${uniqueLocations.length}</div><div style="font-size:9.5px;color:#475569;">KRATTEN / LOCATIES</div></div>
           </div>
-          <div class="sign-row">
-            <div class="sign-box">Klaargezet / Meegegeven door:</div>
-            <div class="sign-box">Compleet retour gecontroleerd door:</div>
-          </div>
-        </body>
-        </html>
-      `;
+          <div class="sign-row"><div class="sign-box">Klaargezet / Meegegeven door:</div><div class="sign-box">Compleet retour gecontroleerd door:</div></div>
+        </body></html>`);
+    }
 
-      const printWin = window.open('', '_blank', 'width=900,height=1100');
-      printWin.document.open();
-      printWin.document.write(html);
-      printWin.document.close();
-      printWin.onload = () => { printWin.focus(); printWin.print(); };
+    function printFinancialDoc(fbKey, docType) {
+      const project = allProjects.find(p => String(p._fbKey) === String(fbKey));
+      if (!project) return;
+      const isInvoice = docType === 'FACTUUR';
+      const items = normalizeProjectItems(project);
+      const fin = calcGigTotals(project);
+      const client = project.clientId ? allClients.find(c => c.id === Number(project.clientId)) : null;
+
+      const today = new Date();
+      const due = new Date(today); due.setDate(today.getDate() + (Number(companySettings.payDays) || 14));
+      const todayStr = today.toLocaleDateString('nl-NL'), dueStr = due.toLocaleDateString('nl-NL');
+      const docNr = project.invoiceNumber || `${isInvoice ? 'FACT' : 'OFF'}-${today.getFullYear()}-${String(project.id).slice(-4)}`;
+
+      const rowsHtml = items.map(item => `
+        <tr>
+          <td style="text-align:center;font-weight:700;">${item.requiredCount}x</td>
+          <td><strong>${escapeHtml(item.gearName)}</strong><div style="font-size:9.5px;color:#64748b;">${escapeHtml(item.category)}</div></td>
+          <td style="text-align:center;">${fin.days}</td>
+          <td style="text-align:right;">${formatEuro(item.dailyRate)}</td>
+          <td style="text-align:right;font-weight:700;">${formatEuro(item.requiredCount * fin.days * item.dailyRate)}</td>
+        </tr>`).join('');
+
+      openPrintWindow(`
+        <!DOCTYPE html><html lang="nl"><head><meta charset="UTF-8" />
+        <title>${escapeHtml(companySettings.companyName)} - ${docType} ${escapeHtml(docNr)}</title>
+        <style>
+          @page { size: A4; margin: 14mm; } * { box-sizing: border-box; }
+          body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; color: #111827; font-size: 11px; margin: 0; line-height: 1.45; }
+          .header { display: flex; justify-content: space-between; border-bottom: 3px solid #0f172a; padding-bottom: 12px; margin-bottom: 18px; }
+          .brand-name { font-size: 26px; font-weight: 900; color: #0f172a; }
+          .doc-title { font-size: 22px; font-weight: 900; color: ${isInvoice ? '#059669' : '#d97706'}; text-align:right; }
+          .meta-grid { display: flex; justify-content: space-between; margin-bottom: 18px; gap: 16px; }
+          .box { flex: 1; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px 14px; }
+          .lbl { font-size: 9px; text-transform: uppercase; color: #64748b; font-weight: 700; }
+          table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+          thead th { background: #0f172a; color: #fff; text-align: left; padding: 8px 6px; font-size: 10px; text-transform: uppercase; }
+          tbody tr { border-bottom: 1px solid #e2e8f0; } td { padding: 7px 6px; }
+          .totals-wrap { display: flex; justify-content: flex-end; margin-bottom: 18px; }
+          .totals-table { width: 290px; border-collapse: collapse; }
+          .totals-table td { padding: 5px 8px; border-bottom: 1px solid #e2e8f0; }
+          .totals-table .grand td { font-size: 14px; font-weight: 900; background: #0f172a; color: #fff; border: none; }
+          .pay-box { background: #f1f5f9; border-left: 4px solid #0284c7; padding: 10px 14px; border-radius: 4px; font-size: 10.5px; }
+          @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+        </style></head><body>
+          <div class="header">
+            <div><div class="brand-name">${escapeHtml(companySettings.companyName)}</div><div style="font-size:11px;color:#475569;">${escapeHtml(companySettings.subtitle)}</div><div style="font-size:10px;color:#475569;margin-top:4px;">${escapeHtml(companySettings.address)} ${escapeHtml(companySettings.city)} &bull; ${escapeHtml(companySettings.email)}</div></div>
+            <div style="text-align:right;"><div class="doc-title">${docType}</div><div><strong>Nummer:</strong> ${escapeHtml(docNr)}<br/><strong>Datum:</strong> ${todayStr}<br/><strong>${isInvoice ? 'Vervaldatum' : 'Geldig tot'}:</strong> ${dueStr}</div></div>
+          </div>
+          <div class="meta-grid">
+            <div class="box">
+              <div class="lbl">Klant ${client?.clientNumber ? '(' + escapeHtml(client.clientNumber) + ')' : ''}</div>
+              <div style="font-size:13px;font-weight:700;">${escapeHtml(client?.name || 'Klant')}</div>
+              <div>${escapeHtml(client?.address || '')} ${escapeHtml(client?.zipCode || '')} ${escapeHtml(client?.city || '')}</div>
+              <div>${escapeHtml(client?.email || '')} ${client?.phone ? '&bull; ' + escapeHtml(client.phone) : ''}</div>
+            </div>
+            <div class="box">
+              <div class="lbl">Evenement</div>
+              <div style="font-size:13px;font-weight:700;">${escapeHtml(project.name || '-')}</div>
+              <div>${escapeHtml(project.location || '-')} &bull; ${escapeHtml(project.date || '-')}</div>
+              <div>Huurdagen: ${fin.days}</div>
+            </div>
+          </div>
+          <table><thead><tr><th style="text-align:center;">Aantal</th><th>Omschrijving</th><th style="text-align:center;">Dagen</th><th style="text-align:right;">Dagprijs</th><th style="text-align:right;">Totaal</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+          <div class="totals-wrap"><table class="totals-table">
+            <tr><td>Subtotaal</td><td style="text-align:right;">${formatEuro(fin.subtotal)}</td></tr>
+            ${fin.discountPct > 0 ? `<tr><td>Korting (${fin.discountPct}%)</td><td style="text-align:right;color:#dc2626;">- ${formatEuro(fin.discountAmount)}</td></tr>` : ''}
+            ${fin.applyBtw ? `<tr><td>BTW (21%)</td><td style="text-align:right;">${formatEuro(fin.btwAmount)}</td></tr>` : `<tr><td>BTW (0% / KOR)</td><td style="text-align:right;">€ 0,00</td></tr>`}
+            <tr class="grand"><td>Totaal</td><td style="text-align:right;">${formatEuro(fin.total)}</td></tr>
+          </table></div>
+          <div class="pay-box">${isInvoice ? `Gelieve <strong>${formatEuro(fin.total)}</strong> binnen ${companySettings.payDays || 14} dagen over te maken op <strong>${escapeHtml(companySettings.iban || '[IBAN]')}</strong> t.n.v. ${escapeHtml(companySettings.companyName)} o.v.v. ${escapeHtml(docNr)}.` : `Deze offerte is 14 dagen geldig na ${todayStr}.`}</div>
+        </body></html>`);
     }
   </script>
 </body>
